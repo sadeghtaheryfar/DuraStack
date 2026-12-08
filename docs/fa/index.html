@@ -5,65 +5,203 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DuraStack | جایگزین امن زمپ برای ویندوز با بکاپ خودکار و رفع مشکلات MySQL</title>
 <meta name="description" content="استک محلی رایگان و متن‌باز برای ویندوز با Apache، PHP و MariaDB. خاموشی امن، تشخیص پورت‌های رزرو‌شده، بکاپ خودکار و راهنمای رفع ارورهای رایج زمپ.">
-
 <meta name="author" content="Sadegh Taherifar">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://sadeghtaheryfar.github.io/DuraStack/fa/">
-
-<meta property="og:type" content="article">
+<link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/">
+<link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/">
+<link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DuraStack">
 <meta property="og:title" content="DuraStack | جایگزین امن زمپ برای ویندوز با بکاپ خودکار و رفع مشکلات MySQL">
 <meta property="og:description" content="استک محلی رایگان و متن‌باز برای ویندوز با Apache، PHP و MariaDB. خاموشی امن، تشخیص پورت‌های رزرو‌شده، بکاپ خودکار و راهنمای رفع ارورهای رایج زمپ.">
 <meta property="og:url" content="https://sadeghtaheryfar.github.io/DuraStack/fa/">
 <meta property="og:image" content="https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png">
+<meta property="og:image:width" content="1224">
+<meta property="og:image:height" content="761">
 <meta property="og:locale" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="twitter:title" content="DuraStack | جایگزین امن زمپ برای ویندوز با بکاپ خودکار و رفع مشکلات MySQL">
+<meta name="twitter:description" content="استک محلی رایگان و متن‌باز برای ویندوز با Apache، PHP و MariaDB. خاموشی امن، تشخیص پورت‌های رزرو‌شده، بکاپ خودکار و راهنمای رفع ارورهای رایج زمپ.">
+<meta name="twitter:image" content="https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png">
+<meta name="theme-color" content="#070a14">
 <link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;700;800;900&display=swap">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DuraStack","operatingSystem":"Windows 10, Windows 11","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"استک محلی رایگان و متن‌باز برای ویندوز با Apache، PHP و MariaDB. خاموشی امن، تشخیص پورت‌های رزرو‌شده، بکاپ خودکار و راهنمای رفع ارورهای رایج زمپ.","url":"https://sadeghtaheryfar.github.io/DuraStack","downloadUrl":"https://github.com/sadeghtaheryfar/DuraStack/releases","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"},"license":"https://opensource.org/licenses/MIT"}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="../site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DuraStack","softwareVersion":"0.1.0","operatingSystem":"Windows 10, Windows 11","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"استک محلی رایگان و متن‌باز برای ویندوز با Apache، PHP و MariaDB. خاموشی امن، تشخیص پورت‌های رزرو‌شده، بکاپ خودکار و راهنمای رفع ارورهای رایج زمپ.","url":"https://sadeghtaheryfar.github.io/DuraStack","downloadUrl":"https://github.com/sadeghtaheryfar/DuraStack/releases","screenshot":"https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"},"license":"https://opensource.org/licenses/MIT"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"آیا DuraStack نسخه تغییریافته زمپ است؟","acceptedAnswer":{"@type":"Answer","text":"نه. از صفر نوشته شده و هیچ ارتباطی با XAMPP یا Apache Friends ندارد. از نسخه‌های رسمی Apache، PHP و MariaDB استفاده می‌کند."}},{"@type":"Question","name":"می‌شود کنار زمپ نصبش کرد؟","acceptedAnswer":{"@type":"Answer","text":"بله. پورت‌های خودش (3307 برای MariaDB و 8080 برای Apache) و پوشه داده خودش را دارد، پس هر دو هم‌زمان نصب می‌شوند."}},{"@type":"Question","name":"داده‌ها کجا ذخیره می‌شوند؟","acceptedAnswer":{"@type":"Answer","text":"در پوشه %LOCALAPPDATA%\\DuraStack\\data و بکاپ‌ها در %LOCALAPPDATA%\\DuraStack\\backups."}},{"@type":"Question","name":"اگر برق برود چه می‌شود؟","acceptedAnswer":{"@type":"Answer","text":"هیچ نرم‌افزاری جلوی قطع برق را نمی‌گیرد، اما کانفیگ MariaDB ماندگاری را در اولویت گذاشته و InnoDB در استارت بعدی بازیابی می‌شود. بررسی سلامت این را تایید می‌کند و آخرین بکاپ هم یک کلیک فاصله دارد."}},{"@type":"Question","name":"چرا ویندوز هشدار SmartScreen می‌دهد؟","acceptedAnswer":{"@type":"Answer","text":"نسخه فعلی هنوز امضای دیجیتال ندارد. روی «More info» و بعد «Run anyway» بزنید. کد کامل برنامه روی گیت‌هاب است."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DuraStack","url":"https://sadeghtaheryfar.github.io/DuraStack/","inLanguage":"fa"}</script>
 </head>
-<body class="fa">
-<header class="nav"><div class="wrap">
-<a class="brand" href="../fa/index.html"><img src="../icon.png" alt="" width="32" height="32"> DuraStack</a>
-<nav>
+<body class="fa" data-copy="کپی" data-copied="کپی شد">
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="nav"><div class="wrap nav-inner">
+<a class="brand" href="../fa/index.html"><img src="../icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<nav class="links" aria-label="Main">
+<a href="../fa/index.html#features">امکانات</a>
+<a href="../fa/index.html#screens">تصاویر</a>
 <a href="../fa/index.html#guides">راهنماها</a>
-<a href="https://github.com/sadeghtaheryfar/DuraStack/releases">دانلود</a>
-<a class="gh" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>ستاره در گیت‌هاب</span></a>
+<a href="../fa/index.html#faq">سوالات</a>
+<a class="lang" href="../index.html" hreflang="en"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>English</span></a>
+<a class="btn sm ghost gh" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>ستاره در گیت‌هاب</span></a>
+<a class="btn sm" href="https://github.com/sadeghtaheryfar/DuraStack/releases">دانلود</a>
 </nav>
+<button class="menu" type="button" aria-label="منو" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
-<main>
-<section class="hero"><div class="wrap">
-<p class="eyebrow">متن‌باز · رایگان · ویندوز</p>
-<h1>استک محلی‌ای که دیتابیس‌تان را<br><span>از دست نمی‌دهد</span></h1>
-<p class="lead">DuraStack برای Apache، PHP و MariaDB روی ویندوز ساخته شده و دقیقا دلایلی را هدف گرفته که باعث خرابی دیتابیس‌ها در زمپ می‌شوند: kill شدن سرور، پورت‌های رزرو‌شده ویندوز و نبودن بکاپ.</p>
-<p class="actions"><a class="btn" href="https://github.com/sadeghtaheryfar/DuraStack/releases">دانلود</a> <a class="btn ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> ستاره در گیت‌هاب</a></p>
-<img class="shot" src="../screenshots/dashboard.png" alt="DuraStack dashboard" width="1344" height="821">
-</div></section>
-<section class="wrap features">
-<div class="feature"><h3>خاموشی تمیز، همیشه</h3><p>MariaDB با دستور shutdown واقعی متوقف می‌شود و فرصت دارد داده‌ها را روی دیسک بنویسد. موقع بستن برنامه و خروج از ویندوز هم تمیز خاموش می‌شود.</p></div>
-<div class="feature"><h3>بررسی پورت قبل از استارت</h3><p>پورت‌هایی را که Hyper-V، WSL یا Docker رزرو کرده‌اند تشخیص می‌دهد و پورت آزاد یا دستور دقیق ادمین را پیشنهاد می‌کند.</p></div>
-<div class="feature"><h3>بکاپ خودکار</h3><p>بکاپ روزانه و قبل از هر خاموشی از همه دیتابیس‌ها، با نگهداری خودکار نسخه‌ها و بازگردانی با یک کلیک.</p></div>
-<div class="feature"><h3>بررسی سلامت به زبان ساده</h3><p>همه جدول‌ها را چک می‌کند و خطاهای ترسناک لاگ را به علت و راه حل ترجمه می‌کند.</p></div>
-<div class="feature"><h3>نسخه‌های رسمی و تاییدشده</h3><p>MariaDB، PHP و Apache را از منبع رسمی دانلود و قبل از استفاده SHA-256 را بررسی می‌کند.</p></div>
-<div class="feature"><h3>تنظیمات امن پیش‌فرض</h3><p>buffer pool متناسب با RAM، redo log ۲۵۶ مگابایتی، doublewrite و تعمیر خودکار Aria از همان اول.</p></div>
-</section>
-<section class="wrap gallery">
-<img src="../screenshots/backups.png" alt="Backups" loading="lazy" width="1344" height="821">
-<img src="../screenshots/health.png" alt="Health check" loading="lazy" width="1344" height="821">
-</section>
-<section class="wrap" id="guides"><h2>راهنمای رفع ارورهای MySQL و زمپ</h2>
-<div class="cards">
-<a class="card" href="../fa/xampp-mysql-shutdown-unexpectedly.html"><h3>رفع ارور «MySQL shutdown unexpectedly» در زمپ</h3><p>کنترل پنل زمپ برای دست‌کم پنج مشکل متفاوت همین یک پیام را نشان می‌دهد. راه حل به علت واقعی بستگی دارد و علت همیشه در یک فایل نوشته شده است. این راهنما…</p></a>
-<a class="card" href="../fa/mysql-port-3306-error-10013.html"><h3>خطای 10013 و بسته بودن پورت 3306 در ویندوز</h3><p>netstat چیزی روی پورت 3306 نشان نمی‌دهد، ولی MySQL با خطای 10013 بالا نمی‌آید. پورت اشغال نیست، بلکه ویندوز آن را رزرو کرده است.…</p></a>
-<a class="card" href="../fa/innodb-log-sequence-number-in-the-future.html"><h3>خطای «log sequence number is in the future»: بازیابی امن</h3><p>این خطا یعنی فایل‌های داده InnoDB و redo log مال دو زمان متفاوت‌اند. جدی است، ولی معمولا داده هنوز سر جایش است. قانون ساده است: داده را با dump بیرون …</p></a>
-<a class="card" href="../fa/cant-open-and-lock-privilege-tables.html"><h3>خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</h3><p>سرور تا مرحله ready پیش می‌رود و بعد متوقف می‌شود، چون یکی از جدول‌های سیستمی دیتابیس mysql خراب است. دیتابیس‌های خودتان معمولا سالم‌اند و فقط جدول‌ها…</p></a>
+<main id="main">
+<section class="hero">
+<div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="wrap hero-inner">
+<a class="badge reveal" href="https://github.com/sadeghtaheryfar/DuraStack/releases"><span class="dot"></span><span>نسخه 0.1.0 منتشر شد · رایگان و متن‌باز</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+<h1 class="reveal">استک محلی‌ای که دیتابیس‌تان را <span class="grad">از دست نمی‌دهد</span></h1>
+<p class="lead reveal">DuraStack، Apache و PHP و MariaDB را روی ویندوز اجرا می‌کند و دقیقا دلایلی را هدف گرفته که دیتابیس‌ها را در زمپ خراب می‌کنند: kill شدن سرور، قطع برق، پورت‌های رزرو‌شده و نبودن بکاپ.</p>
+<div class="actions reveal">
+<a class="btn lg" href="https://github.com/sadeghtaheryfar/DuraStack/releases"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>دانلود برای ویندوز</a>
+<a class="btn lg ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>ستاره در گیت‌هاب</a>
 </div>
-<p class="muted"><a href="../index.html">English</a></p>
+<ul class="hero-meta reveal"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>ویندوز ۱۰ و ۱۱</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>مجوز MIT</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>بدون جمع‌آوری اطلاعات</li></ul>
+<div class="showcase reveal">
+<div class="window tilt">
+<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>DuraStack</span></div>
+<img src="../screenshots/dashboard.png" alt="داشبورد DuraStack با MariaDB در حال اجرا" width="1224" height="761" fetchpriority="high">
+</div>
+<div class="chip c1"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>خاموشی کامل شد</div>
+<div class="chip c2"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg></span>بکاپ ذخیره شد · ۴ دیتابیس</div>
+<div class="chip c3"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></span>پورت 3307 آزاد است</div>
+</div>
+</div>
 </section>
+
+<section class="section" id="why"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">چرا ساخته شد</p><h2>بیشتر ارورهای «MySQL shutdown unexpectedly» پنج علت دارند</h2><p class="sub">DuraStack هر پنج مورد را مدیریت می‌کند تا دیگر لازم نباشد پوشه data را جابه‌جا کنید یا به توصیه یک فروم ibdata1 را پاک کنید.</p></div>
+<div class="problems">
+<div class="problem reveal" style="--d:0ms">
+<h3><span class="n">01</span>سرور به جای خاموش شدن kill می‌شود</h3>
+<div class="pair"><p class="bad"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span><b>معمولا</b>لاگ‌های InnoDB و Aria نیمه‌کاره می‌مانند و جدول‌ها خراب می‌شوند.</span></p><p class="good"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>با DuraStack</b>خاموشی تمیز که منتظر «Shutdown complete» می‌ماند و فقط بعد از مهلت، اجباری متوقف می‌کند.</span></p></div>
+</div>
+<div class="problem reveal" style="--d:60ms">
+<h3><span class="n">02</span>ویندوز با سرور روشن خاموش می‌شود</h3>
+<div class="pair"><p class="bad"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span><b>معمولا</b>همان خرابی، هر بار که سیستم خاموش شود.</span></p><p class="good"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>با DuraStack</b>خاموشی ویندوز تا نوشته شدن کامل همه دیتابیس‌ها روی دیسک عقب می‌افتد.</span></p></div>
+</div>
+<div class="problem reveal" style="--d:120ms">
+<h3><span class="n">03</span>پورت 3306 را Hyper-V یا WSL رزرو کرده</h3>
+<div class="pair"><p class="bad"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span><b>معمولا</b>«Bind on TCP/IP port. Got error: 10013»</span></p><p class="good"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>با DuraStack</b>بررسی پورت، رزرو را پیدا می‌کند، عامل را نشان می‌دهد و دستور دقیق رفع را می‌دهد.</span></p></div>
+</div>
+<div class="problem reveal" style="--d:180ms">
+<h3><span class="n">04</span>بکاپی وجود ندارد</h3>
+<div class="pair"><p class="bad"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span><b>معمولا</b>یک خرابی بد و همه داده‌ها از دست می‌رود.</span></p><p class="good"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>با DuraStack</b>بکاپ روزانه و قبل از هر خاموشی، با نگهداری نسخه‌ها و بازگردانی با یک کلیک.</span></p></div>
+</div>
+<div class="problem reveal" style="--d:240ms">
+<h3><span class="n">05</span>تنظیمات پیش‌فرض شکننده</h3>
+<div class="pair"><p class="bad"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span><b>معمولا</b>redo log کوچک و تنظیمات بازیابی ضعیف.</span></p><p class="good"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>با DuraStack</b>کانفیگی که برای ماندگاری ساخته شده: doublewrite، flush کامل و تعمیر خودکار Aria.</span></p></div>
+</div>
+</div>
+</div></section>
+
+<section class="section alt" id="features"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">امکانات</p><h2>همه چیزی که یک استک محلی باید از اول می‌داشت</h2></div>
+<div class="features">
+<div class="feature reveal" style="--d:0ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg></div><h3>خاموشی تمیز، همیشه</h3><p>MariaDB با دستور shutdown واقعی متوقف می‌شود و فرصت نوشتن داده‌ها را دارد، هم موقع بستن برنامه و هم موقع خروج از ویندوز.</p></div>
+<div class="feature reveal" style="--d:70ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></div><h3>بررسی پورت قبل از استارت</h3><p>پورت‌هایی را که Hyper-V، WSL یا Docker رزرو کرده‌اند تشخیص می‌دهد و پورت آزاد یا دستور دقیق ادمین را پیشنهاد می‌کند.</p></div>
+<div class="feature reveal" style="--d:140ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg></div><h3>بکاپ خودکار</h3><p>بکاپ فشرده جداگانه از هر دیتابیس، هر روز و قبل از هر خاموشی. بکاپ‌های دستی هیچ‌وقت پاک نمی‌شوند.</p></div>
+<div class="feature reveal" style="--d:210ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>بررسی سلامت به زبان ساده</h3><p>همه جدول‌ها را چک می‌کند و خطاهای ترسناک لاگ مثل «LSN in the future» را به علت و راه‌حل ترجمه می‌کند.</p></div>
+<div class="feature reveal" style="--d:280ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>نسخه‌های رسمی و تاییدشده</h3><p>MariaDB، PHP و Apache از منبع رسمی می‌آیند و قبل از استفاده با SHA-256 بررسی می‌شوند.</p></div>
+<div class="feature reveal" style="--d:350ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>امن به صورت پیش‌فرض</h3><p>buffer pool متناسب با RAM، اتصال فقط از localhost و redo log ۲۵۶ مگابایتی از همان ابتدا.</p></div>
+</div>
+<div class="stats reveal">
+<div><b dir="ltr">SHA-256</b><span>بررسی همه runtimeها</span></div>
+<div><b dir="ltr">127.0.0.1</b><span>فقط localhost به صورت پیش‌فرض</span></div>
+<div><b dir="ltr">7 + 4</b><span>بکاپ روزانه و هفتگی نگهداری می‌شود</span></div>
+<div><b dir="ltr">0</b><span>سرویس ویندوزی نصب نمی‌شود</span></div>
+</div>
+</div></section>
+
+<section class="section" id="screens"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">از نزدیک</p><h2>شفاف، سریع و ساخته‌شده برای استفاده روزانه</h2></div>
+<div class="tabs reveal" data-tabs>
+<div class="tablist" role="tablist">
+<button type="button" role="tab" aria-selected="true" data-src="../screenshots/dashboard.png" data-alt="DuraStack داشبورد">داشبورد</button>
+<button type="button" role="tab" aria-selected="false" data-src="../screenshots/databases.png" data-alt="DuraStack دیتابیس‌ها">دیتابیس‌ها</button>
+<button type="button" role="tab" aria-selected="false" data-src="../screenshots/backups.png" data-alt="DuraStack بکاپ‌ها">بکاپ‌ها</button>
+<button type="button" role="tab" aria-selected="false" data-src="../screenshots/health.png" data-alt="DuraStack سلامت">سلامت</button>
+<button type="button" role="tab" aria-selected="false" data-src="../screenshots/logs.png" data-alt="DuraStack لاگ‌ها">لاگ‌ها</button>
+<button type="button" role="tab" aria-selected="false" data-src="../screenshots/settings.png" data-alt="DuraStack تنظیمات">تنظیمات</button>
+<button type="button" role="tab" aria-selected="false" data-src="../screenshots/dashboard-light.png" data-alt="DuraStack حالت روشن">حالت روشن</button>
+</div>
+<div class="window">
+<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>DuraStack</span></div>
+<img class="tab-img" src="../screenshots/dashboard.png" alt="DuraStack داشبورد" width="1224" height="761" loading="lazy">
+</div>
+</div>
+</div></section>
+
+<section class="section alt" id="start"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">شروع کار</p><h2>در سه قدم آماده کار</h2></div>
+<ol class="steps">
+<li class="reveal" style="--d:0ms"><span class="num">1</span><h3>نصب DuraStack</h3><p>نصب‌کننده یا نسخه پرتابل را از بخش Releases گیت‌هاب دانلود کنید.</p></li>
+<li class="reveal" style="--d:90ms"><span class="num">2</span><h3>افزودن runtimeها</h3><p>با یک کلیک MariaDB و PHP تاییدشده نصب می‌شوند. فایل ZIP آپاچی را از Apache Lounge وارد کنید.</p></li>
+<li class="reveal" style="--d:180ms"><span class="num">3</span><h3>استارت و خیال راحت</h3><p>Start را بزنید. بکاپ، خاموشی امن و بررسی سلامت خودکار انجام می‌شوند.</p></li>
+</ol>
+</div></section>
+
+<section class="section" id="guides"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">راهنماهای رایگان</p><h2>رفع ارورهای رایج MySQL و زمپ</h2><p class="sub">راه‌حل‌های قدم به قدم که با DuraStack و بدون آن کار می‌کنند.</p></div>
+<div class="cards">
+<a class="card reveal" style="--d:0ms" href="../fa/xampp-mysql-shutdown-unexpectedly.html"><h3>رفع ارور «MySQL shutdown unexpectedly» در زمپ</h3><p>کنترل پنل زمپ برای دست‌کم پنج مشکل متفاوت همین یک پیام را نشان می‌دهد. راه حل به علت واقعی بستگی دارد و علت همیشه در یک فایل نوشته شده است. …</p><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="card reveal" style="--d:60ms" href="../fa/mysql-port-3306-error-10013.html"><h3>خطای 10013 و بسته بودن پورت 3306 در ویندوز</h3><p>netstat چیزی روی پورت 3306 نشان نمی‌دهد، ولی MySQL با خطای 10013 بالا نمی‌آید. پورت اشغال نیست، بلکه ویندوز آن را رزرو کرده است.…</p><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="card reveal" style="--d:120ms" href="../fa/innodb-log-sequence-number-in-the-future.html"><h3>خطای «log sequence number is in the future»: بازیابی امن</h3><p>این خطا یعنی فایل‌های داده InnoDB و redo log مال دو زمان متفاوت‌اند. جدی است، ولی معمولا داده هنوز سر جایش است. قانون ساده است: داده را با d…</p><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="card reveal" style="--d:180ms" href="../fa/cant-open-and-lock-privilege-tables.html"><h3>خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</h3><p>سرور تا مرحله ready پیش می‌رود و بعد متوقف می‌شود، چون یکی از جدول‌های سیستمی دیتابیس mysql خراب است. دیتابیس‌های خودتان معمولا سالم‌اند و ف…</p><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+</div>
+</div></section>
+
+<section class="section alt" id="faq"><div class="wrap narrow">
+<div class="head reveal"><h2>سوال‌های متداول</h2></div>
+<div class="faq">
+<details class="reveal"><summary>آیا DuraStack نسخه تغییریافته زمپ است؟</summary><div class="ans"><p>نه. از صفر نوشته شده و هیچ ارتباطی با XAMPP یا Apache Friends ندارد. از نسخه‌های رسمی Apache، PHP و MariaDB استفاده می‌کند.</p></div></details>
+<details class="reveal"><summary>می‌شود کنار زمپ نصبش کرد؟</summary><div class="ans"><p>بله. پورت‌های خودش (3307 برای MariaDB و 8080 برای Apache) و پوشه داده خودش را دارد، پس هر دو هم‌زمان نصب می‌شوند.</p></div></details>
+<details class="reveal"><summary>داده‌ها کجا ذخیره می‌شوند؟</summary><div class="ans"><p>در پوشه %LOCALAPPDATA%\DuraStack\data و بکاپ‌ها در %LOCALAPPDATA%\DuraStack\backups.</p></div></details>
+<details class="reveal"><summary>اگر برق برود چه می‌شود؟</summary><div class="ans"><p>هیچ نرم‌افزاری جلوی قطع برق را نمی‌گیرد، اما کانفیگ MariaDB ماندگاری را در اولویت گذاشته و InnoDB در استارت بعدی بازیابی می‌شود. بررسی سلامت این را تایید می‌کند و آخرین بکاپ هم یک کلیک فاصله دارد.</p></div></details>
+<details class="reveal"><summary>چرا ویندوز هشدار SmartScreen می‌دهد؟</summary><div class="ans"><p>نسخه فعلی هنوز امضای دیجیتال ندارد. روی «More info» و بعد «Run anyway» بزنید. کد کامل برنامه روی گیت‌هاب است.</p></div></details>
+</div>
+</div></section>
+
+<section class="final"><div class="wrap">
+<div class="final-card reveal">
+<img src="../icon.png" alt="" width="64" height="64">
+<h2>دیگر دیتابیس محلی از دست ندهید</h2>
+<p>رایگان، متن‌باز و ساخته‌شده برای برنامه‌نویس‌های ویندوز.</p>
+<div class="actions"><a class="btn lg" href="https://github.com/sadeghtaheryfar/DuraStack/releases"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>دانلود برای ویندوز</a><a class="btn lg ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>ستاره در گیت‌هاب</a></div>
+</div>
+</div></section>
 </main>
-<footer><div class="wrap">
-<p>ساخته شده توسط <a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a> · <a href="https://github.com/sadeghtaheryfar/DuraStack">GitHub</a> · MIT License</p>
-<p class="muted">DuraStack یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.</p>
+<footer class="footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="brand" href="../fa/index.html"><img src="../icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<p>استک محلی امن برای PHP روی ویندوز. رایگان و متن‌باز.</p>
+</div>
+<div><h4>محصول</h4>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/releases">نسخه‌ها</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack">کد منبع</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/issues">گزارش مشکل</a>
+</div>
+<div><h4>راهنماها</h4>
+<a href="../fa/xampp-mysql-shutdown-unexpectedly.html">رفع ارور «MySQL shutdown unexpectedly» در زمپ</a>
+<a href="../fa/mysql-port-3306-error-10013.html">خطای 10013 و بسته بودن پورت 3306 در ویندوز</a>
+<a href="../fa/innodb-log-sequence-number-in-the-future.html">خطای «log sequence number is in the future»: بازیابی امن</a>
+<a href="../fa/cant-open-and-lock-privilege-tables.html">خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</a>
+</div>
+<div><h4>سازنده</h4>
+<a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/blob/main/LICENSE">مجوز MIT</a>
+</div>
+</div>
+<p class="foot-note">DuraStack یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.</p>
+<p class="foot-note">© 2026 Sadegh Taherifar</p>
 </div></footer>
 </body>
 </html>

@@ -11,58 +11,115 @@
 <link rel="canonical" href="https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html">
 <link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html">
 <link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/innodb-log-sequence-number-in-the-future.html">
+<link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="DuraStack">
 <meta property="og:title" content="InnoDB &quot;log sequence number is in the future&quot;: safe recovery for XAMPP and MariaDB">
 <meta property="og:description" content="Recover from the InnoDB error &quot;log sequence number is in the future&quot; without losing data: read-only start with innodb_force_recovery, mysqldump, and a clean re-import.">
 <meta property="og:url" content="https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html">
 <meta property="og:image" content="https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png">
+<meta property="og:image:width" content="1224">
+<meta property="og:image:height" content="761">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="twitter:title" content="InnoDB &quot;log sequence number is in the future&quot;: safe recovery for XAMPP and MariaDB">
+<meta name="twitter:description" content="Recover from the InnoDB error &quot;log sequence number is in the future&quot; without losing data: read-only start with innodb_force_recovery, mysqldump, and a clean re-import.">
+<meta name="twitter:image" content="https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png">
+<meta name="theme-color" content="#070a14">
 <link rel="icon" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;700;800;900&display=swap">
 <link rel="stylesheet" href="./style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"“Log sequence number is in the future”: safe recovery","description":"Recover from the InnoDB error \"log sequence number is in the future\" without losing data: read-only start with innodb_force_recovery, mysqldump, and a clean re-import.","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"name":"1. Snapshot first","text":"Stop MySQL, then copy the whole data folder. Every step below can be retried from this copy."},{"@type":"HowToStep","position":2,"name":"2. Start read-only","text":"Start the server once with forced recovery as a command-line option, so it never ends up in my.ini by accident. Begin with level 1 and only go up if it still refuses to start. Level 6 skips the redo log entirely."},{"@type":"HowToStep","position":3,"name":"3. Dump every database","text":"Dump each database to its own file, so one broken table does not stop the rest. If a table crashes the server, add --ignore-table=db.table and dump the others."},{"@type":"HowToStep","position":4,"name":"4. Rebuild on a clean data folder","text":"Stop the server and rename the old data folder (keep it). Create a fresh one, start normally, then import each dump. Compare table counts with the originals."},{"@type":"HowToStep","position":5,"name":"5. Raise the defaults while you are here","text":"XAMPP ships with innodb_buffer_pool_size=16M and innodb_log_file_size=5M. Large imports can crash with values that small. 512M and 128M are reasonable on any modern PC."}]}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="./site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"“Log sequence number is in the future”: safe recovery","description":"Recover from the InnoDB error \"log sequence number is in the future\" without losing data: read-only start with innodb_force_recovery, mysqldump, and a clean re-import.","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"name":"1. Snapshot first","text":"Stop MySQL, then copy the whole data folder. Every step below can be retried from this copy.","url":"https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html#step-1"},{"@type":"HowToStep","position":2,"name":"2. Start read-only","text":"Start the server once with forced recovery as a command-line option, so it never ends up in my.ini by accident. Begin with level 1 and only go up if it still refuses to start. Level 6 skips the redo log entirely.","url":"https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html#step-2"},{"@type":"HowToStep","position":3,"name":"3. Dump every database","text":"Dump each database to its own file, so one broken table does not stop the rest. If a table crashes the server, add --ignore-table=db.table and dump the others.","url":"https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html#step-3"},{"@type":"HowToStep","position":4,"name":"4. Rebuild on a clean data folder","text":"Stop the server and rename the old data folder (keep it). Create a fresh one, start normally, then import each dump. Compare table counts with the originals.","url":"https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html#step-4"},{"@type":"HowToStep","position":5,"name":"5. Raise the defaults while you are here","text":"XAMPP ships with innodb_buffer_pool_size=16M and innodb_log_file_size=5M. Large imports can crash with values that small. 512M and 128M are reasonable on any modern PC.","url":"https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html#step-5"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I just delete ib_logfile0 and ib_logfile1?","acceptedAnswer":{"@type":"Answer","text":"Only after a verified clean shutdown. After a crash, deleting the redo logs throws away committed transactions and can corrupt tables. Dump first."}},{"@type":"Question","name":"Which innodb_force_recovery level should I use?","acceptedAnswer":{"@type":"Answer","text":"The lowest one that lets the server start. Levels 4 and above can permanently damage data if you keep writing, so use them only to dump."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"“Log sequence number is in the future”: safe recovery","inLanguage":"en","dateModified":"2026-12-08","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"“Log sequence number is in the future”: safe recovery","description":"Recover from the InnoDB error \"log sequence number is in the future\" without losing data: read-only start with innodb_force_recovery, mysqldump, and a clean re-import.","inLanguage":"en","image":"https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"},"mainEntityOfPage":"https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DuraStack","item":"https://sadeghtaheryfar.github.io/DuraStack/"},{"@type":"ListItem","position":2,"name":"“Log sequence number is in the future”: safe recovery","item":"https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html"}]}</script>
 </head>
-<body class="en">
-<header class="nav"><div class="wrap">
-<a class="brand" href="./index.html"><img src="./icon.png" alt="" width="32" height="32"> DuraStack</a>
-<nav>
+<body class="en" data-copy="Copy" data-copied="Copied">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap nav-inner">
+<a class="brand" href="./index.html"><img src="./icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<nav class="links" aria-label="Main">
+<a href="./index.html#features">Features</a>
+<a href="./index.html#screens">Screenshots</a>
 <a href="./index.html#guides">Guides</a>
-<a href="https://github.com/sadeghtaheryfar/DuraStack/releases">Download</a>
-<a class="gh" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Star on GitHub</span></a>
+<a href="./index.html#faq">FAQ</a>
+<a class="lang" href="./fa/innodb-log-sequence-number-in-the-future.html" hreflang="fa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>فارسی</span></a>
+<a class="btn sm ghost gh" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Star on GitHub</span></a>
+<a class="btn sm" href="https://github.com/sadeghtaheryfar/DuraStack/releases">Download</a>
 </nav>
+<button class="menu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
-<main class="wrap article">
-<p class="crumb"><a href="./index.html#guides">Guides</a></p>
+<main id="main">
+<section class="article-hero">
+<div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div></div>
+<div class="wrap narrow">
+<nav class="crumb" aria-label="Breadcrumb"><a href="./index.html">DuraStack</a><span>/</span><a href="./index.html#guides">Guides</a></nav>
 <h1>“Log sequence number is in the future”: safe recovery</h1>
 <p class="lead">This error means InnoDB’s data files and redo logs come from different moments. It is serious, but the data is usually still there. The rule is simple: get the data out with a dump, and stop editing engine files.</p>
-<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="./fa/innodb-log-sequence-number-in-the-future.html" hreflang="fa">فارسی</a></p>
-<section class="step"><h2>1. Snapshot first</h2><p>Stop MySQL, then copy the whole data folder. Every step below can be retried from this copy.</p></section>
-<section class="step"><h2>2. Start read-only</h2><p>Start the server once with forced recovery as a command-line option, so it never ends up in <code>my.ini</code> by accident. Begin with level 1 and only go up if it still refuses to start. Level 6 skips the redo log entirely.</p><pre dir="ltr"><code>mysqld --defaults-file=C:\xampp\mysql\bin\my.ini --standalone --innodb-force-recovery=1</code></pre></section>
-<section class="step"><h2>3. Dump every database</h2><p>Dump each database to its own file, so one broken table does not stop the rest. If a table crashes the server, add <code>--ignore-table=db.table</code> and dump the others.</p><pre dir="ltr"><code>mysqldump -u root --routines --skip-lock-tables mydb &gt; mydb.sql</code></pre></section>
-<section class="step"><h2>4. Rebuild on a clean data folder</h2><p>Stop the server and rename the old data folder (keep it). Create a fresh one, start normally, then import each dump. Compare table counts with the originals.</p></section>
-<section class="step"><h2>5. Raise the defaults while you are here</h2><p>XAMPP ships with <code>innodb_buffer_pool_size=16M</code> and <code>innodb_log_file_size=5M</code>. Large imports can crash with values that small. 512M and 128M are reasonable on any modern PC.</p></section>
-<aside class="cta">
-<h2>Tired of fixing this by hand?</h2>
-<p>DuraStack is a free, open-source local stack for Windows. It stops MariaDB gracefully, detects reserved ports before starting, explains log errors in plain language and backs up your databases automatically.</p>
-<img src="./screenshots/dashboard.png" alt="DuraStack dashboard" loading="lazy" width="1344" height="821">
-<p><a class="btn" href="https://github.com/sadeghtaheryfar/DuraStack/releases">Get DuraStack</a> <a class="btn ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Star on GitHub</a></p>
+<p class="meta"><time datetime="2026-12-08">2026-12-08</time><span>·</span><span>5 steps</span><span>·</span><a href="./fa/innodb-log-sequence-number-in-the-future.html" hreflang="fa">فارسی</a></p>
+</div></section>
+<div class="wrap article-layout">
+<aside class="toc" aria-label="On this page"><div class="toc-inner">
+<p class="toc-title">On this page</p>
+<a href="#step-1"><b>1</b><span>1. Snapshot first</span></a>
+<a href="#step-2"><b>2</b><span>2. Start read-only</span></a>
+<a href="#step-3"><b>3</b><span>3. Dump every database</span></a>
+<a href="#step-4"><b>4</b><span>4. Rebuild on a clean data folder</span></a>
+<a href="#step-5"><b>5</b><span>5. Raise the defaults while you are here</span></a>
+<a href="#faq"><b>?</b><span>Frequently asked questions</span></a>
+</div></aside>
+<article class="article">
+<section class="step reveal" id="step-1"><div class="step-num">1</div><div class="step-body"><h2>1. Snapshot first</h2><p>Stop MySQL, then copy the whole data folder. Every step below can be retried from this copy.</p></div></section>
+<section class="step reveal" id="step-2"><div class="step-num">2</div><div class="step-body"><h2>2. Start read-only</h2><p>Start the server once with forced recovery as a command-line option, so it never ends up in <code>my.ini</code> by accident. Begin with level 1 and only go up if it still refuses to start. Level 6 skips the redo log entirely.</p><div class="code"><pre dir="ltr"><code>mysqld --defaults-file=C:\xampp\mysql\bin\my.ini --standalone --innodb-force-recovery=1</code></pre></div></div></section>
+<section class="step reveal" id="step-3"><div class="step-num">3</div><div class="step-body"><h2>3. Dump every database</h2><p>Dump each database to its own file, so one broken table does not stop the rest. If a table crashes the server, add <code>--ignore-table=db.table</code> and dump the others.</p><div class="code"><pre dir="ltr"><code>mysqldump -u root --routines --skip-lock-tables mydb &gt; mydb.sql</code></pre></div></div></section>
+<section class="step reveal" id="step-4"><div class="step-num">4</div><div class="step-body"><h2>4. Rebuild on a clean data folder</h2><p>Stop the server and rename the old data folder (keep it). Create a fresh one, start normally, then import each dump. Compare table counts with the originals.</p></div></section>
+<section class="step reveal" id="step-5"><div class="step-num">5</div><div class="step-body"><h2>5. Raise the defaults while you are here</h2><p>XAMPP ships with <code>innodb_buffer_pool_size=16M</code> and <code>innodb_log_file_size=5M</code>. Large imports can crash with values that small. 512M and 128M are reasonable on any modern PC.</p></div></section>
+<aside class="cta-card reveal">
+<div class="cta-text"><h2>Tired of fixing this by hand?</h2><p>DuraStack is a free, open-source local stack for Windows. It stops MariaDB gracefully, detects reserved ports before starting, explains log errors in plain language and backs up your databases automatically.</p>
+<div class="actions"><a class="btn" href="https://github.com/sadeghtaheryfar/DuraStack/releases"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Get DuraStack</a><a class="btn ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Star on GitHub</a></div></div>
+<img src="./screenshots/dashboard.png" alt="DuraStack dashboard" loading="lazy" width="1224" height="761">
 </aside>
-<section class="faq"><h2>Frequently asked questions</h2>
-<details><summary>Can I just delete ib_logfile0 and ib_logfile1?</summary><p>Only after a verified clean shutdown. After a crash, deleting the redo logs throws away committed transactions and can corrupt tables. Dump first.</p></details>
-<details><summary>Which innodb_force_recovery level should I use?</summary><p>The lowest one that lets the server start. Levels 4 and above can permanently damage data if you keep writing, so use them only to dump.</p></details>
+<section class="faq" id="faq"><h2>Frequently asked questions</h2>
+<details class="reveal"><summary>Can I just delete ib_logfile0 and ib_logfile1?</summary><div class="ans"><p>Only after a verified clean shutdown. After a crash, deleting the redo logs throws away committed transactions and can corrupt tables. Dump first.</p></div></details>
+<details class="reveal"><summary>Which innodb_force_recovery level should I use?</summary><div class="ans"><p>The lowest one that lets the server start. Levels 4 and above can permanently damage data if you keep writing, so use them only to dump.</p></div></details>
 </section>
-<section><h2>Related guides</h2><ul class="related">
-<li><a href="./xampp-mysql-shutdown-unexpectedly.html">Fix “Error: MySQL shutdown unexpectedly” in XAMPP</a></li>
-<li><a href="./mysql-port-3306-error-10013.html">Port 3306 blocked: error 10013 and Windows reserved ports</a></li>
-<li><a href="./cant-open-and-lock-privilege-tables.html">“Can’t open and lock privilege tables”: repair mysql.db</a></li>
-</ul></section>
+<section class="related"><h2>Related guides</h2><div class="cards">
+<a class="card reveal" href="./xampp-mysql-shutdown-unexpectedly.html"><h3>Fix “Error: MySQL shutdown unexpectedly” in XAMPP</h3><span class="more">Read the guide<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="card reveal" href="./mysql-port-3306-error-10013.html"><h3>Port 3306 blocked: error 10013 and Windows reserved ports</h3><span class="more">Read the guide<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="card reveal" href="./cant-open-and-lock-privilege-tables.html"><h3>“Can’t open and lock privilege tables”: repair mysql.db</h3><span class="more">Read the guide<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+</div></section>
+</article>
+</div>
 </main>
-<footer><div class="wrap">
-<p>Built by <a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a> · <a href="https://github.com/sadeghtaheryfar/DuraStack">GitHub</a> · MIT License</p>
-<p class="muted">DuraStack is an independent open-source project and is not affiliated with Apache Friends, XAMPP, Oracle or the MariaDB Foundation.</p>
+<footer class="footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="brand" href="./index.html"><img src="./icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<p>The crash-safe local PHP stack for Windows. Free and open source.</p>
+</div>
+<div><h4>Product</h4>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/releases">Releases</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack">Source code</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/issues">Report an issue</a>
+</div>
+<div><h4>Guides</h4>
+<a href="./xampp-mysql-shutdown-unexpectedly.html">Fix “Error: MySQL shutdown unexpectedly” in XAMPP</a>
+<a href="./mysql-port-3306-error-10013.html">Port 3306 blocked: error 10013 and Windows reserved ports</a>
+<a href="./innodb-log-sequence-number-in-the-future.html">“Log sequence number is in the future”: safe recovery</a>
+<a href="./cant-open-and-lock-privilege-tables.html">“Can’t open and lock privilege tables”: repair mysql.db</a>
+</div>
+<div><h4>Author</h4>
+<a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/blob/main/LICENSE">MIT License</a>
+</div>
+</div>
+<p class="foot-note">DuraStack is an independent open-source project and is not affiliated with Apache Friends, XAMPP, Oracle or the MariaDB Foundation.</p>
+<p class="foot-note">© 2026 Sadegh Taherifar</p>
 </div></footer>
 </body>
 </html>

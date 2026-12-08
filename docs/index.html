@@ -5,66 +5,203 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DuraStack: a crash-safe XAMPP alternative for Windows (Apache, PHP, MariaDB)</title>
 <meta name="description" content="Free, open-source local development stack for Windows with Apache, PHP and MariaDB: graceful shutdown, reserved-port detection, health checks and automatic database backups.">
-
 <meta name="author" content="Sadegh Taherifar">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://sadeghtaheryfar.github.io/DuraStack/">
 <link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/">
 <link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/">
-<meta property="og:type" content="article">
+<link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DuraStack">
 <meta property="og:title" content="DuraStack: a crash-safe XAMPP alternative for Windows (Apache, PHP, MariaDB)">
 <meta property="og:description" content="Free, open-source local development stack for Windows with Apache, PHP and MariaDB: graceful shutdown, reserved-port detection, health checks and automatic database backups.">
 <meta property="og:url" content="https://sadeghtaheryfar.github.io/DuraStack/">
 <meta property="og:image" content="https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png">
+<meta property="og:image:width" content="1224">
+<meta property="og:image:height" content="761">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="twitter:title" content="DuraStack: a crash-safe XAMPP alternative for Windows (Apache, PHP, MariaDB)">
+<meta name="twitter:description" content="Free, open-source local development stack for Windows with Apache, PHP and MariaDB: graceful shutdown, reserved-port detection, health checks and automatic database backups.">
+<meta name="twitter:image" content="https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png">
+<meta name="theme-color" content="#070a14">
 <link rel="icon" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;700;800;900&display=swap">
 <link rel="stylesheet" href="./style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DuraStack","operatingSystem":"Windows 10, Windows 11","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free, open-source local development stack for Windows with Apache, PHP and MariaDB: graceful shutdown, reserved-port detection, health checks and automatic database backups.","url":"https://sadeghtaheryfar.github.io/DuraStack","downloadUrl":"https://github.com/sadeghtaheryfar/DuraStack/releases","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"},"license":"https://opensource.org/licenses/MIT"}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="./site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DuraStack","softwareVersion":"0.1.0","operatingSystem":"Windows 10, Windows 11","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free, open-source local development stack for Windows with Apache, PHP and MariaDB: graceful shutdown, reserved-port detection, health checks and automatic database backups.","url":"https://sadeghtaheryfar.github.io/DuraStack","downloadUrl":"https://github.com/sadeghtaheryfar/DuraStack/releases","screenshot":"https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"},"license":"https://opensource.org/licenses/MIT"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is DuraStack a fork of XAMPP?","acceptedAnswer":{"@type":"Answer","text":"No. It is written from scratch and is not affiliated with XAMPP or Apache Friends. It uses the official upstream builds of Apache, PHP and MariaDB."}},{"@type":"Question","name":"Can I run it next to XAMPP?","acceptedAnswer":{"@type":"Answer","text":"Yes. It uses its own ports (3307 for MariaDB, 8080 for Apache) and its own data folder, so both can be installed at the same time."}},{"@type":"Question","name":"Where is my data stored?","acceptedAnswer":{"@type":"Answer","text":"In %LOCALAPPDATA%\\DuraStack\\data, with backups in %LOCALAPPDATA%\\DuraStack\\backups."}},{"@type":"Question","name":"What happens if the power goes out?","acceptedAnswer":{"@type":"Answer","text":"No software can stop a power cut, but the MariaDB config favors durability, so InnoDB recovers on the next start. The health check confirms it, and the latest backup is one click away."}},{"@type":"Question","name":"Why does Windows show a SmartScreen warning?","acceptedAnswer":{"@type":"Answer","text":"The build is not code-signed yet. Click “More info” and then “Run anyway”. The full source code is on GitHub."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DuraStack","url":"https://sadeghtaheryfar.github.io/DuraStack/","inLanguage":"en"}</script>
 </head>
-<body class="en">
-<header class="nav"><div class="wrap">
-<a class="brand" href="./index.html"><img src="./icon.png" alt="" width="32" height="32"> DuraStack</a>
-<nav>
+<body class="en" data-copy="Copy" data-copied="Copied">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap nav-inner">
+<a class="brand" href="./index.html"><img src="./icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<nav class="links" aria-label="Main">
+<a href="./index.html#features">Features</a>
+<a href="./index.html#screens">Screenshots</a>
 <a href="./index.html#guides">Guides</a>
-<a href="https://github.com/sadeghtaheryfar/DuraStack/releases">Download</a>
-<a class="gh" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Star on GitHub</span></a>
+<a href="./index.html#faq">FAQ</a>
+<a class="lang" href="./fa/index.html" hreflang="fa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>فارسی</span></a>
+<a class="btn sm ghost gh" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Star on GitHub</span></a>
+<a class="btn sm" href="https://github.com/sadeghtaheryfar/DuraStack/releases">Download</a>
 </nav>
+<button class="menu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
-<main>
-<section class="hero"><div class="wrap">
-<p class="eyebrow">Open source · Free · Windows</p>
-<h1>The local PHP stack that<br><span>doesn’t lose your data</span></h1>
-<p class="lead">DuraStack runs Apache, PHP and MariaDB on Windows, and it is built against the exact failures that corrupt local databases: killed servers, Windows-reserved ports and missing backups.</p>
-<p class="actions"><a class="btn" href="https://github.com/sadeghtaheryfar/DuraStack/releases">Download</a> <a class="btn ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Star on GitHub</a></p>
-<img class="shot" src="./screenshots/dashboard.png" alt="DuraStack dashboard" width="1344" height="821">
-</div></section>
-<section class="wrap features">
-<div class="feature"><h3>Graceful shutdown, always</h3><p>MariaDB is stopped with a real shutdown command and given time to flush. It stops cleanly when you quit, and when Windows logs off.</p></div>
-<div class="feature"><h3>Port preflight</h3><p>Detects ports reserved by Hyper-V, WSL or Docker (WinNAT) before starting, then suggests a free port or the exact admin fix.</p></div>
-<div class="feature"><h3>Automatic backups</h3><p>Daily and pre-stop dumps of every database (gzip, --single-transaction), with retention rules and one-click restore.</p></div>
-<div class="feature"><h3>Health checks in plain language</h3><p>Checks every table and translates scary log lines like “LSN in the future” into causes and fixes.</p></div>
-<div class="feature"><h3>Verified official builds</h3><p>Downloads MariaDB, PHP and Apache from their official sources and verifies SHA-256 before use. Nothing is bundled.</p></div>
-<div class="feature"><h3>Safe defaults</h3><p>Buffer pool sized from your RAM, a 256M redo log, doublewrite, full durability and Aria auto-repair, out of the box.</p></div>
-</section>
-<section class="wrap gallery">
-<img src="./screenshots/backups.png" alt="Backups" loading="lazy" width="1344" height="821">
-<img src="./screenshots/health.png" alt="Health check" loading="lazy" width="1344" height="821">
-</section>
-<section class="wrap" id="guides"><h2>Fix common XAMPP and MySQL errors</h2>
-<div class="cards">
-<a class="card" href="./xampp-mysql-shutdown-unexpectedly.html"><h3>Fix “Error: MySQL shutdown unexpectedly” in XAMPP</h3><p>The XAMPP control panel shows the same message for at least five different problems. The fix depends on the real cause, and the cause is always writte…</p></a>
-<a class="card" href="./mysql-port-3306-error-10013.html"><h3>Port 3306 blocked: error 10013 and Windows reserved ports</h3><p>netstat shows nothing on 3306, yet MySQL refuses to start with error 10013 (“an attempt was made to access a socket in a way forbidden by its access p…</p></a>
-<a class="card" href="./innodb-log-sequence-number-in-the-future.html"><h3>“Log sequence number is in the future”: safe recovery</h3><p>This error means InnoDB’s data files and redo logs come from different moments. It is serious, but the data is usually still there. The rule is simple…</p></a>
-<a class="card" href="./cant-open-and-lock-privilege-tables.html"><h3>“Can’t open and lock privilege tables”: repair mysql.db</h3><p>The server reaches “ready”, then aborts because a system table in the mysql database is damaged. Your own databases are usually fine. Only the user an…</p></a>
+<main id="main">
+<section class="hero">
+<div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="wrap hero-inner">
+<a class="badge reveal" href="https://github.com/sadeghtaheryfar/DuraStack/releases"><span class="dot"></span><span>v0.1.0 is out · Free and open source</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+<h1 class="reveal">The local PHP stack that <span class="grad">doesn’t lose your data</span></h1>
+<p class="lead reveal">DuraStack runs Apache, PHP and MariaDB on Windows, built against the exact failures that corrupt local databases: killed servers, power cuts, reserved ports and missing backups.</p>
+<div class="actions reveal">
+<a class="btn lg" href="https://github.com/sadeghtaheryfar/DuraStack/releases"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Download for Windows</a>
+<a class="btn lg ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Star on GitHub</a>
 </div>
-<p class="muted"><a href="./fa/index.html">فارسی</a></p>
+<ul class="hero-meta reveal"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Windows 10 and 11</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>MIT licensed</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>No telemetry</li></ul>
+<div class="showcase reveal">
+<div class="window tilt">
+<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>DuraStack</span></div>
+<img src="./screenshots/dashboard.png" alt="DuraStack dashboard with MariaDB running" width="1224" height="761" fetchpriority="high">
+</div>
+<div class="chip c1"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Shutdown complete</div>
+<div class="chip c2"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg></span>Backup saved · 4 databases</div>
+<div class="chip c3"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></span>Port 3307 is free</div>
+</div>
+</div>
 </section>
+
+<section class="section" id="why"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">Why it exists</p><h2>Most “MySQL shutdown unexpectedly” errors have five causes</h2><p class="sub">DuraStack handles each one, so you never have to copy data folders around or delete ibdata1 on a forum’s advice.</p></div>
+<div class="problems">
+<div class="problem reveal" style="--d:0ms">
+<h3><span class="n">01</span>The server is killed instead of stopped</h3>
+<div class="pair"><p class="bad"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span><b>Usually</b>Redo and Aria logs are left half-written and tables crash.</span></p><p class="good"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>With DuraStack</b>Graceful shutdown that waits for “Shutdown complete” and only force-stops after a timeout.</span></p></div>
+</div>
+<div class="problem reveal" style="--d:60ms">
+<h3><span class="n">02</span>Windows shuts down with the server running</h3>
+<div class="pair"><p class="bad"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span><b>Usually</b>The same corruption, every time the PC turns off.</span></p><p class="good"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>With DuraStack</b>Windows shutdown is held back until every database is flushed to disk.</span></p></div>
+</div>
+<div class="problem reveal" style="--d:120ms">
+<h3><span class="n">03</span>Port 3306 is reserved by Hyper-V or WSL</h3>
+<div class="pair"><p class="bad"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span><b>Usually</b>“Bind on TCP/IP port. Got error: 10013.”</span></p><p class="good"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>With DuraStack</b>Port preflight finds the reservation, names the owner and gives the exact fix.</span></p></div>
+</div>
+<div class="problem reveal" style="--d:180ms">
+<h3><span class="n">04</span>There is no backup</h3>
+<div class="pair"><p class="bad"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span><b>Usually</b>One bad crash and the data is gone.</span></p><p class="good"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>With DuraStack</b>Daily and before-stop backups with retention and one-click restore.</span></p></div>
+</div>
+<div class="problem reveal" style="--d:240ms">
+<h3><span class="n">05</span>Fragile defaults</h3>
+<div class="pair"><p class="bad"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span><b>Usually</b>Small redo logs and weak recovery settings.</span></p><p class="good"><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>With DuraStack</b>A config built for durability: doublewrite, full flush on commit, Aria auto-repair.</span></p></div>
+</div>
+</div>
+</div></section>
+
+<section class="section alt" id="features"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">Features</p><h2>Everything a local stack should have done from the start</h2></div>
+<div class="features">
+<div class="feature reveal" style="--d:0ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg></div><h3>Graceful shutdown, always</h3><p>MariaDB is stopped with a real shutdown command and given time to flush, when you quit and when Windows logs off.</p></div>
+<div class="feature reveal" style="--d:70ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></div><h3>Port preflight</h3><p>Detects ports reserved by Hyper-V, WSL or Docker before starting, then suggests a free port or the exact admin command.</p></div>
+<div class="feature reveal" style="--d:140ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg></div><h3>Automatic backups</h3><p>Compressed per-database dumps every day and before every stop. Manual backups are kept forever.</p></div>
+<div class="feature reveal" style="--d:210ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Health checks in plain language</h3><p>Checks every table and turns scary log lines like “LSN in the future” into causes and fixes.</p></div>
+<div class="feature reveal" style="--d:280ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Verified official builds</h3><p>MariaDB, PHP and Apache come from their official sources and are checked against SHA-256 before use.</p></div>
+<div class="feature reveal" style="--d:350ms"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Safe by default</h3><p>Buffer pool sized from your RAM, localhost-only binding and a 256 MB redo log, out of the box.</p></div>
+</div>
+<div class="stats reveal">
+<div><b dir="ltr">SHA-256</b><span>every runtime verified</span></div>
+<div><b dir="ltr">127.0.0.1</b><span>localhost-only by default</span></div>
+<div><b dir="ltr">7 + 4</b><span>daily and weekly backups kept</span></div>
+<div><b dir="ltr">0</b><span>Windows services installed</span></div>
+</div>
+</div></section>
+
+<section class="section" id="screens"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">A closer look</p><h2>Clear, fast and built for daily use</h2></div>
+<div class="tabs reveal" data-tabs>
+<div class="tablist" role="tablist">
+<button type="button" role="tab" aria-selected="true" data-src="./screenshots/dashboard.png" data-alt="DuraStack Dashboard">Dashboard</button>
+<button type="button" role="tab" aria-selected="false" data-src="./screenshots/databases.png" data-alt="DuraStack Databases">Databases</button>
+<button type="button" role="tab" aria-selected="false" data-src="./screenshots/backups.png" data-alt="DuraStack Backups">Backups</button>
+<button type="button" role="tab" aria-selected="false" data-src="./screenshots/health.png" data-alt="DuraStack Health">Health</button>
+<button type="button" role="tab" aria-selected="false" data-src="./screenshots/logs.png" data-alt="DuraStack Logs">Logs</button>
+<button type="button" role="tab" aria-selected="false" data-src="./screenshots/settings.png" data-alt="DuraStack Settings">Settings</button>
+<button type="button" role="tab" aria-selected="false" data-src="./screenshots/dashboard-light.png" data-alt="DuraStack Light mode">Light mode</button>
+</div>
+<div class="window">
+<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>DuraStack</span></div>
+<img class="tab-img" src="./screenshots/dashboard.png" alt="DuraStack Dashboard" width="1224" height="761" loading="lazy">
+</div>
+</div>
+</div></section>
+
+<section class="section alt" id="start"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">Get started</p><h2>Up and running in three steps</h2></div>
+<ol class="steps">
+<li class="reveal" style="--d:0ms"><span class="num">1</span><h3>Install DuraStack</h3><p>Download the installer or the portable build from GitHub Releases.</p></li>
+<li class="reveal" style="--d:90ms"><span class="num">2</span><h3>Add the runtimes</h3><p>One click installs verified MariaDB and PHP. Import an Apache ZIP from Apache Lounge.</p></li>
+<li class="reveal" style="--d:180ms"><span class="num">3</span><h3>Start and forget</h3><p>Press Start. Backups, safe shutdown and health checks run on their own.</p></li>
+</ol>
+</div></section>
+
+<section class="section" id="guides"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">Free guides</p><h2>Fix common XAMPP and MySQL errors</h2><p class="sub">Step-by-step fixes that work with or without DuraStack.</p></div>
+<div class="cards">
+<a class="card reveal" style="--d:0ms" href="./xampp-mysql-shutdown-unexpectedly.html"><h3>Fix “Error: MySQL shutdown unexpectedly” in XAMPP</h3><p>The XAMPP control panel shows the same message for at least five different problems. The fix depends on the real cause, and the cause is alw…</p><span class="more">Read the guide<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="card reveal" style="--d:60ms" href="./mysql-port-3306-error-10013.html"><h3>Port 3306 blocked: error 10013 and Windows reserved ports</h3><p>netstat shows nothing on 3306, yet MySQL refuses to start with error 10013 (“an attempt was made to access a socket in a way forbidden by it…</p><span class="more">Read the guide<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="card reveal" style="--d:120ms" href="./innodb-log-sequence-number-in-the-future.html"><h3>“Log sequence number is in the future”: safe recovery</h3><p>This error means InnoDB’s data files and redo logs come from different moments. It is serious, but the data is usually still there. The rule…</p><span class="more">Read the guide<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="card reveal" style="--d:180ms" href="./cant-open-and-lock-privilege-tables.html"><h3>“Can’t open and lock privilege tables”: repair mysql.db</h3><p>The server reaches “ready”, then aborts because a system table in the mysql database is damaged. Your own databases are usually fine. Only t…</p><span class="more">Read the guide<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+</div>
+</div></section>
+
+<section class="section alt" id="faq"><div class="wrap narrow">
+<div class="head reveal"><h2>Frequently asked questions</h2></div>
+<div class="faq">
+<details class="reveal"><summary>Is DuraStack a fork of XAMPP?</summary><div class="ans"><p>No. It is written from scratch and is not affiliated with XAMPP or Apache Friends. It uses the official upstream builds of Apache, PHP and MariaDB.</p></div></details>
+<details class="reveal"><summary>Can I run it next to XAMPP?</summary><div class="ans"><p>Yes. It uses its own ports (3307 for MariaDB, 8080 for Apache) and its own data folder, so both can be installed at the same time.</p></div></details>
+<details class="reveal"><summary>Where is my data stored?</summary><div class="ans"><p>In %LOCALAPPDATA%\DuraStack\data, with backups in %LOCALAPPDATA%\DuraStack\backups.</p></div></details>
+<details class="reveal"><summary>What happens if the power goes out?</summary><div class="ans"><p>No software can stop a power cut, but the MariaDB config favors durability, so InnoDB recovers on the next start. The health check confirms it, and the latest backup is one click away.</p></div></details>
+<details class="reveal"><summary>Why does Windows show a SmartScreen warning?</summary><div class="ans"><p>The build is not code-signed yet. Click “More info” and then “Run anyway”. The full source code is on GitHub.</p></div></details>
+</div>
+</div></section>
+
+<section class="final"><div class="wrap">
+<div class="final-card reveal">
+<img src="./icon.png" alt="" width="64" height="64">
+<h2>Stop losing local databases</h2>
+<p>Free, open source and built for Windows developers.</p>
+<div class="actions"><a class="btn lg" href="https://github.com/sadeghtaheryfar/DuraStack/releases"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Download for Windows</a><a class="btn lg ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Star on GitHub</a></div>
+</div>
+</div></section>
 </main>
-<footer><div class="wrap">
-<p>Built by <a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a> · <a href="https://github.com/sadeghtaheryfar/DuraStack">GitHub</a> · MIT License</p>
-<p class="muted">DuraStack is an independent open-source project and is not affiliated with Apache Friends, XAMPP, Oracle or the MariaDB Foundation.</p>
+<footer class="footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="brand" href="./index.html"><img src="./icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<p>The crash-safe local PHP stack for Windows. Free and open source.</p>
+</div>
+<div><h4>Product</h4>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/releases">Releases</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack">Source code</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/issues">Report an issue</a>
+</div>
+<div><h4>Guides</h4>
+<a href="./xampp-mysql-shutdown-unexpectedly.html">Fix “Error: MySQL shutdown unexpectedly” in XAMPP</a>
+<a href="./mysql-port-3306-error-10013.html">Port 3306 blocked: error 10013 and Windows reserved ports</a>
+<a href="./innodb-log-sequence-number-in-the-future.html">“Log sequence number is in the future”: safe recovery</a>
+<a href="./cant-open-and-lock-privilege-tables.html">“Can’t open and lock privilege tables”: repair mysql.db</a>
+</div>
+<div><h4>Author</h4>
+<a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/blob/main/LICENSE">MIT License</a>
+</div>
+</div>
+<p class="foot-note">DuraStack is an independent open-source project and is not affiliated with Apache Friends, XAMPP, Oracle or the MariaDB Foundation.</p>
+<p class="foot-note">© 2026 Sadegh Taherifar</p>
 </div></footer>
 </body>
 </html>

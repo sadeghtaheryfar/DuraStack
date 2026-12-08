@@ -11,63 +11,122 @@
 <link rel="canonical" href="https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html">
 <link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html">
 <link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-mysql-shutdown-unexpectedly.html">
+<link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-mysql-shutdown-unexpectedly.html">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="DuraStack">
 <meta property="og:title" content="رفع ارور MySQL shutdown unexpectedly در زمپ (XAMPP) | راهنمای کامل">
 <meta property="og:description" content="آموزش قدم به قدم رفع خطای Error: MySQL shutdown unexpectedly در زمپ روی ویندوز: پیدا کردن علت واقعی در mysql_error.log، آزاد کردن پورت 3306، تعمیر جدول‌های خراب و برگرداندن دیتابیس بدون از دست رفتن اطلاعات.">
 <meta property="og:url" content="https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html">
 <meta property="og:image" content="https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png">
+<meta property="og:image:width" content="1224">
+<meta property="og:image:height" content="761">
 <meta property="og:locale" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="twitter:title" content="رفع ارور MySQL shutdown unexpectedly در زمپ (XAMPP) | راهنمای کامل">
+<meta name="twitter:description" content="آموزش قدم به قدم رفع خطای Error: MySQL shutdown unexpectedly در زمپ روی ویندوز: پیدا کردن علت واقعی در mysql_error.log، آزاد کردن پورت 3306، تعمیر جدول‌های خراب و برگرداندن دیتابیس بدون از دست رفتن اطلاعات.">
+<meta name="twitter:image" content="https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png">
+<meta name="theme-color" content="#070a14">
 <link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;700;800;900&display=swap">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"رفع ارور «MySQL shutdown unexpectedly» در زمپ","description":"آموزش قدم به قدم رفع خطای Error: MySQL shutdown unexpectedly در زمپ روی ویندوز: پیدا کردن علت واقعی در mysql_error.log، آزاد کردن پورت 3306، تعمیر جدول‌های خراب و برگرداندن دیتابیس بدون از دست رفتن اطلاعات.","inLanguage":"fa","step":[{"@type":"HowToStep","position":1,"name":"۱. قبل از هر کاری از پوشه data کپی بگیرید","text":"MySQL را در زمپ Stop کنید و کل پوشه C:\\xampp\\mysql\\data را جای امنی کپی کنید. خیلی از «راه حل‌های» اینترنتی فایل‌های داخل همین پوشه را جایگزین می‌کنند. اگر یکی‌شان خراب کند، فقط همین کپی نجاتتان می‌دهد."},{"@type":"HowToStep","position":2,"name":"۲. خطای واقعی را بخوانید","text":"در کنترل پنل روی Logs ← mysql_error.log بزنید، یا فایل C:\\xampp\\mysql\\data\\mysql_error.log را باز کنید و به انتهای آن بروید. خط‌های [ERROR] درست قبل از Aborting نشان می‌دهند کدام بخش زیر مربوط به شماست."},{"@type":"HowToStep","position":3,"name":"۳. خطای «Bind on TCP/IP port. Got error: 10013»","text":"پورت 3306 دست کس دیگری است: یا یک سرویس MySQL دیگر، یا خود ویندوز. Hyper-V، WSL و Docker از طریق WinNAT بازه‌هایی از پورت‌ها را رزرو می‌کنند که اغلب 3306 هم داخلشان است. با netsh interface ipv4 show excludedportrange protocol=tcp بررسی کنید. اگر 3306 داخل یکی از بازه‌ها بود، این دستورها را در ترمینال Administrator اجرا کنید تا پورت برای همیشه مال شما شود:"},{"@type":"HowToStep","position":4,"name":"۴. خطای «Can't open and lock privilege tables»","text":"جدول سیستمی mysql.db (موتور Aria) به خاطر خاموشی ناگهانی یا قطع برق خراب شده است. خط aria_recover_options=BACKUP,FORCE را زیر [mysqld] در my.ini اضافه کنید تا MariaDB موقع استارت خودش جدول را تعمیر کند. بعد با mysqlcheck -u root --all-databases --check مطمئن شوید بقیه جدول‌ها سالم‌اند."},{"@type":"HowToStep","position":5,"name":"۵. خطای «log sequence number … is in the future»","text":"فایل‌های InnoDB با هم نمی‌خوانند. تقریبا همیشه علتش این است که ibdata1، ib_logfile* یا aria_log* از پوشه backup کپی شده‌اند. کپی کردن را ادامه ندهید. سرور را با innodb_force_recovery فقط‌خواندنی بالا بیاورید، با mysqldump از همه دیتابیس‌ها خروجی بگیرید و در یک پوشه data تازه import کنید."},{"@type":"HowToStep","position":6,"name":"۶. سرور بالا می‌آید ولی با باز کردن یک جدول می‌میرد","text":"یک جدول خراب است، معمولا جدول cache یا session که ردیف‌های حجیم داشته. اگر داده‌اش مهم نیست (مثل جدول cache در لاراول)، آن را drop کنید و از نو بسازید. برای داده واقعی، از دیتابیس بدون آن جدول dump بگیرید و جدول را از بکاپ برگردانید."},{"@type":"HowToStep","position":7,"name":"۷. جلوگیری از تکرار","text":"همیشه قبل از خاموش کردن ویندوز MySQL را از پنل Stop کنید. مقدارهای خیلی کوچک پیش‌فرض زمپ (innodb_buffer_pool_size=16M و innodb_log_file_size=5M) را بزرگ کنید و بکاپ منظم بگیرید، یا از ابزاری استفاده کنید که همه این کارها را خودکار انجام می‌دهد."}]}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="../site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"رفع ارور «MySQL shutdown unexpectedly» در زمپ","description":"آموزش قدم به قدم رفع خطای Error: MySQL shutdown unexpectedly در زمپ روی ویندوز: پیدا کردن علت واقعی در mysql_error.log، آزاد کردن پورت 3306، تعمیر جدول‌های خراب و برگرداندن دیتابیس بدون از دست رفتن اطلاعات.","inLanguage":"fa","step":[{"@type":"HowToStep","position":1,"name":"۱. قبل از هر کاری از پوشه data کپی بگیرید","text":"MySQL را در زمپ Stop کنید و کل پوشه C:\\xampp\\mysql\\data را جای امنی کپی کنید. خیلی از «راه حل‌های» اینترنتی فایل‌های داخل همین پوشه را جایگزین می‌کنند. اگر یکی‌شان خراب کند، فقط همین کپی نجاتتان می‌دهد.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html#step-1"},{"@type":"HowToStep","position":2,"name":"۲. خطای واقعی را بخوانید","text":"در کنترل پنل روی Logs ← mysql_error.log بزنید، یا فایل C:\\xampp\\mysql\\data\\mysql_error.log را باز کنید و به انتهای آن بروید. خط‌های [ERROR] درست قبل از Aborting نشان می‌دهند کدام بخش زیر مربوط به شماست.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html#step-2"},{"@type":"HowToStep","position":3,"name":"۳. خطای «Bind on TCP/IP port. Got error: 10013»","text":"پورت 3306 دست کس دیگری است: یا یک سرویس MySQL دیگر، یا خود ویندوز. Hyper-V، WSL و Docker از طریق WinNAT بازه‌هایی از پورت‌ها را رزرو می‌کنند که اغلب 3306 هم داخلشان است. با netsh interface ipv4 show excludedportrange protocol=tcp بررسی کنید. اگر 3306 داخل یکی از بازه‌ها بود، این دستورها را در ترمینال Administrator اجرا کنید تا پورت برای همیشه مال شما شود:","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html#step-3"},{"@type":"HowToStep","position":4,"name":"۴. خطای «Can't open and lock privilege tables»","text":"جدول سیستمی mysql.db (موتور Aria) به خاطر خاموشی ناگهانی یا قطع برق خراب شده است. خط aria_recover_options=BACKUP,FORCE را زیر [mysqld] در my.ini اضافه کنید تا MariaDB موقع استارت خودش جدول را تعمیر کند. بعد با mysqlcheck -u root --all-databases --check مطمئن شوید بقیه جدول‌ها سالم‌اند.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html#step-4"},{"@type":"HowToStep","position":5,"name":"۵. خطای «log sequence number … is in the future»","text":"فایل‌های InnoDB با هم نمی‌خوانند. تقریبا همیشه علتش این است که ibdata1، ib_logfile* یا aria_log* از پوشه backup کپی شده‌اند. کپی کردن را ادامه ندهید. سرور را با innodb_force_recovery فقط‌خواندنی بالا بیاورید، با mysqldump از همه دیتابیس‌ها خروجی بگیرید و در یک پوشه data تازه import کنید.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html#step-5"},{"@type":"HowToStep","position":6,"name":"۶. سرور بالا می‌آید ولی با باز کردن یک جدول می‌میرد","text":"یک جدول خراب است، معمولا جدول cache یا session که ردیف‌های حجیم داشته. اگر داده‌اش مهم نیست (مثل جدول cache در لاراول)، آن را drop کنید و از نو بسازید. برای داده واقعی، از دیتابیس بدون آن جدول dump بگیرید و جدول را از بکاپ برگردانید.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html#step-6"},{"@type":"HowToStep","position":7,"name":"۷. جلوگیری از تکرار","text":"همیشه قبل از خاموش کردن ویندوز MySQL را از پنل Stop کنید. مقدارهای خیلی کوچک پیش‌فرض زمپ (innodb_buffer_pool_size=16M و innodb_log_file_size=5M) را بزرگ کنید و بکاپ منظم بگیرید، یا از ابزاری استفاده کنید که همه این کارها را خودکار انجام می‌دهد.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html#step-7"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"جایگزین کردن پوشه data با پوشه backup امن است؟","acceptedAnswer":{"@type":"Answer","text":"نه کاملا. کپی کردن ibdata1 یا فایل‌های aria_log از پوشه backup فایل‌هایی از دو زمان مختلف را قاطی می‌کند و باعث خطای log sequence number in the future می‌شود. روش امن‌تر گرفتن dump و import دوباره است."}},{"@type":"Question","name":"چرا MySQL بعد از ری‌استارت درست می‌شود و دوباره خراب می‌شود؟","acceptedAnswer":{"@type":"Answer","text":"Hyper-V و WSL بازه‌های رزرو پورت را موقع بوت انتخاب می‌کنند. گاهی 3306 داخلشان می‌افتد و گاهی نه. رزرو 3306 با دستور netsh مشکل را برای همیشه حل می‌کند."}},{"@type":"Question","name":"دیتابیس‌هایم از بین می‌روند؟","acceptedAnswer":{"@type":"Answer","text":"اگر اول از پوشه data کپی بگیرید و با dump و import برگردانید، نه. بیشتر وقت‌ها داده در تلاش‌های تعمیر از دست می‌رود، نه در خود کرش."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"رفع ارور «MySQL shutdown unexpectedly» در زمپ","inLanguage":"fa","dateModified":"2026-12-08","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"رفع ارور «MySQL shutdown unexpectedly» در زمپ","description":"آموزش قدم به قدم رفع خطای Error: MySQL shutdown unexpectedly در زمپ روی ویندوز: پیدا کردن علت واقعی در mysql_error.log، آزاد کردن پورت 3306، تعمیر جدول‌های خراب و برگرداندن دیتابیس بدون از دست رفتن اطلاعات.","inLanguage":"fa","image":"https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"},"mainEntityOfPage":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DuraStack","item":"https://sadeghtaheryfar.github.io/DuraStack/fa/"},{"@type":"ListItem","position":2,"name":"رفع ارور «MySQL shutdown unexpectedly» در زمپ","item":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html"}]}</script>
 </head>
-<body class="fa">
-<header class="nav"><div class="wrap">
-<a class="brand" href="../fa/index.html"><img src="../icon.png" alt="" width="32" height="32"> DuraStack</a>
-<nav>
+<body class="fa" data-copy="کپی" data-copied="کپی شد">
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="nav"><div class="wrap nav-inner">
+<a class="brand" href="../fa/index.html"><img src="../icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<nav class="links" aria-label="Main">
+<a href="../fa/index.html#features">امکانات</a>
+<a href="../fa/index.html#screens">تصاویر</a>
 <a href="../fa/index.html#guides">راهنماها</a>
-<a href="https://github.com/sadeghtaheryfar/DuraStack/releases">دانلود</a>
-<a class="gh" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>ستاره در گیت‌هاب</span></a>
+<a href="../fa/index.html#faq">سوالات</a>
+<a class="lang" href="../xampp-mysql-shutdown-unexpectedly.html" hreflang="en"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>English</span></a>
+<a class="btn sm ghost gh" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>ستاره در گیت‌هاب</span></a>
+<a class="btn sm" href="https://github.com/sadeghtaheryfar/DuraStack/releases">دانلود</a>
 </nav>
+<button class="menu" type="button" aria-label="منو" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
-<main class="wrap article">
-<p class="crumb"><a href="../fa/index.html#guides">راهنماها</a></p>
+<main id="main">
+<section class="article-hero">
+<div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div></div>
+<div class="wrap narrow">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../fa/index.html">DuraStack</a><span>/</span><a href="../fa/index.html#guides">راهنماها</a></nav>
 <h1>رفع ارور «MySQL shutdown unexpectedly» در زمپ</h1>
 <p class="lead">کنترل پنل زمپ برای دست‌کم پنج مشکل متفاوت همین یک پیام را نشان می‌دهد. راه حل به علت واقعی بستگی دارد و علت همیشه در یک فایل نوشته شده است. این راهنما نشان می‌دهد آن فایل را چطور بخوانید و هر حالت را بدون خراب کردن دیتابیس‌ها رفع کنید.</p>
-<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="../xampp-mysql-shutdown-unexpectedly.html" hreflang="en">English</a></p>
-<section class="step"><h2>۱. قبل از هر کاری از پوشه data کپی بگیرید</h2><p>MySQL را در زمپ Stop کنید و کل پوشه <code>C:\xampp\mysql\data</code> را جای امنی کپی کنید. خیلی از «راه حل‌های» اینترنتی فایل‌های داخل همین پوشه را جایگزین می‌کنند. اگر یکی‌شان خراب کند، فقط همین کپی نجاتتان می‌دهد.</p></section>
-<section class="step"><h2>۲. خطای واقعی را بخوانید</h2><p>در کنترل پنل روی <b>Logs ← mysql_error.log</b> بزنید، یا فایل <code>C:\xampp\mysql\data\mysql_error.log</code> را باز کنید و به انتهای آن بروید. خط‌های <code>[ERROR]</code> درست قبل از <code>Aborting</code> نشان می‌دهند کدام بخش زیر مربوط به شماست.</p></section>
-<section class="step"><h2>۳. خطای «Bind on TCP/IP port. Got error: 10013»</h2><p>پورت 3306 دست کس دیگری است: یا یک سرویس MySQL دیگر، یا خود ویندوز. Hyper-V، WSL و Docker از طریق WinNAT بازه‌هایی از پورت‌ها را رزرو می‌کنند که اغلب 3306 هم داخلشان است. با <code>netsh interface ipv4 show excludedportrange protocol=tcp</code> بررسی کنید. اگر 3306 داخل یکی از بازه‌ها بود، این دستورها را در ترمینال <b>Administrator</b> اجرا کنید تا پورت برای همیشه مال شما شود:</p><pre dir="ltr"><code>net stop winnat
+<p class="meta"><time datetime="2026-12-08">2026-12-08</time><span>·</span><span>7 مرحله</span><span>·</span><a href="../xampp-mysql-shutdown-unexpectedly.html" hreflang="en">English</a></p>
+</div></section>
+<div class="wrap article-layout">
+<aside class="toc" aria-label="در این صفحه"><div class="toc-inner">
+<p class="toc-title">در این صفحه</p>
+<a href="#step-1"><b>1</b><span>۱. قبل از هر کاری از پوشه data کپی بگیرید</span></a>
+<a href="#step-2"><b>2</b><span>۲. خطای واقعی را بخوانید</span></a>
+<a href="#step-3"><b>3</b><span>۳. خطای «Bind on TCP/IP port. Got error: 10013»</span></a>
+<a href="#step-4"><b>4</b><span>۴. خطای «Can't open and lock privilege tables»</span></a>
+<a href="#step-5"><b>5</b><span>۵. خطای «log sequence number … is in the future»</span></a>
+<a href="#step-6"><b>6</b><span>۶. سرور بالا می‌آید ولی با باز کردن یک جدول می‌میرد</span></a>
+<a href="#step-7"><b>7</b><span>۷. جلوگیری از تکرار</span></a>
+<a href="#faq"><b>?</b><span>سوال‌های متداول</span></a>
+</div></aside>
+<article class="article">
+<section class="step reveal" id="step-1"><div class="step-num">1</div><div class="step-body"><h2>۱. قبل از هر کاری از پوشه data کپی بگیرید</h2><p>MySQL را در زمپ Stop کنید و کل پوشه <code>C:\xampp\mysql\data</code> را جای امنی کپی کنید. خیلی از «راه حل‌های» اینترنتی فایل‌های داخل همین پوشه را جایگزین می‌کنند. اگر یکی‌شان خراب کند، فقط همین کپی نجاتتان می‌دهد.</p></div></section>
+<section class="step reveal" id="step-2"><div class="step-num">2</div><div class="step-body"><h2>۲. خطای واقعی را بخوانید</h2><p>در کنترل پنل روی <b>Logs ← mysql_error.log</b> بزنید، یا فایل <code>C:\xampp\mysql\data\mysql_error.log</code> را باز کنید و به انتهای آن بروید. خط‌های <code>[ERROR]</code> درست قبل از <code>Aborting</code> نشان می‌دهند کدام بخش زیر مربوط به شماست.</p></div></section>
+<section class="step reveal" id="step-3"><div class="step-num">3</div><div class="step-body"><h2>۳. خطای «Bind on TCP/IP port. Got error: 10013»</h2><p>پورت 3306 دست کس دیگری است: یا یک سرویس MySQL دیگر، یا خود ویندوز. Hyper-V، WSL و Docker از طریق WinNAT بازه‌هایی از پورت‌ها را رزرو می‌کنند که اغلب 3306 هم داخلشان است. با <code>netsh interface ipv4 show excludedportrange protocol=tcp</code> بررسی کنید. اگر 3306 داخل یکی از بازه‌ها بود، این دستورها را در ترمینال <b>Administrator</b> اجرا کنید تا پورت برای همیشه مال شما شود:</p><div class="code"><pre dir="ltr"><code>net stop winnat
 netsh int ipv4 add excludedportrange protocol=tcp startport=3306 numberofports=1
-net start winnat</code></pre></section>
-<section class="step"><h2>۴. خطای «Can't open and lock privilege tables»</h2><p>جدول سیستمی <code>mysql.db</code> (موتور Aria) به خاطر خاموشی ناگهانی یا قطع برق خراب شده است. خط <code>aria_recover_options=BACKUP,FORCE</code> را زیر <code>[mysqld]</code> در <code>my.ini</code> اضافه کنید تا MariaDB موقع استارت خودش جدول را تعمیر کند. بعد با <code>mysqlcheck -u root --all-databases --check</code> مطمئن شوید بقیه جدول‌ها سالم‌اند.</p></section>
-<section class="step"><h2>۵. خطای «log sequence number … is in the future»</h2><p>فایل‌های InnoDB با هم نمی‌خوانند. تقریبا همیشه علتش این است که <code>ibdata1</code>، <code>ib_logfile*</code> یا <code>aria_log*</code> از پوشه backup کپی شده‌اند. کپی کردن را ادامه ندهید. سرور را با <code>innodb_force_recovery</code> فقط‌خواندنی بالا بیاورید، با <code>mysqldump</code> از همه دیتابیس‌ها خروجی بگیرید و در یک پوشه data تازه import کنید.</p></section>
-<section class="step"><h2>۶. سرور بالا می‌آید ولی با باز کردن یک جدول می‌میرد</h2><p>یک جدول خراب است، معمولا جدول cache یا session که ردیف‌های حجیم داشته. اگر داده‌اش مهم نیست (مثل جدول <code>cache</code> در لاراول)، آن را drop کنید و از نو بسازید. برای داده واقعی، از دیتابیس بدون آن جدول dump بگیرید و جدول را از بکاپ برگردانید.</p></section>
-<section class="step"><h2>۷. جلوگیری از تکرار</h2><p>همیشه قبل از خاموش کردن ویندوز MySQL را از پنل Stop کنید. مقدارهای خیلی کوچک پیش‌فرض زمپ (<code>innodb_buffer_pool_size=16M</code> و <code>innodb_log_file_size=5M</code>) را بزرگ کنید و بکاپ منظم بگیرید، یا از ابزاری استفاده کنید که همه این کارها را خودکار انجام می‌دهد.</p></section>
-<aside class="cta">
-<h2>از رفع دستی این مشکل خسته شده‌اید؟</h2>
-<p>DuraStack یک استک محلی رایگان و متن‌باز برای ویندوز است. MariaDB را تمیز خاموش می‌کند، قبل از استارت پورت‌های رزرو‌شده را تشخیص می‌دهد، خطاهای لاگ را به زبان ساده توضیح می‌دهد و از دیتابیس‌ها بکاپ خودکار می‌گیرد.</p>
-<img src="../screenshots/dashboard.png" alt="DuraStack dashboard" loading="lazy" width="1344" height="821">
-<p><a class="btn" href="https://github.com/sadeghtaheryfar/DuraStack/releases">دریافت DuraStack</a> <a class="btn ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> ستاره در گیت‌هاب</a></p>
+net start winnat</code></pre></div></div></section>
+<section class="step reveal" id="step-4"><div class="step-num">4</div><div class="step-body"><h2>۴. خطای «Can't open and lock privilege tables»</h2><p>جدول سیستمی <code>mysql.db</code> (موتور Aria) به خاطر خاموشی ناگهانی یا قطع برق خراب شده است. خط <code>aria_recover_options=BACKUP,FORCE</code> را زیر <code>[mysqld]</code> در <code>my.ini</code> اضافه کنید تا MariaDB موقع استارت خودش جدول را تعمیر کند. بعد با <code>mysqlcheck -u root --all-databases --check</code> مطمئن شوید بقیه جدول‌ها سالم‌اند.</p></div></section>
+<section class="step reveal" id="step-5"><div class="step-num">5</div><div class="step-body"><h2>۵. خطای «log sequence number … is in the future»</h2><p>فایل‌های InnoDB با هم نمی‌خوانند. تقریبا همیشه علتش این است که <code>ibdata1</code>، <code>ib_logfile*</code> یا <code>aria_log*</code> از پوشه backup کپی شده‌اند. کپی کردن را ادامه ندهید. سرور را با <code>innodb_force_recovery</code> فقط‌خواندنی بالا بیاورید، با <code>mysqldump</code> از همه دیتابیس‌ها خروجی بگیرید و در یک پوشه data تازه import کنید.</p></div></section>
+<section class="step reveal" id="step-6"><div class="step-num">6</div><div class="step-body"><h2>۶. سرور بالا می‌آید ولی با باز کردن یک جدول می‌میرد</h2><p>یک جدول خراب است، معمولا جدول cache یا session که ردیف‌های حجیم داشته. اگر داده‌اش مهم نیست (مثل جدول <code>cache</code> در لاراول)، آن را drop کنید و از نو بسازید. برای داده واقعی، از دیتابیس بدون آن جدول dump بگیرید و جدول را از بکاپ برگردانید.</p></div></section>
+<section class="step reveal" id="step-7"><div class="step-num">7</div><div class="step-body"><h2>۷. جلوگیری از تکرار</h2><p>همیشه قبل از خاموش کردن ویندوز MySQL را از پنل Stop کنید. مقدارهای خیلی کوچک پیش‌فرض زمپ (<code>innodb_buffer_pool_size=16M</code> و <code>innodb_log_file_size=5M</code>) را بزرگ کنید و بکاپ منظم بگیرید، یا از ابزاری استفاده کنید که همه این کارها را خودکار انجام می‌دهد.</p></div></section>
+<aside class="cta-card reveal">
+<div class="cta-text"><h2>از رفع دستی این مشکل خسته شده‌اید؟</h2><p>DuraStack یک استک محلی رایگان و متن‌باز برای ویندوز است. MariaDB را تمیز خاموش می‌کند، قبل از استارت پورت‌های رزرو‌شده را تشخیص می‌دهد، خطاهای لاگ را به زبان ساده توضیح می‌دهد و از دیتابیس‌ها بکاپ خودکار می‌گیرد.</p>
+<div class="actions"><a class="btn" href="https://github.com/sadeghtaheryfar/DuraStack/releases"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>دریافت DuraStack</a><a class="btn ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>ستاره در گیت‌هاب</a></div></div>
+<img src="../screenshots/dashboard.png" alt="DuraStack dashboard" loading="lazy" width="1224" height="761">
 </aside>
-<section class="faq"><h2>سوال‌های متداول</h2>
-<details><summary>جایگزین کردن پوشه data با پوشه backup امن است؟</summary><p>نه کاملا. کپی کردن ibdata1 یا فایل‌های aria_log از پوشه backup فایل‌هایی از دو زمان مختلف را قاطی می‌کند و باعث خطای log sequence number in the future می‌شود. روش امن‌تر گرفتن dump و import دوباره است.</p></details>
-<details><summary>چرا MySQL بعد از ری‌استارت درست می‌شود و دوباره خراب می‌شود؟</summary><p>Hyper-V و WSL بازه‌های رزرو پورت را موقع بوت انتخاب می‌کنند. گاهی 3306 داخلشان می‌افتد و گاهی نه. رزرو 3306 با دستور netsh مشکل را برای همیشه حل می‌کند.</p></details>
-<details><summary>دیتابیس‌هایم از بین می‌روند؟</summary><p>اگر اول از پوشه data کپی بگیرید و با dump و import برگردانید، نه. بیشتر وقت‌ها داده در تلاش‌های تعمیر از دست می‌رود، نه در خود کرش.</p></details>
+<section class="faq" id="faq"><h2>سوال‌های متداول</h2>
+<details class="reveal"><summary>جایگزین کردن پوشه data با پوشه backup امن است؟</summary><div class="ans"><p>نه کاملا. کپی کردن ibdata1 یا فایل‌های aria_log از پوشه backup فایل‌هایی از دو زمان مختلف را قاطی می‌کند و باعث خطای log sequence number in the future می‌شود. روش امن‌تر گرفتن dump و import دوباره است.</p></div></details>
+<details class="reveal"><summary>چرا MySQL بعد از ری‌استارت درست می‌شود و دوباره خراب می‌شود؟</summary><div class="ans"><p>Hyper-V و WSL بازه‌های رزرو پورت را موقع بوت انتخاب می‌کنند. گاهی 3306 داخلشان می‌افتد و گاهی نه. رزرو 3306 با دستور netsh مشکل را برای همیشه حل می‌کند.</p></div></details>
+<details class="reveal"><summary>دیتابیس‌هایم از بین می‌روند؟</summary><div class="ans"><p>اگر اول از پوشه data کپی بگیرید و با dump و import برگردانید، نه. بیشتر وقت‌ها داده در تلاش‌های تعمیر از دست می‌رود، نه در خود کرش.</p></div></details>
 </section>
-<section><h2>راهنماهای مرتبط</h2><ul class="related">
-<li><a href="../fa/mysql-port-3306-error-10013.html">خطای 10013 و بسته بودن پورت 3306 در ویندوز</a></li>
-<li><a href="../fa/innodb-log-sequence-number-in-the-future.html">خطای «log sequence number is in the future»: بازیابی امن</a></li>
-<li><a href="../fa/cant-open-and-lock-privilege-tables.html">خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</a></li>
-</ul></section>
+<section class="related"><h2>راهنماهای مرتبط</h2><div class="cards">
+<a class="card reveal" href="../fa/mysql-port-3306-error-10013.html"><h3>خطای 10013 و بسته بودن پورت 3306 در ویندوز</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="card reveal" href="../fa/innodb-log-sequence-number-in-the-future.html"><h3>خطای «log sequence number is in the future»: بازیابی امن</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="card reveal" href="../fa/cant-open-and-lock-privilege-tables.html"><h3>خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+</div></section>
+</article>
+</div>
 </main>
-<footer><div class="wrap">
-<p>ساخته شده توسط <a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a> · <a href="https://github.com/sadeghtaheryfar/DuraStack">GitHub</a> · MIT License</p>
-<p class="muted">DuraStack یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.</p>
+<footer class="footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="brand" href="../fa/index.html"><img src="../icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<p>استک محلی امن برای PHP روی ویندوز. رایگان و متن‌باز.</p>
+</div>
+<div><h4>محصول</h4>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/releases">نسخه‌ها</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack">کد منبع</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/issues">گزارش مشکل</a>
+</div>
+<div><h4>راهنماها</h4>
+<a href="../fa/xampp-mysql-shutdown-unexpectedly.html">رفع ارور «MySQL shutdown unexpectedly» در زمپ</a>
+<a href="../fa/mysql-port-3306-error-10013.html">خطای 10013 و بسته بودن پورت 3306 در ویندوز</a>
+<a href="../fa/innodb-log-sequence-number-in-the-future.html">خطای «log sequence number is in the future»: بازیابی امن</a>
+<a href="../fa/cant-open-and-lock-privilege-tables.html">خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</a>
+</div>
+<div><h4>سازنده</h4>
+<a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/blob/main/LICENSE">مجوز MIT</a>
+</div>
+</div>
+<p class="foot-note">DuraStack یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.</p>
+<p class="foot-note">© 2026 Sadegh Taherifar</p>
 </div></footer>
 </body>
 </html>
