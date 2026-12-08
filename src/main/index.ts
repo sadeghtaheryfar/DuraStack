@@ -1,5 +1,6 @@
 import { join } from 'node:path'
 import { app, BrowserWindow, Menu, nativeImage, shell, Tray } from 'electron'
+import { runCapture } from './capture'
 import { registerIpc } from './ipc'
 import { resolvePaths } from './paths'
 import { Stack } from './stack'
@@ -90,6 +91,15 @@ if (!app.requestSingleInstanceLock()) {
     createTray()
     stack.startScheduler()
     if (stack.store.settings.startOnLaunch) void stack.startAll().catch(() => undefined)
+    const captureDir = process.env.STACKPILOT_CAPTURE
+    if (captureDir && win) {
+      const target = win
+      target.webContents.once('did-finish-load', () => {
+        void runCapture(stack, target, captureDir)
+          .catch((err: unknown) => console.error(err))
+          .finally(() => app.quit())
+      })
+    }
   })
 
   app.on('before-quit', (e) => {

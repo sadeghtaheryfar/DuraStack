@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفع خطای log sequence number is in the future در زمپ و MariaDB</title>
+<meta name="description" content="بازیابی امن دیتابیس بعد از خطای InnoDB log sequence number is in the future: استارت فقط‌خواندنی با innodb_force_recovery، گرفتن dump و import در پوشه data تازه.">
+<meta name="keywords" content="log sequence number is in the future, بازیابی دیتابیس زمپ, innodb_force_recovery زمپ, خرابی ibdata1, برگرداندن دیتابیس mysql">
+<meta name="author" content="Sadegh Taherifar">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sadeghtaheryfar.github.io/stackpilot/fa/innodb-log-sequence-number-in-the-future.html">
+<link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/stackpilot/fa/innodb-log-sequence-number-in-the-future.html">
+<link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/stackpilot/innodb-log-sequence-number-in-the-future.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="رفع خطای log sequence number is in the future در زمپ و MariaDB">
+<meta property="og:description" content="بازیابی امن دیتابیس بعد از خطای InnoDB log sequence number is in the future: استارت فقط‌خواندنی با innodb_force_recovery، گرفتن dump و import در پوشه data تازه.">
+<meta property="og:url" content="https://sadeghtaheryfar.github.io/stackpilot/fa/innodb-log-sequence-number-in-the-future.html">
+<meta property="og:image" content="https://sadeghtaheryfar.github.io/stackpilot/screenshots/dashboard.png">
+<meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"خطای «log sequence number is in the future»: بازیابی امن","description":"بازیابی امن دیتابیس بعد از خطای InnoDB log sequence number is in the future: استارت فقط‌خواندنی با innodb_force_recovery، گرفتن dump و import در پوشه data تازه.","inLanguage":"fa","step":[{"@type":"HowToStep","position":1,"name":"۱. اول کپی","text":"MySQL را متوقف کنید و از کل پوشه data کپی بگیرید. هر قدم زیر را می‌توانید از روی همین کپی دوباره امتحان کنید."},{"@type":"HowToStep","position":2,"name":"۲. استارت فقط‌خواندنی","text":"سرور را یک بار با گزینه force recovery در خط فرمان استارت کنید (نه در my.ini). از عدد 1 شروع کنید و فقط اگر بالا نیامد بالاتر بروید."},{"@type":"HowToStep","position":3,"name":"۳. dump گرفتن از همه دیتابیس‌ها","text":"از هر دیتابیس یک فایل جدا بگیرید تا یک جدول خراب جلوی بقیه را نگیرد. اگر جدولی سرور را کرش داد، آن را با --ignore-table=db.table کنار بگذارید."},{"@type":"HowToStep","position":4,"name":"۴. ساخت پوشه data تازه","text":"سرور را خاموش کنید و اسم پوشه data قدیمی را عوض کنید (پاکش نکنید). یک پوشه data تازه بسازید، سرور را عادی استارت کنید و dumpها را یکی‌یکی import کنید. بعد تعداد جدول‌ها را با نسخه قبلی مقایسه کنید."},{"@type":"HowToStep","position":5,"name":"۵. تنظیمات پیش‌فرض را بزرگ کنید","text":"زمپ با innodb_buffer_pool_size=16M و innodb_log_file_size=5M عرضه می‌شود و import‌های سنگین با این مقدارها کرش می‌کنند. روی هر کامپیوتر امروزی، 512M و 128M مقدارهای مناسبی هستند."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"می‌توانم ib_logfile0 و ib_logfile1 را پاک کنم؟","acceptedAnswer":{"@type":"Answer","text":"فقط بعد از یک خاموشی تمیز و تایید‌شده. بعد از کرش، پاک کردن redo log تراکنش‌های ثبت‌شده را دور می‌ریزد. اول dump بگیرید."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"خطای «log sequence number is in the future»: بازیابی امن","inLanguage":"fa","dateModified":"2026-12-08","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"}}</script>
+</head>
+<body class="fa">
+<header class="nav"><div class="wrap">
+<a class="brand" href="../fa/"><img src="../icon.png" alt="" width="32" height="32"> StackPilot</a>
+<nav>
+<a href="../fa/#guides">راهنماها</a>
+<a href="https://github.com/sadeghtaheryfar/stackpilot/releases">دانلود</a>
+<a class="gh" href="https://github.com/sadeghtaheryfar/stackpilot"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>ستاره در گیت‌هاب</span></a>
+</nav>
+</div></header>
+<main class="wrap article">
+<p class="crumb"><a href="../fa/#guides">راهنماها</a></p>
+<h1>خطای «log sequence number is in the future»: بازیابی امن</h1>
+<p class="lead">این خطا یعنی فایل‌های داده InnoDB و redo log مال دو زمان متفاوت‌اند. جدی است، ولی معمولا داده هنوز سر جایش است. قانون ساده است: داده را با dump بیرون بکشید و دیگر به فایل‌های موتور دست نزنید.</p>
+<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="../innodb-log-sequence-number-in-the-future.html" hreflang="en">English</a></p>
+<section class="step"><h2>۱. اول کپی</h2><p>MySQL را متوقف کنید و از کل پوشه data کپی بگیرید. هر قدم زیر را می‌توانید از روی همین کپی دوباره امتحان کنید.</p></section>
+<section class="step"><h2>۲. استارت فقط‌خواندنی</h2><p>سرور را یک بار با گزینه force recovery در خط فرمان استارت کنید (نه در my.ini). از عدد 1 شروع کنید و فقط اگر بالا نیامد بالاتر بروید.</p><pre dir="ltr"><code>mysqld --defaults-file=C:\xampp\mysql\bin\my.ini --standalone --innodb-force-recovery=1</code></pre></section>
+<section class="step"><h2>۳. dump گرفتن از همه دیتابیس‌ها</h2><p>از هر دیتابیس یک فایل جدا بگیرید تا یک جدول خراب جلوی بقیه را نگیرد. اگر جدولی سرور را کرش داد، آن را با <code>--ignore-table=db.table</code> کنار بگذارید.</p><pre dir="ltr"><code>mysqldump -u root --routines --skip-lock-tables mydb &gt; mydb.sql</code></pre></section>
+<section class="step"><h2>۴. ساخت پوشه data تازه</h2><p>سرور را خاموش کنید و اسم پوشه data قدیمی را عوض کنید (پاکش نکنید). یک پوشه data تازه بسازید، سرور را عادی استارت کنید و dumpها را یکی‌یکی import کنید. بعد تعداد جدول‌ها را با نسخه قبلی مقایسه کنید.</p></section>
+<section class="step"><h2>۵. تنظیمات پیش‌فرض را بزرگ کنید</h2><p>زمپ با <code>innodb_buffer_pool_size=16M</code> و <code>innodb_log_file_size=5M</code> عرضه می‌شود و import‌های سنگین با این مقدارها کرش می‌کنند. روی هر کامپیوتر امروزی، 512M و 128M مقدارهای مناسبی هستند.</p></section>
+<aside class="cta">
+<h2>از رفع دستی این مشکل خسته شده‌اید؟</h2>
+<p>StackPilot یک استک محلی رایگان و متن‌باز برای ویندوز است. MariaDB را تمیز خاموش می‌کند، قبل از استارت پورت‌های رزرو‌شده را تشخیص می‌دهد، خطاهای لاگ را به زبان ساده توضیح می‌دهد و از دیتابیس‌ها بکاپ خودکار می‌گیرد.</p>
+<img src="../screenshots/dashboard.png" alt="StackPilot dashboard" loading="lazy" width="1344" height="821">
+<p><a class="btn" href="https://github.com/sadeghtaheryfar/stackpilot/releases">دریافت StackPilot</a> <a class="btn ghost" href="https://github.com/sadeghtaheryfar/stackpilot"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> ستاره در گیت‌هاب</a></p>
+</aside>
+<section class="faq"><h2>سوال‌های متداول</h2>
+<details><summary>می‌توانم ib_logfile0 و ib_logfile1 را پاک کنم؟</summary><p>فقط بعد از یک خاموشی تمیز و تایید‌شده. بعد از کرش، پاک کردن redo log تراکنش‌های ثبت‌شده را دور می‌ریزد. اول dump بگیرید.</p></details>
+</section>
+<section><h2>راهنماهای مرتبط</h2><ul class="related">
+<li><a href="../fa/xampp-mysql-shutdown-unexpectedly.html">رفع ارور «MySQL shutdown unexpectedly» در زمپ</a></li>
+<li><a href="../fa/mysql-port-3306-error-10013.html">خطای 10013 و بسته بودن پورت 3306 در ویندوز</a></li>
+<li><a href="../fa/cant-open-and-lock-privilege-tables.html">خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</a></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<p>ساخته شده توسط <a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a> · <a href="https://github.com/sadeghtaheryfar/stackpilot">GitHub</a> · MIT License</p>
+<p class="muted">StackPilot یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.</p>
+</div></footer>
+</body>
+</html>

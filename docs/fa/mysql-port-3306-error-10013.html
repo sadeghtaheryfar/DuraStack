@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفع خطای 10013 پورت 3306 در MySQL و زمپ | رزرو پورت در ویندوز</title>
+<meta name="description" content="چرا MySQL یا MariaDB در ویندوز ۱۰ و ۱۱ با خطای Got error: 10013 اجرا نمی‌شود در حالی که پورت 3306 آزاد است، و چطور پورت را با netsh برای همیشه رزرو کنیم.">
+<meta name="keywords" content="خطای 10013 mysql, پورت 3306 زمپ, رزرو پورت ویندوز, winnat 3306, مشکل پورت mysql ویندوز 11">
+<meta name="author" content="Sadegh Taherifar">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sadeghtaheryfar.github.io/stackpilot/fa/mysql-port-3306-error-10013.html">
+<link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/stackpilot/fa/mysql-port-3306-error-10013.html">
+<link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/stackpilot/mysql-port-3306-error-10013.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="رفع خطای 10013 پورت 3306 در MySQL و زمپ | رزرو پورت در ویندوز">
+<meta property="og:description" content="چرا MySQL یا MariaDB در ویندوز ۱۰ و ۱۱ با خطای Got error: 10013 اجرا نمی‌شود در حالی که پورت 3306 آزاد است، و چطور پورت را با netsh برای همیشه رزرو کنیم.">
+<meta property="og:url" content="https://sadeghtaheryfar.github.io/stackpilot/fa/mysql-port-3306-error-10013.html">
+<meta property="og:image" content="https://sadeghtaheryfar.github.io/stackpilot/screenshots/dashboard.png">
+<meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"خطای 10013 و بسته بودن پورت 3306 در ویندوز","description":"چرا MySQL یا MariaDB در ویندوز ۱۰ و ۱۱ با خطای Got error: 10013 اجرا نمی‌شود در حالی که پورت 3306 آزاد است، و چطور پورت را با netsh برای همیشه رزرو کنیم.","inLanguage":"fa","step":[{"@type":"HowToStep","position":1,"name":"علت","text":"وقتی Hyper-V، WSL 2، Docker Desktop یا Windows Sandbox نصب باشد، سرویس WinNAT موقع بوت بازه‌هایی از پورت‌های TCP را رزرو می‌کند. هیچ برنامه‌ای نمی‌تواند روی پورت‌های این بازه‌ها گوش بدهد و این بازه‌ها بعد از هر ری‌استارت جابه‌جا می‌شوند. برای همین MySQL یک روز کار می‌کند و روز بعد نه."},{"@type":"HowToStep","position":2,"name":"بررسی","text":"این دستور را اجرا کنید و دنبال بازه‌ای بگردید که 3306 داخلش باشد (مثلا 3257 3356):"},{"@type":"HowToStep","position":3,"name":"راه حل دائمی","text":"PowerShell یا CMD را با Run as Administrator باز کنید و این سه دستور را بزنید. بازه‌هایی که با * علامت خورده‌اند رزرو خود شما هستند، بعد از ری‌استارت هم می‌مانند و برنامه شما می‌تواند از آن‌ها استفاده کند."},{"@type":"HowToStep","position":4,"name":"راه دیگر: عوض کردن پورت","text":"اگر دسترسی ادمین ندارید، در فایل my.ini مقدار port= را هم در بخش [client] و هم در [mysqld] به یک پورت آزاد تغییر دهید و فایل .env پروژه را هم به‌روز کنید."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"رزرو پورت WSL یا Docker را خراب می‌کند؟","acceptedAnswer":{"@type":"Answer","text":"نه. WinNAT برای بازه‌های خودش پورت‌های دیگری انتخاب می‌کند."}},{"@type":"Question","name":"برای آپاچی روی پورت 80 هم لازم است؟","acceptedAnswer":{"@type":"Answer","text":"فقط اگر در لیست excludedportrange پورت 80 یا 443 دیده شود. همین دستور با startport=80 کار می‌کند."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"خطای 10013 و بسته بودن پورت 3306 در ویندوز","inLanguage":"fa","dateModified":"2026-12-08","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"}}</script>
+</head>
+<body class="fa">
+<header class="nav"><div class="wrap">
+<a class="brand" href="../fa/"><img src="../icon.png" alt="" width="32" height="32"> StackPilot</a>
+<nav>
+<a href="../fa/#guides">راهنماها</a>
+<a href="https://github.com/sadeghtaheryfar/stackpilot/releases">دانلود</a>
+<a class="gh" href="https://github.com/sadeghtaheryfar/stackpilot"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>ستاره در گیت‌هاب</span></a>
+</nav>
+</div></header>
+<main class="wrap article">
+<p class="crumb"><a href="../fa/#guides">راهنماها</a></p>
+<h1>خطای 10013 و بسته بودن پورت 3306 در ویندوز</h1>
+<p class="lead"><code>netstat</code> چیزی روی پورت 3306 نشان نمی‌دهد، ولی MySQL با خطای 10013 بالا نمی‌آید. پورت اشغال نیست، بلکه ویندوز آن را رزرو کرده است.</p>
+<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="../mysql-port-3306-error-10013.html" hreflang="en">English</a></p>
+<section class="step"><h2>علت</h2><p>وقتی Hyper-V، WSL 2، Docker Desktop یا Windows Sandbox نصب باشد، سرویس WinNAT موقع بوت بازه‌هایی از پورت‌های TCP را رزرو می‌کند. هیچ برنامه‌ای نمی‌تواند روی پورت‌های این بازه‌ها گوش بدهد و این بازه‌ها بعد از هر ری‌استارت جابه‌جا می‌شوند. برای همین MySQL یک روز کار می‌کند و روز بعد نه.</p></section>
+<section class="step"><h2>بررسی</h2><p>این دستور را اجرا کنید و دنبال بازه‌ای بگردید که 3306 داخلش باشد (مثلا <code>3257 3356</code>):</p><pre dir="ltr"><code>netsh interface ipv4 show excludedportrange protocol=tcp</code></pre></section>
+<section class="step"><h2>راه حل دائمی</h2><p>PowerShell یا CMD را <b>با Run as Administrator</b> باز کنید و این سه دستور را بزنید. بازه‌هایی که با <code>*</code> علامت خورده‌اند رزرو خود شما هستند، بعد از ری‌استارت هم می‌مانند و برنامه شما می‌تواند از آن‌ها استفاده کند.</p><pre dir="ltr"><code>net stop winnat
+netsh int ipv4 add excludedportrange protocol=tcp startport=3306 numberofports=1
+net start winnat</code></pre></section>
+<section class="step"><h2>راه دیگر: عوض کردن پورت</h2><p>اگر دسترسی ادمین ندارید، در فایل <code>my.ini</code> مقدار <code>port=</code> را هم در بخش <code>[client]</code> و هم در <code>[mysqld]</code> به یک پورت آزاد تغییر دهید و فایل <code>.env</code> پروژه را هم به‌روز کنید.</p></section>
+<aside class="cta">
+<h2>از رفع دستی این مشکل خسته شده‌اید؟</h2>
+<p>StackPilot یک استک محلی رایگان و متن‌باز برای ویندوز است. MariaDB را تمیز خاموش می‌کند، قبل از استارت پورت‌های رزرو‌شده را تشخیص می‌دهد، خطاهای لاگ را به زبان ساده توضیح می‌دهد و از دیتابیس‌ها بکاپ خودکار می‌گیرد.</p>
+<img src="../screenshots/dashboard.png" alt="StackPilot dashboard" loading="lazy" width="1344" height="821">
+<p><a class="btn" href="https://github.com/sadeghtaheryfar/stackpilot/releases">دریافت StackPilot</a> <a class="btn ghost" href="https://github.com/sadeghtaheryfar/stackpilot"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> ستاره در گیت‌هاب</a></p>
+</aside>
+<section class="faq"><h2>سوال‌های متداول</h2>
+<details><summary>رزرو پورت WSL یا Docker را خراب می‌کند؟</summary><p>نه. WinNAT برای بازه‌های خودش پورت‌های دیگری انتخاب می‌کند.</p></details>
+<details><summary>برای آپاچی روی پورت 80 هم لازم است؟</summary><p>فقط اگر در لیست excludedportrange پورت 80 یا 443 دیده شود. همین دستور با startport=80 کار می‌کند.</p></details>
+</section>
+<section><h2>راهنماهای مرتبط</h2><ul class="related">
+<li><a href="../fa/xampp-mysql-shutdown-unexpectedly.html">رفع ارور «MySQL shutdown unexpectedly» در زمپ</a></li>
+<li><a href="../fa/innodb-log-sequence-number-in-the-future.html">خطای «log sequence number is in the future»: بازیابی امن</a></li>
+<li><a href="../fa/cant-open-and-lock-privilege-tables.html">خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</a></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<p>ساخته شده توسط <a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a> · <a href="https://github.com/sadeghtaheryfar/stackpilot">GitHub</a> · MIT License</p>
+<p class="muted">StackPilot یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.</p>
+</div></footer>
+</body>
+</html>

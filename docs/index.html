@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StackPilot: a crash-safe XAMPP alternative for Windows (Apache, PHP, MariaDB)</title>
+<meta name="description" content="Free, open-source local development stack for Windows with Apache, PHP and MariaDB: graceful shutdown, reserved-port detection, health checks and automatic database backups.">
+
+<meta name="author" content="Sadegh Taherifar">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sadeghtaheryfar.github.io/stackpilot/">
+<link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/stackpilot/">
+<link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/stackpilot/fa/index.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="StackPilot: a crash-safe XAMPP alternative for Windows (Apache, PHP, MariaDB)">
+<meta property="og:description" content="Free, open-source local development stack for Windows with Apache, PHP and MariaDB: graceful shutdown, reserved-port detection, health checks and automatic database backups.">
+<meta property="og:url" content="https://sadeghtaheryfar.github.io/stackpilot/">
+<meta property="og:image" content="https://sadeghtaheryfar.github.io/stackpilot/screenshots/dashboard.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="./icon.png">
+<link rel="stylesheet" href="./style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StackPilot","operatingSystem":"Windows 10, Windows 11","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free, open-source local development stack for Windows with Apache, PHP and MariaDB: graceful shutdown, reserved-port detection, health checks and automatic database backups.","url":"https://sadeghtaheryfar.github.io/stackpilot","downloadUrl":"https://github.com/sadeghtaheryfar/stackpilot/releases","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"},"license":"https://opensource.org/licenses/MIT"}</script>
+</head>
+<body class="en">
+<header class="nav"><div class="wrap">
+<a class="brand" href="./"><img src="./icon.png" alt="" width="32" height="32"> StackPilot</a>
+<nav>
+<a href="./#guides">Guides</a>
+<a href="https://github.com/sadeghtaheryfar/stackpilot/releases">Download</a>
+<a class="gh" href="https://github.com/sadeghtaheryfar/stackpilot"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Star on GitHub</span></a>
+</nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Open source · Free · Windows</p>
+<h1>The local PHP stack that<br><span>doesn’t lose your data</span></h1>
+<p class="lead">StackPilot runs Apache, PHP and MariaDB on Windows, and it is built against the exact failures that corrupt local databases: killed servers, Windows-reserved ports and missing backups.</p>
+<p class="actions"><a class="btn" href="https://github.com/sadeghtaheryfar/stackpilot/releases">Download</a> <a class="btn ghost" href="https://github.com/sadeghtaheryfar/stackpilot"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Star on GitHub</a></p>
+<img class="shot" src="./screenshots/dashboard.png" alt="StackPilot dashboard" width="1344" height="821">
+</div></section>
+<section class="wrap features">
+<div class="feature"><h3>Graceful shutdown, always</h3><p>MariaDB is stopped with a real shutdown command and given time to flush. It stops cleanly when you quit, and when Windows logs off.</p></div>
+<div class="feature"><h3>Port preflight</h3><p>Detects ports reserved by Hyper-V, WSL or Docker (WinNAT) before starting, then suggests a free port or the exact admin fix.</p></div>
+<div class="feature"><h3>Automatic backups</h3><p>Daily and pre-stop dumps of every database (gzip, --single-transaction), with retention rules and one-click restore.</p></div>
+<div class="feature"><h3>Health checks in plain language</h3><p>Checks every table and translates scary log lines like “LSN in the future” into causes and fixes.</p></div>
+<div class="feature"><h3>Verified official builds</h3><p>Downloads MariaDB, PHP and Apache from their official sources and verifies SHA-256 before use. Nothing is bundled.</p></div>
+<div class="feature"><h3>Safe defaults</h3><p>Buffer pool sized from your RAM, a 256M redo log, doublewrite, full durability and Aria auto-repair, out of the box.</p></div>
+</section>
+<section class="wrap gallery">
+<img src="./screenshots/backups.png" alt="Backups" loading="lazy" width="1344" height="821">
+<img src="./screenshots/health.png" alt="Health check" loading="lazy" width="1344" height="821">
+</section>
+<section class="wrap" id="guides"><h2>Fix common XAMPP and MySQL errors</h2>
+<div class="cards">
+<a class="card" href="./xampp-mysql-shutdown-unexpectedly.html"><h3>Fix “Error: MySQL shutdown unexpectedly” in XAMPP</h3><p>The XAMPP control panel shows the same message for at least five different problems. The fix depends on the real cause, and the cause is always writte…</p></a>
+<a class="card" href="./mysql-port-3306-error-10013.html"><h3>Port 3306 blocked: error 10013 and Windows reserved ports</h3><p>netstat shows nothing on 3306, yet MySQL refuses to start with error 10013 (“an attempt was made to access a socket in a way forbidden by its access p…</p></a>
+<a class="card" href="./innodb-log-sequence-number-in-the-future.html"><h3>“Log sequence number is in the future”: safe recovery</h3><p>This error means InnoDB’s data files and redo logs come from different moments. It is serious, but the data is usually still there. The rule is simple…</p></a>
+<a class="card" href="./cant-open-and-lock-privilege-tables.html"><h3>“Can’t open and lock privilege tables”: repair mysql.db</h3><p>The server reaches “ready”, then aborts because a system table in the mysql database is damaged. Your own databases are usually fine. Only the user an…</p></a>
+</div>
+<p class="muted"><a href="./fa/">فارسی</a></p>
+</section>
+</main>
+<footer><div class="wrap">
+<p>Built by <a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a> · <a href="https://github.com/sadeghtaheryfar/stackpilot">GitHub</a> · MIT License</p>
+<p class="muted">StackPilot is an independent open-source project and is not affiliated with Apache Friends, XAMPP, Oracle or the MariaDB Foundation.</p>
+</div></footer>
+</body>
+</html>
