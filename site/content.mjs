@@ -1,7 +1,7 @@
 export const SITE = {
-  url: 'https://sadeghtaheryfar.github.io/durastack',
-  repo: 'https://github.com/sadeghtaheryfar/durastack',
-  releases: 'https://github.com/sadeghtaheryfar/durastack/releases',
+  url: 'https://sadeghtaheryfar.github.io/DuraStack',
+  repo: 'https://github.com/sadeghtaheryfar/DuraStack',
+  releases: 'https://github.com/sadeghtaheryfar/DuraStack/releases',
   author: 'Sadegh Taherifar',
   authorUrl: 'https://github.com/sadeghtaheryfar'
 }

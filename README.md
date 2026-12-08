@@ -9,15 +9,15 @@
 A modern XAMPP alternative built against the exact failures that corrupt local databases:
 killed servers, power cuts, Windows-reserved ports and missing backups.
 
-[![CI](https://github.com/sadeghtaheryfar/durastack/actions/workflows/ci.yml/badge.svg)](https://github.com/sadeghtaheryfar/durastack/actions/workflows/ci.yml)
+[![CI](https://github.com/sadeghtaheryfar/DuraStack/actions/workflows/ci.yml/badge.svg)](https://github.com/sadeghtaheryfar/DuraStack/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-6366f1.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-14b8a6.svg)
 ![Electron](https://img.shields.io/badge/Electron-45-47848f.svg)
 
-[Download](https://github.com/sadeghtaheryfar/durastack/releases) ·
-[Website](https://sadeghtaheryfar.github.io/durastack/) ·
+[Download](https://github.com/sadeghtaheryfar/DuraStack/releases) ·
+[Website](https://sadeghtaheryfar.github.io/DuraStack/) ·
 [XAMPP error guides](#fix-guides-for-common-xampp-mysql-errors) ·
-[فارسی](https://sadeghtaheryfar.github.io/durastack/fa/)
+[فارسی](https://sadeghtaheryfar.github.io/DuraStack/fa/)
 
 <img src="docs/screenshots/dashboard.png" alt="DuraStack dashboard showing MariaDB running, Apache and PHP runtimes and port preflight" width="860">
 
@@ -60,7 +60,7 @@ delete `ibdata1` on a forum's advice, and hope. Most of those failures come from
 
 ## Install
 
-1. Download the latest installer or portable build from [Releases](https://github.com/sadeghtaheryfar/durastack/releases).
+1. Download the latest installer or portable build from [Releases](https://github.com/sadeghtaheryfar/DuraStack/releases).
 2. Run it. The build is not code-signed yet, so Windows SmartScreen may show "Windows protected your PC". Click **More info** then **Run anyway**.
 3. Open DuraStack, click **Install** next to MariaDB and PHP, import an Apache ZIP from [Apache Lounge](https://www.apachelounge.com/download/), then press **Start**.
 
@@ -80,17 +80,17 @@ mariadb --host=127.0.0.1 --port=3307 --user=root < my-database.sql
 
 Step-by-step guides, also available in Persian:
 
-- [XAMPP: Error: MySQL shutdown unexpectedly](https://sadeghtaheryfar.github.io/durastack/xampp-mysql-shutdown-unexpectedly.html)
-- [MySQL port 3306 error 10013 (blocked by Hyper-V / WinNAT)](https://sadeghtaheryfar.github.io/durastack/mysql-port-3306-error-10013.html)
-- [InnoDB: log sequence number is in the future](https://sadeghtaheryfar.github.io/durastack/innodb-log-sequence-number-in-the-future.html)
-- [Fatal error: Can't open and lock privilege tables](https://sadeghtaheryfar.github.io/durastack/cant-open-and-lock-privilege-tables.html)
+- [XAMPP: Error: MySQL shutdown unexpectedly](https://sadeghtaheryfar.github.io/DuraStack/xampp-mysql-shutdown-unexpectedly.html)
+- [MySQL port 3306 error 10013 (blocked by Hyper-V / WinNAT)](https://sadeghtaheryfar.github.io/DuraStack/mysql-port-3306-error-10013.html)
+- [InnoDB: log sequence number is in the future](https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html)
+- [Fatal error: Can't open and lock privilege tables](https://sadeghtaheryfar.github.io/DuraStack/cant-open-and-lock-privilege-tables.html)
 
 ## Development
 
 Requires Node.js 22+ on Windows.
 
 ```bash
-git clone https://github.com/sadeghtaheryfar/durastack.git
+git clone https://github.com/sadeghtaheryfar/DuraStack.git
 cd durastack
 npm install
 npm run dev

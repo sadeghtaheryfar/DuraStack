@@ -6,13 +6,13 @@
   "main": "./out/main/index.js",
   "author": "Sadegh Taherifar",
   "license": "MIT",
-  "homepage": "https://github.com/sadeghtaheryfar/durastack",
+  "homepage": "https://github.com/sadeghtaheryfar/DuraStack",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sadeghtaheryfar/durastack.git"
+    "url": "https://github.com/sadeghtaheryfar/DuraStack.git"
   },
   "bugs": {
-    "url": "https://github.com/sadeghtaheryfar/durastack/issues"
+    "url": "https://github.com/sadeghtaheryfar/DuraStack/issues"
   },
   "keywords": [
     "xampp-alternative",

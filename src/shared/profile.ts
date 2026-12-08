@@ -16,4 +16,4 @@ export const profile = {
   ] as ProfileLink[]
 }
 
-export const repoUrl = 'https://github.com/sadeghtaheryfar/durastack'
+export const repoUrl = 'https://github.com/sadeghtaheryfar/DuraStack'
