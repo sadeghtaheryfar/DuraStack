@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
-import type { StackPilotApi } from '@shared/api'
+import type { DuraStackApi } from '@shared/api'
 
 const CHANNELS = new Set(['state', 'progress', 'log', 'backup-progress', 'backups'])
 
@@ -8,7 +8,7 @@ const invoke =
   (...args: unknown[]): Promise<never> =>
     ipcRenderer.invoke(channel, ...args) as Promise<never>
 
-const api: StackPilotApi = {
+const api: DuraStackApi = {
   getState: invoke('state:get'),
   install: invoke('runtime:install'),
   cancelInstall: invoke('runtime:cancel'),
@@ -34,7 +34,7 @@ const api: StackPilotApi = {
     const listener = (_e: IpcRendererEvent, payload: unknown): void => cb(payload)
     ipcRenderer.on(channel, listener)
     return () => ipcRenderer.removeListener(channel, listener)
-  }) as StackPilotApi['on']
+  }) as DuraStackApi['on']
 }
 
-contextBridge.exposeInMainWorld('stackpilot', api)
+contextBridge.exposeInMainWorld('durastack', api)

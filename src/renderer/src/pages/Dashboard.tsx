@@ -77,7 +77,7 @@ function ServiceCard({ s, busy, onToggle }: { s: ServiceStatus; busy: boolean; o
           {up ? (s.id === 'mariadb' ? 'Stop safely' : 'Stop') : 'Start'}
         </Button>
         {s.id === 'apache' && up && (
-          <Button onClick={() => void window.stackpilot.openExternal(`http://localhost:${s.port}/`)} icon={<ExternalLink className="size-4" />}>
+          <Button onClick={() => void window.durastack.openExternal(`http://localhost:${s.port}/`)} icon={<ExternalLink className="size-4" />}>
             Open
           </Button>
         )}
@@ -116,7 +116,7 @@ function PortRow({ label, c, suggestion }: { label: string; c: PortCheck; sugges
               <pre className="whitespace-pre-wrap">{c.adminFix.join('\n')}</pre>
               <button
                 className="absolute top-2 right-2 rounded-md p-1 text-slate-400 hover:bg-white/10 hover:text-white"
-                onClick={() => void act(() => window.stackpilot.copy(c.adminFix!.join('\r\n')), 'Copied. Paste into an Administrator terminal.')}
+                onClick={() => void act(() => window.durastack.copy(c.adminFix!.join('\r\n')), 'Copied. Paste into an Administrator terminal.')}
                 aria-label="Copy commands"
               >
                 <Copy className="size-4" />
@@ -147,8 +147,8 @@ export function Dashboard({ go }: { go: (p: Page) => void }): React.JSX.Element 
 
   const toggle = (s: ServiceStatus): Promise<void> =>
     s.state === 'running'
-      ? run(s.id, () => window.stackpilot.stop(s.id), `${s.id === 'mariadb' ? 'MariaDB' : 'Apache'} stopped`)
-      : run(s.id, () => window.stackpilot.start(s.id), `${s.id === 'mariadb' ? 'MariaDB' : 'Apache'} is running`)
+      ? run(s.id, () => window.durastack.stop(s.id), `${s.id === 'mariadb' ? 'MariaDB' : 'Apache'} stopped`)
+      : run(s.id, () => window.durastack.start(s.id), `${s.id === 'mariadb' ? 'MariaDB' : 'Apache'} is running`)
 
   return (
     <>
@@ -157,15 +157,15 @@ export function Dashboard({ go }: { go: (p: Page) => void }): React.JSX.Element 
         subtitle="Your local stack, protected against crashes, port conflicts and data loss."
         actions={
           <>
-            <Button onClick={() => void window.stackpilot.openPath('www')} icon={<FolderOpen className="size-4" />}>
+            <Button onClick={() => void window.durastack.openPath('www')} icon={<FolderOpen className="size-4" />}>
               Projects folder
             </Button>
             {anyUp ? (
-              <Button variant="danger" loading={busy === 'all'} onClick={() => void run('all', () => window.stackpilot.stopAll(), 'All services stopped safely')} icon={<Square className="size-4" />}>
+              <Button variant="danger" loading={busy === 'all'} onClick={() => void run('all', () => window.durastack.stopAll(), 'All services stopped safely')} icon={<Square className="size-4" />}>
                 Stop all
               </Button>
             ) : (
-              <Button variant="primary" disabled={!ready} loading={busy === 'all'} onClick={() => void run('all', () => window.stackpilot.startAll(), 'Stack is up')} icon={<Play className="size-4" />}>
+              <Button variant="primary" disabled={!ready} loading={busy === 'all'} onClick={() => void run('all', () => window.durastack.startAll(), 'Stack is up')} icon={<Play className="size-4" />}>
                 Start all
               </Button>
             )}
@@ -218,14 +218,14 @@ export function Dashboard({ go }: { go: (p: Page) => void }): React.JSX.Element 
                     </div>
                     <div className="flex gap-2">
                       {!inst && r.id === 'apache' && (
-                        <Button variant="ghost" onClick={() => void act(() => window.stackpilot.importArchive('apache'), 'Apache imported and verified')} icon={<Upload className="size-4" />}>
+                        <Button variant="ghost" onClick={() => void act(() => window.durastack.importArchive('apache'), 'Apache imported and verified')} icon={<Upload className="size-4" />}>
                           Import ZIP
                         </Button>
                       )}
                       <Button
                         variant={inst ? 'secondary' : 'primary'}
                         loading={active}
-                        onClick={() => void act(() => window.stackpilot.install(r.id), `${r.name} is ready`)}
+                        onClick={() => void act(() => window.durastack.install(r.id), `${r.name} is ready`)}
                         icon={<Download className="size-4" />}
                       >
                         {inst ? 'Update' : 'Install'}
@@ -251,7 +251,7 @@ export function Dashboard({ go }: { go: (p: Page) => void }): React.JSX.Element 
                       {r.id === 'apache' && (
                         <>
                           {' '}
-                          <button className="underline" onClick={() => void window.stackpilot.openExternal('https://www.apachelounge.com/download/')}>
+                          <button className="underline" onClick={() => void window.durastack.openExternal('https://www.apachelounge.com/download/')}>
                             Download it in your browser
                           </button>{' '}
                           and use Import ZIP. It is still verified against the official checksum.
@@ -271,7 +271,7 @@ export function Dashboard({ go }: { go: (p: Page) => void }): React.JSX.Element 
               <h2 className="font-semibold text-slate-900 dark:text-white">Port preflight</h2>
               <p className="text-xs text-slate-500">Detects Hyper-V / WSL port reservations.</p>
             </div>
-            <Button loading={busy === 'pre'} onClick={() => void run('pre', async () => setPre(await window.stackpilot.preflight()))} icon={<Radar className="size-4" />}>
+            <Button loading={busy === 'pre'} onClick={() => void run('pre', async () => setPre(await window.durastack.preflight()))} icon={<Radar className="size-4" />}>
               Check
             </Button>
           </div>
@@ -282,7 +282,7 @@ export function Dashboard({ go }: { go: (p: Page) => void }): React.JSX.Element 
             </div>
           ) : (
             <p className="text-sm text-slate-500">
-              Run a check before starting to catch blocked ports. StackPilot also checks automatically on every start.
+              Run a check before starting to catch blocked ports. DuraStack also checks automatically on every start.
             </p>
           )}
         </Card>

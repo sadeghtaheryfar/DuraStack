@@ -23,7 +23,7 @@ export function Health(): React.JSX.Element {
             loading={busy}
             onClick={async () => {
               setBusy(true)
-              setReport(await act(() => window.stackpilot.health()))
+              setReport(await act(() => window.durastack.health()))
               setBusy(false)
             }}
             icon={<Stethoscope className="size-4" />}

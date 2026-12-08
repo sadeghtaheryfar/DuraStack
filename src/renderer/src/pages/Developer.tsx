@@ -17,7 +17,7 @@ function LinkCard({ link }: { link: ProfileLink }): React.JSX.Element {
   const Icon = ICONS[link.id] ?? Globe
   return (
     <button
-      onClick={() => void window.stackpilot.openExternal(link.url)}
+      onClick={() => void window.durastack.openExternal(link.url)}
       className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white/60 p-4 text-left transition hover:-translate-y-0.5 hover:border-brand-500/50 hover:shadow-lg hover:shadow-brand-500/10 dark:border-white/[0.07] dark:bg-white/[0.03]"
     >
       <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-brand-500/15 to-teal-glow/15 text-brand-600 dark:text-brand-400">
@@ -52,11 +52,11 @@ export function Developer(): React.JSX.Element {
               </p>
             </div>
             <div className="flex gap-2">
-              <Button onClick={() => void window.stackpilot.openExternal(profile.links[0]?.url ?? repoUrl)} icon={<GithubIcon className="size-4" />}>
+              <Button onClick={() => void window.durastack.openExternal(profile.links[0]?.url ?? repoUrl)} icon={<GithubIcon className="size-4" />}>
                 Follow
               </Button>
-              <Button variant="primary" onClick={() => void window.stackpilot.openExternal(repoUrl)} icon={<Star className="size-4" />}>
-                Star StackPilot
+              <Button variant="primary" onClick={() => void window.durastack.openExternal(repoUrl)} icon={<Star className="size-4" />}>
+                Star DuraStack
               </Button>
             </div>
           </div>
@@ -70,10 +70,10 @@ export function Developer(): React.JSX.Element {
       </div>
       <Card className="flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
-          <h2 className="font-semibold text-slate-900 dark:text-white">StackPilot is open source</h2>
+          <h2 className="font-semibold text-slate-900 dark:text-white">DuraStack is open source</h2>
           <p className="text-sm text-slate-500">MIT licensed. Issues, ideas and pull requests are welcome.</p>
         </div>
-        <Button onClick={() => void window.stackpilot.openExternal(repoUrl)} icon={<GithubIcon className="size-4" />}>
+        <Button onClick={() => void window.durastack.openExternal(repoUrl)} icon={<GithubIcon className="size-4" />}>
           View on GitHub
         </Button>
       </Card>

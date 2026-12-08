@@ -8,14 +8,14 @@
 <meta name="keywords" content="mysql error 10013, port 3306 blocked windows, excludedportrange 3306, winnat mysql, hyper-v port 3306, wsl mysql port">
 <meta name="author" content="Sadegh Taherifar">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://sadeghtaheryfar.github.io/stackpilot/mysql-port-3306-error-10013.html">
-<link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/stackpilot/mysql-port-3306-error-10013.html">
-<link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/stackpilot/fa/mysql-port-3306-error-10013.html">
+<link rel="canonical" href="https://sadeghtaheryfar.github.io/durastack/mysql-port-3306-error-10013.html">
+<link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/durastack/mysql-port-3306-error-10013.html">
+<link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/durastack/fa/mysql-port-3306-error-10013.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MySQL port 3306 blocked: error 10013 and Windows reserved ports (WinNAT)">
 <meta property="og:description" content="Why MySQL or MariaDB fails with &quot;Bind on TCP/IP port. Got error: 10013&quot; on Windows 10/11 even though nothing uses port 3306, and how to reserve the port permanently with netsh.">
-<meta property="og:url" content="https://sadeghtaheryfar.github.io/stackpilot/mysql-port-3306-error-10013.html">
-<meta property="og:image" content="https://sadeghtaheryfar.github.io/stackpilot/screenshots/dashboard.png">
+<meta property="og:url" content="https://sadeghtaheryfar.github.io/durastack/mysql-port-3306-error-10013.html">
+<meta property="og:image" content="https://sadeghtaheryfar.github.io/durastack/screenshots/dashboard.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0e1a">
@@ -27,15 +27,15 @@
 </head>
 <body class="en">
 <header class="nav"><div class="wrap">
-<a class="brand" href="./"><img src="./icon.png" alt="" width="32" height="32"> StackPilot</a>
+<a class="brand" href="./index.html"><img src="./icon.png" alt="" width="32" height="32"> DuraStack</a>
 <nav>
-<a href="./#guides">Guides</a>
-<a href="https://github.com/sadeghtaheryfar/stackpilot/releases">Download</a>
-<a class="gh" href="https://github.com/sadeghtaheryfar/stackpilot"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Star on GitHub</span></a>
+<a href="./index.html#guides">Guides</a>
+<a href="https://github.com/sadeghtaheryfar/durastack/releases">Download</a>
+<a class="gh" href="https://github.com/sadeghtaheryfar/durastack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Star on GitHub</span></a>
 </nav>
 </div></header>
 <main class="wrap article">
-<p class="crumb"><a href="./#guides">Guides</a></p>
+<p class="crumb"><a href="./index.html#guides">Guides</a></p>
 <h1>Port 3306 blocked: error 10013 and Windows reserved ports</h1>
 <p class="lead"><code>netstat</code> shows nothing on 3306, yet MySQL refuses to start with error 10013 (“an attempt was made to access a socket in a way forbidden by its access permissions”). The port is not in use. Windows has reserved it.</p>
 <p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="./fa/mysql-port-3306-error-10013.html" hreflang="fa">فارسی</a></p>
@@ -47,9 +47,9 @@ net start winnat</code></pre></section>
 <section class="step"><h2>Alternative: change the port</h2><p>If you cannot use an admin terminal, set <code>port=</code> to a free port (check the list first) in both the <code>[client]</code> and <code>[mysqld]</code> sections of <code>my.ini</code>, then update your application’s <code>.env</code>.</p></section>
 <aside class="cta">
 <h2>Tired of fixing this by hand?</h2>
-<p>StackPilot is a free, open-source local stack for Windows. It stops MariaDB gracefully, detects reserved ports before starting, explains log errors in plain language and backs up your databases automatically.</p>
-<img src="./screenshots/dashboard.png" alt="StackPilot dashboard" loading="lazy" width="1344" height="821">
-<p><a class="btn" href="https://github.com/sadeghtaheryfar/stackpilot/releases">Get StackPilot</a> <a class="btn ghost" href="https://github.com/sadeghtaheryfar/stackpilot"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Star on GitHub</a></p>
+<p>DuraStack is a free, open-source local stack for Windows. It stops MariaDB gracefully, detects reserved ports before starting, explains log errors in plain language and backs up your databases automatically.</p>
+<img src="./screenshots/dashboard.png" alt="DuraStack dashboard" loading="lazy" width="1344" height="821">
+<p><a class="btn" href="https://github.com/sadeghtaheryfar/durastack/releases">Get DuraStack</a> <a class="btn ghost" href="https://github.com/sadeghtaheryfar/durastack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Star on GitHub</a></p>
 </aside>
 <section class="faq"><h2>Frequently asked questions</h2>
 <details><summary>Does reserving the port break WSL or Docker?</summary><p>No. WinNAT just picks other ports for its dynamic ranges.</p></details>
@@ -62,8 +62,8 @@ net start winnat</code></pre></section>
 </ul></section>
 </main>
 <footer><div class="wrap">
-<p>Built by <a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a> · <a href="https://github.com/sadeghtaheryfar/stackpilot">GitHub</a> · MIT License</p>
-<p class="muted">StackPilot is an independent open-source project and is not affiliated with Apache Friends, XAMPP, Oracle or the MariaDB Foundation.</p>
+<p>Built by <a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a> · <a href="https://github.com/sadeghtaheryfar/durastack">GitHub</a> · MIT License</p>
+<p class="muted">DuraStack is an independent open-source project and is not affiliated with Apache Friends, XAMPP, Oracle or the MariaDB Foundation.</p>
 </div></footer>
 </body>
 </html>

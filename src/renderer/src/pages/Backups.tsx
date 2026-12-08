@@ -34,7 +34,7 @@ function RestoreDialog({ entry, file, onClose }: { entry: BackupEntry; file: Bac
               loading={busy}
               onClick={async () => {
                 setBusy(true)
-                const ok = await act(() => window.stackpilot.restore(entry.id, file.database, target), `Restored into ${target}`)
+                const ok = await act(() => window.durastack.restore(entry.id, file.database, target), `Restored into ${target}`)
                 setBusy(false)
                 if (ok !== undefined) onClose()
               }}
@@ -59,8 +59,8 @@ export function Backups(): React.JSX.Element {
   const b = state?.settings.backup
 
   useEffect(() => {
-    void window.stackpilot.backups().then(setList)
-    const offs = [window.stackpilot.on('backups', setList), window.stackpilot.on('backup-progress', setProg)]
+    void window.durastack.backups().then(setList)
+    const offs = [window.durastack.on('backups', setList), window.durastack.on('backup-progress', setProg)]
     return () => offs.forEach((o) => o())
   }, [])
 
@@ -75,7 +75,7 @@ export function Backups(): React.JSX.Element {
         }
         actions={
           <>
-            <Button onClick={() => void window.stackpilot.openPath('backups')} icon={<FolderOpen className="size-4" />}>
+            <Button onClick={() => void window.durastack.openPath('backups')} icon={<FolderOpen className="size-4" />}>
               Open folder
             </Button>
             <Button
@@ -84,7 +84,7 @@ export function Backups(): React.JSX.Element {
               loading={busy}
               onClick={async () => {
                 setBusy(true)
-                await act(() => window.stackpilot.backup(), 'Backup created')
+                await act(() => window.durastack.backup(), 'Backup created')
                 setBusy(false)
                 setProg(undefined)
               }}
@@ -126,8 +126,8 @@ export function Backups(): React.JSX.Element {
                   </div>
                 </div>
                 <Button variant="ghost" onClick={() => void act(async () => {
-                  await window.stackpilot.deleteBackup(e.id)
-                  setList(await window.stackpilot.backups())
+                  await window.durastack.deleteBackup(e.id)
+                  setList(await window.durastack.backups())
                 }, 'Backup deleted')} icon={<Trash2 className="size-4" />} aria-label="Delete backup" />
               </div>
               {e.error && <p className="selectable mt-3 text-xs text-rose-500">{e.error}</p>}

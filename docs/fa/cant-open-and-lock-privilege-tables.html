@@ -8,14 +8,14 @@
 <meta name="keywords" content="can't open and lock privilege tables, خرابی جدول mysql.db, تعمیر جدول aria, ارور زمپ privilege tables">
 <meta name="author" content="Sadegh Taherifar">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://sadeghtaheryfar.github.io/stackpilot/fa/cant-open-and-lock-privilege-tables.html">
-<link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/stackpilot/fa/cant-open-and-lock-privilege-tables.html">
-<link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/stackpilot/cant-open-and-lock-privilege-tables.html">
+<link rel="canonical" href="https://sadeghtaheryfar.github.io/durastack/fa/cant-open-and-lock-privilege-tables.html">
+<link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/durastack/fa/cant-open-and-lock-privilege-tables.html">
+<link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/durastack/cant-open-and-lock-privilege-tables.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="رفع خطای Can't open and lock privilege tables در MariaDB و زمپ">
 <meta property="og:description" content="MySQL زمپ یا MariaDB با خطای Index for table db is corrupt بالا نمی‌آید؟ چرا جدول‌های سیستمی Aria خراب می‌شوند و چطور امن تعمیرشان کنیم.">
-<meta property="og:url" content="https://sadeghtaheryfar.github.io/stackpilot/fa/cant-open-and-lock-privilege-tables.html">
-<meta property="og:image" content="https://sadeghtaheryfar.github.io/stackpilot/screenshots/dashboard.png">
+<meta property="og:url" content="https://sadeghtaheryfar.github.io/durastack/fa/cant-open-and-lock-privilege-tables.html">
+<meta property="og:image" content="https://sadeghtaheryfar.github.io/durastack/screenshots/dashboard.png">
 <meta property="og:locale" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0e1a">
@@ -27,15 +27,15 @@
 </head>
 <body class="fa">
 <header class="nav"><div class="wrap">
-<a class="brand" href="../fa/"><img src="../icon.png" alt="" width="32" height="32"> StackPilot</a>
+<a class="brand" href="../fa/index.html"><img src="../icon.png" alt="" width="32" height="32"> DuraStack</a>
 <nav>
-<a href="../fa/#guides">راهنماها</a>
-<a href="https://github.com/sadeghtaheryfar/stackpilot/releases">دانلود</a>
-<a class="gh" href="https://github.com/sadeghtaheryfar/stackpilot"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>ستاره در گیت‌هاب</span></a>
+<a href="../fa/index.html#guides">راهنماها</a>
+<a href="https://github.com/sadeghtaheryfar/durastack/releases">دانلود</a>
+<a class="gh" href="https://github.com/sadeghtaheryfar/durastack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>ستاره در گیت‌هاب</span></a>
 </nav>
 </div></header>
 <main class="wrap article">
-<p class="crumb"><a href="../fa/#guides">راهنماها</a></p>
+<p class="crumb"><a href="../fa/index.html#guides">راهنماها</a></p>
 <h1>خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</h1>
 <p class="lead">سرور تا مرحله ready پیش می‌رود و بعد متوقف می‌شود، چون یکی از جدول‌های سیستمی دیتابیس <code>mysql</code> خراب است. دیتابیس‌های خودتان معمولا سالم‌اند و فقط جدول‌های کاربر و دسترسی باید تعمیر شوند.</p>
 <p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="../cant-open-and-lock-privilege-tables.html" hreflang="en">English</a></p>
@@ -46,9 +46,9 @@ FLUSH PRIVILEGES;</code></pre></section>
 <section class="step"><h2>هیچ‌وقت aria_log را بین پوشه‌ها کپی نکنید</h2><p>فایل control یک شمارنده transaction دارد. کپی کردن نسخه قدیمی‌ترش باعث می‌شود هر جدولی که بعد از آن تغییر کرده در استارت بعدی دوباره خراب دیده شود. چرخه بی‌پایان «تعمیر، ری‌استارت، دوباره خراب» از همین‌جا می‌آید.</p></section>
 <aside class="cta">
 <h2>از رفع دستی این مشکل خسته شده‌اید؟</h2>
-<p>StackPilot یک استک محلی رایگان و متن‌باز برای ویندوز است. MariaDB را تمیز خاموش می‌کند، قبل از استارت پورت‌های رزرو‌شده را تشخیص می‌دهد، خطاهای لاگ را به زبان ساده توضیح می‌دهد و از دیتابیس‌ها بکاپ خودکار می‌گیرد.</p>
-<img src="../screenshots/dashboard.png" alt="StackPilot dashboard" loading="lazy" width="1344" height="821">
-<p><a class="btn" href="https://github.com/sadeghtaheryfar/stackpilot/releases">دریافت StackPilot</a> <a class="btn ghost" href="https://github.com/sadeghtaheryfar/stackpilot"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> ستاره در گیت‌هاب</a></p>
+<p>DuraStack یک استک محلی رایگان و متن‌باز برای ویندوز است. MariaDB را تمیز خاموش می‌کند، قبل از استارت پورت‌های رزرو‌شده را تشخیص می‌دهد، خطاهای لاگ را به زبان ساده توضیح می‌دهد و از دیتابیس‌ها بکاپ خودکار می‌گیرد.</p>
+<img src="../screenshots/dashboard.png" alt="DuraStack dashboard" loading="lazy" width="1344" height="821">
+<p><a class="btn" href="https://github.com/sadeghtaheryfar/durastack/releases">دریافت DuraStack</a> <a class="btn ghost" href="https://github.com/sadeghtaheryfar/durastack"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> ستاره در گیت‌هاب</a></p>
 </aside>
 <section class="faq"><h2>سوال‌های متداول</h2>
 <details><summary>کاربرها و رمزهایم از بین رفته‌اند؟</summary><p>اگر REPAIR گزارش داد ردیف‌هایی از mysql.db حذف شده، چند دسترسی سطح دیتابیس از بین رفته است. آن‌ها را با GRANT دوباره بسازید. داده‌های برنامه‌تان آسیبی ندیده است.</p></details>
@@ -60,8 +60,8 @@ FLUSH PRIVILEGES;</code></pre></section>
 </ul></section>
 </main>
 <footer><div class="wrap">
-<p>ساخته شده توسط <a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a> · <a href="https://github.com/sadeghtaheryfar/stackpilot">GitHub</a> · MIT License</p>
-<p class="muted">StackPilot یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.</p>
+<p>ساخته شده توسط <a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a> · <a href="https://github.com/sadeghtaheryfar/durastack">GitHub</a> · MIT License</p>
+<p class="muted">DuraStack یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.</p>
 </div></footer>
 </body>
 </html>

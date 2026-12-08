@@ -26,10 +26,10 @@ export function AppProvider({ children }: { children: ReactNode }): React.JSX.El
   const [toasts, setToasts] = useState<Toast[]>([])
 
   useEffect(() => {
-    void window.stackpilot.getState().then(setState)
+    void window.durastack.getState().then(setState)
     const offs = [
-      window.stackpilot.on('state', setState),
-      window.stackpilot.on('progress', (p) => setProgress((cur) => ({ ...cur, [p.component]: p })))
+      window.durastack.on('state', setState),
+      window.durastack.on('progress', (p) => setProgress((cur) => ({ ...cur, [p.component]: p })))
     ]
     return () => offs.forEach((off) => off())
   }, [])

@@ -10,13 +10,13 @@ import { readTail } from './mariadb'
 const MISSING_DLL = 3221225781
 
 const WELCOME = `<?php
-$db = @mysqli_connect('127.0.0.1', 'root', '', '', (int) getenv('STACKPILOT_DB_PORT'));
+$db = @mysqli_connect('127.0.0.1', 'root', '', '', (int) getenv('DURASTACK_DB_PORT'));
 ?><!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>StackPilot is running</title>
+<html lang="en"><head><meta charset="utf-8"><title>DuraStack is running</title>
 <style>body{font-family:system-ui,sans-serif;background:#0b1020;color:#e6e9f2;display:grid;place-items:center;min-height:100vh;margin:0}
 main{max-width:640px;padding:40px;border:1px solid #243049;border-radius:16px;background:#111831}
 h1{margin-top:0}code{background:#1b2440;padding:2px 6px;border-radius:6px}.ok{color:#4ade80}.bad{color:#f87171}</style></head>
-<body><main><h1>StackPilot is running</h1>
+<body><main><h1>DuraStack is running</h1>
 <p>PHP <code><?= PHP_VERSION ?></code> on Apache.</p>
 <p>MariaDB: <?= $db ? '<span class="ok">connected (' . htmlspecialchars(mysqli_get_server_info($db)) . ')</span>' : '<span class="bad">not reachable</span>' ?></p>
 <p>Put your projects in this folder and open them at <code>http://localhost:<?= $_SERVER['SERVER_PORT'] ?>/</code>.</p>
@@ -112,7 +112,7 @@ export class ApacheService {
         ...process.env,
         PATH: `${o.phpRoot};${process.env.PATH ?? ''}`,
         PHPRC: this.phpIniDir,
-        STACKPILOT_DB_PORT: String(o.dbPort)
+        DURASTACK_DB_PORT: String(o.dbPort)
       }
       const proc = supervise(join(o.apacheRoot, 'bin', 'httpd.exe'), ['-f', this.confFile, '-d', o.apacheRoot], {
         cwd: o.apacheRoot,

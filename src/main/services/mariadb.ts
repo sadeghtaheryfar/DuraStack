@@ -62,7 +62,7 @@ export class MariaDbService {
   }
 
   get pidFile(): string {
-    return join(this.paths.mariadbData, 'stackpilot.pid')
+    return join(this.paths.mariadbData, 'durastack.pid')
   }
 
   connArgs(): string[] {

@@ -1,18 +1,18 @@
 {
-  "name": "stackpilot",
-  "productName": "StackPilot",
+  "name": "durastack",
+  "productName": "DuraStack",
   "version": "0.1.0",
   "description": "Crash-safe local web development stack for Windows: Apache, PHP and MariaDB with graceful shutdown, port-conflict detection, health checks and automatic backups.",
   "main": "./out/main/index.js",
   "author": "Sadegh Taherifar",
   "license": "MIT",
-  "homepage": "https://github.com/sadeghtaheryfar/stackpilot",
+  "homepage": "https://github.com/sadeghtaheryfar/durastack",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sadeghtaheryfar/stackpilot.git"
+    "url": "https://github.com/sadeghtaheryfar/durastack.git"
   },
   "bugs": {
-    "url": "https://github.com/sadeghtaheryfar/stackpilot/issues"
+    "url": "https://github.com/sadeghtaheryfar/durastack/issues"
   },
   "keywords": [
     "xampp-alternative",

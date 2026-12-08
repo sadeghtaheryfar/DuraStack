@@ -13,14 +13,14 @@ export function Databases(): React.JSX.Element {
 
   const load = useCallback(async () => {
     setBusy(true)
-    setDbs(await act(() => window.stackpilot.databases()))
+    setDbs(await act(() => window.durastack.databases()))
     setBusy(false)
   }, [act])
 
   useEffect(() => {
     if (!up) return
     let live = true
-    window.stackpilot
+    window.durastack
       .databases()
       .then((d) => live && setDbs(d))
       .catch(() => undefined)
@@ -41,7 +41,7 @@ export function Databases(): React.JSX.Element {
             <Button disabled={!up} loading={busy} onClick={() => void load()} icon={<RefreshCw className="size-4" />}>
               Refresh
             </Button>
-            <Button variant="primary" disabled={!up} onClick={() => void act(() => window.stackpilot.backup(), 'Backup created')} icon={<Archive className="size-4" />}>
+            <Button variant="primary" disabled={!up} onClick={() => void act(() => window.durastack.backup(), 'Backup created')} icon={<Archive className="size-4" />}>
               Back up all
             </Button>
           </>

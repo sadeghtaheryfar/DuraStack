@@ -29,7 +29,7 @@ const SIGNATURES: Signature[] = [
     title: 'InnoDB files do not match',
     explanation:
       'The InnoDB data files and redo logs come from different moments. This happens when ibdata1, ib_logfile* or database folders are copied by hand.',
-    fix: 'Do not copy engine files. Restore the latest StackPilot backup into a fresh data directory instead.'
+    fix: 'Do not copy engine files. Restore the latest DuraStack backup into a fresh data directory instead.'
   },
   {
     code: 'privilege-tables',
@@ -37,7 +37,7 @@ const SIGNATURES: Signature[] = [
     severity: 'critical',
     title: 'System tables are damaged',
     explanation: 'The mysql.* privilege tables were damaged, usually by a forced kill or power loss.',
-    fix: 'StackPilot enables aria_recover_options=BACKUP,FORCE so this repairs itself. If it persists, restore a backup.'
+    fix: 'DuraStack enables aria_recover_options=BACKUP,FORCE so this repairs itself. If it persists, restore a backup.'
   },
   {
     code: 'table-crashed',
@@ -61,7 +61,7 @@ const SIGNATURES: Signature[] = [
     severity: 'info',
     title: 'Recovered from an unclean shutdown',
     explanation: 'MariaDB was not stopped gracefully last time and replayed its redo log.',
-    fix: 'Always stop services from StackPilot, or enable service mode so Windows stops MariaDB cleanly.'
+    fix: 'Always stop services from DuraStack, or enable service mode so Windows stops MariaDB cleanly.'
   },
   {
     code: 'page-corruption',

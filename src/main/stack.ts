@@ -165,7 +165,7 @@ export class Stack extends EventEmitter {
         code: 'unclean-exit',
         severity: 'warning',
         title: 'The last session did not end cleanly',
-        explanation: 'MariaDB was not stopped through StackPilot last time (crash, power loss or forced kill).',
+        explanation: 'MariaDB was not stopped through DuraStack last time (crash, power loss or forced kill).',
         fix: 'Start MariaDB and run this health check again. InnoDB recovers automatically from its redo log.'
       })
     }

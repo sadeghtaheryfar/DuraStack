@@ -29,7 +29,7 @@ function Shell(): React.JSX.Element {
   const toggleTheme = (): void => {
     if (!state) return
     const theme = state.settings.theme === 'dark' ? 'light' : 'dark'
-    void act(() => window.stackpilot.saveSettings({ ...state.settings, theme }))
+    void act(() => window.durastack.saveSettings({ ...state.settings, theme }))
   }
 
   const view: Record<Page, React.JSX.Element> = {
@@ -48,7 +48,7 @@ function Shell(): React.JSX.Element {
         <div className="mb-8 flex items-center gap-3 px-2">
           <img src="./icon.png" alt="" className="size-9 rounded-xl" />
           <div>
-            <div className="font-semibold tracking-tight text-slate-900 dark:text-white">StackPilot</div>
+            <div className="font-semibold tracking-tight text-slate-900 dark:text-white">DuraStack</div>
             <div className="text-[11px] text-slate-500">
               {running}/{state?.services.length ?? 2} services running
             </div>

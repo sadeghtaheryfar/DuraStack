@@ -1,4 +1,4 @@
-# Contributing to StackPilot
+# Contributing to DuraStack
 
 Thanks for helping make local development safer.
 
@@ -32,4 +32,4 @@ The integration test downloads MariaDB once and runs a real server on port 3317.
 
 ## Reporting bugs
 
-Open an issue with your Windows version, the StackPilot version and the relevant lines from the Logs page.
+Open an issue with your Windows version, the DuraStack version and the relevant lines from the Logs page.

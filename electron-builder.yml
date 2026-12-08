@@ -1,5 +1,5 @@
-appId: io.github.sadeghtaheryfar.stackpilot
-productName: StackPilot
+appId: io.github.sadeghtaheryfar.durastack
+productName: DuraStack
 directories:
   buildResources: build
   output: dist

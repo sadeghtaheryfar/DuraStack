@@ -1,34 +1,34 @@
 <div align="center">
 
-<img src="resources/icon.png" width="96" alt="StackPilot logo">
+<img src="resources/icon.png" width="96" alt="DuraStack logo">
 
-# StackPilot
+# DuraStack
 
 **A crash-safe local PHP stack for Windows. Apache, PHP and MariaDB that don't lose your data.**
 
 A modern XAMPP alternative built against the exact failures that corrupt local databases:
 killed servers, power cuts, Windows-reserved ports and missing backups.
 
-[![CI](https://github.com/sadeghtaheryfar/stackpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/sadeghtaheryfar/stackpilot/actions/workflows/ci.yml)
+[![CI](https://github.com/sadeghtaheryfar/durastack/actions/workflows/ci.yml/badge.svg)](https://github.com/sadeghtaheryfar/durastack/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-6366f1.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-14b8a6.svg)
 ![Electron](https://img.shields.io/badge/Electron-45-47848f.svg)
 
-[Download](https://github.com/sadeghtaheryfar/stackpilot/releases) ·
-[Website](https://sadeghtaheryfar.github.io/stackpilot/) ·
+[Download](https://github.com/sadeghtaheryfar/durastack/releases) ·
+[Website](https://sadeghtaheryfar.github.io/durastack/) ·
 [XAMPP error guides](#fix-guides-for-common-xampp-mysql-errors) ·
-[فارسی](https://sadeghtaheryfar.github.io/stackpilot/fa/)
+[فارسی](https://sadeghtaheryfar.github.io/durastack/fa/)
 
-<img src="docs/screenshots/dashboard.png" alt="StackPilot dashboard showing MariaDB running, Apache and PHP runtimes and port preflight" width="860">
+<img src="docs/screenshots/dashboard.png" alt="DuraStack dashboard showing MariaDB running, Apache and PHP runtimes and port preflight" width="860">
 
 </div>
 
-## Why StackPilot
+## Why DuraStack
 
 If you have ever seen **"Error: MySQL shutdown unexpectedly"** in XAMPP, you know the drill: copy folders around,
 delete `ibdata1` on a forum's advice, and hope. Most of those failures come from a few root causes:
 
-| Root cause                                      | What usually happens                                     | What StackPilot does                                                                               |
+| Root cause                                      | What usually happens                                     | What DuraStack does                                                                               |
 | ----------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | The server is killed instead of stopped         | InnoDB and Aria logs are left half-written, tables crash | Graceful `mariadb-admin shutdown`, waits for "Shutdown complete", force-kills only after a timeout |
 | Windows shuts down with the server running      | Same corruption, every time the PC is turned off         | Delays Windows shutdown via `query-session-end` until databases are flushed                        |
@@ -45,32 +45,32 @@ delete `ibdata1` on a forum's advice, and hope. Most of those failures come from
 - **Health check**: scans the error log for known failure signatures (LSN in the future, crashed tables, privilege tables, page corruption) and runs `mariadb-check` over every database.
 - **Databases view**: sizes, table counts and one-click backups.
 - **Logs**: live tail of MariaDB and Apache logs.
-- **Isolated install**: everything lives in `%LOCALAPPDATA%\StackPilot`, MariaDB listens on `127.0.0.1` only, no Windows services are registered.
+- **Isolated install**: everything lives in `%LOCALAPPDATA%\DuraStack`, MariaDB listens on `127.0.0.1` only, no Windows services are registered.
 - **Dark and light themes**, a clean UI built with React 19 and Tailwind CSS 4.
 
 ## Screenshots
 
 | Databases                                                                                              | Backups                                                                                                       |
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/screenshots/databases.png" alt="StackPilot databases page with sizes and table counts"> | <img src="docs/screenshots/backups.png" alt="StackPilot backups page with restore points">                    |
+| <img src="docs/screenshots/databases.png" alt="DuraStack databases page with sizes and table counts"> | <img src="docs/screenshots/backups.png" alt="DuraStack backups page with restore points">                    |
 | **Health check**                                                                                       | **Port preflight**                                                                                            |
-| <img src="docs/screenshots/health.png" alt="StackPilot health check report">                           | <img src="docs/screenshots/dashboard-preflight.png" alt="StackPilot port preflight detecting reserved ports"> |
+| <img src="docs/screenshots/health.png" alt="DuraStack health check report">                           | <img src="docs/screenshots/dashboard-preflight.png" alt="DuraStack port preflight detecting reserved ports"> |
 | **Settings**                                                                                           | **Light mode**                                                                                                |
-| <img src="docs/screenshots/settings.png" alt="StackPilot settings page">                               | <img src="docs/screenshots/dashboard-light.png" alt="StackPilot dashboard in light mode">                     |
+| <img src="docs/screenshots/settings.png" alt="DuraStack settings page">                               | <img src="docs/screenshots/dashboard-light.png" alt="DuraStack dashboard in light mode">                     |
 
 ## Install
 
-1. Download the latest installer or portable build from [Releases](https://github.com/sadeghtaheryfar/stackpilot/releases).
+1. Download the latest installer or portable build from [Releases](https://github.com/sadeghtaheryfar/durastack/releases).
 2. Run it. The build is not code-signed yet, so Windows SmartScreen may show "Windows protected your PC". Click **More info** then **Run anyway**.
-3. Open StackPilot, click **Install** next to MariaDB and PHP, import an Apache ZIP from [Apache Lounge](https://www.apachelounge.com/download/), then press **Start**.
+3. Open DuraStack, click **Install** next to MariaDB and PHP, import an Apache ZIP from [Apache Lounge](https://www.apachelounge.com/download/), then press **Start**.
 
-Default ports are **3307** (MariaDB) and **8080** (Apache), so StackPilot can run next to an existing XAMPP install. Connect with host `127.0.0.1`, user `root` and an empty password. Put your projects in the `www` folder (**Projects folder** on the dashboard).
+Default ports are **3307** (MariaDB) and **8080** (Apache), so DuraStack can run next to an existing XAMPP install. Connect with host `127.0.0.1`, user `root` and an empty password. Put your projects in the `www` folder (**Projects folder** on the dashboard).
 
-> Apache and PHP need the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). StackPilot detects when it is missing and tells you.
+> Apache and PHP need the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). DuraStack detects when it is missing and tells you.
 
 ### Moving from XAMPP
 
-Export your databases from XAMPP (phpMyAdmin or `mysqldump`), then import them into StackPilot:
+Export your databases from XAMPP (phpMyAdmin or `mysqldump`), then import them into DuraStack:
 
 ```bash
 mariadb --host=127.0.0.1 --port=3307 --user=root < my-database.sql
@@ -80,18 +80,18 @@ mariadb --host=127.0.0.1 --port=3307 --user=root < my-database.sql
 
 Step-by-step guides, also available in Persian:
 
-- [XAMPP: Error: MySQL shutdown unexpectedly](https://sadeghtaheryfar.github.io/stackpilot/xampp-mysql-shutdown-unexpectedly.html)
-- [MySQL port 3306 error 10013 (blocked by Hyper-V / WinNAT)](https://sadeghtaheryfar.github.io/stackpilot/mysql-port-3306-error-10013.html)
-- [InnoDB: log sequence number is in the future](https://sadeghtaheryfar.github.io/stackpilot/innodb-log-sequence-number-in-the-future.html)
-- [Fatal error: Can't open and lock privilege tables](https://sadeghtaheryfar.github.io/stackpilot/cant-open-and-lock-privilege-tables.html)
+- [XAMPP: Error: MySQL shutdown unexpectedly](https://sadeghtaheryfar.github.io/durastack/xampp-mysql-shutdown-unexpectedly.html)
+- [MySQL port 3306 error 10013 (blocked by Hyper-V / WinNAT)](https://sadeghtaheryfar.github.io/durastack/mysql-port-3306-error-10013.html)
+- [InnoDB: log sequence number is in the future](https://sadeghtaheryfar.github.io/durastack/innodb-log-sequence-number-in-the-future.html)
+- [Fatal error: Can't open and lock privilege tables](https://sadeghtaheryfar.github.io/durastack/cant-open-and-lock-privilege-tables.html)
 
 ## Development
 
 Requires Node.js 22+ on Windows.
 
 ```bash
-git clone https://github.com/sadeghtaheryfar/stackpilot.git
-cd stackpilot
+git clone https://github.com/sadeghtaheryfar/durastack.git
+cd durastack
 npm install
 npm run dev
 ```
@@ -129,17 +129,17 @@ tests/            Unit and integration tests
 
 ## FAQ
 
-**Is StackPilot a fork of XAMPP?**
+**Is DuraStack a fork of XAMPP?**
 No. It is written from scratch and is not affiliated with XAMPP or Apache Friends. It uses the official upstream builds of Apache, PHP and MariaDB.
 
 **Can I run it next to XAMPP?**
 Yes. It uses its own ports (3307 and 8080) and its own data folder.
 
 **Where is my data?**
-In `%LOCALAPPDATA%\StackPilot\data`, with backups in `%LOCALAPPDATA%\StackPilot\backups`.
+In `%LOCALAPPDATA%\DuraStack\data`, with backups in `%LOCALAPPDATA%\DuraStack\backups`.
 
 **What happens if the power goes out?**
-No software can stop a power cut, but StackPilot's MariaDB config favors durability (full flush on commit and doublewrite), so InnoDB recovers on the next start. The health check confirms it, and the latest backup is always a click away.
+No software can stop a power cut, but DuraStack's MariaDB config favors durability (full flush on commit and doublewrite), so InnoDB recovers on the next start. The health check confirms it, and the latest backup is always a click away.
 
 ## Contributing
 
@@ -147,7 +147,7 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code
 
 ## Author
 
-Built by **Sadegh Taherifar** ([@sadeghtaheryfar](https://github.com/sadeghtaheryfar)). If StackPilot saved your database, consider giving it a star.
+Built by **Sadegh Taherifar** ([@sadeghtaheryfar](https://github.com/sadeghtaheryfar)). If DuraStack saved your database, consider giving it a star.
 
 ## License
 

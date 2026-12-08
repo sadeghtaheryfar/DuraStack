@@ -19,9 +19,9 @@ export interface Paths {
 
 export function resolvePaths(): Paths {
   const home =
-    process.env.STACKPILOT_HOME ??
+    process.env.DURASTACK_HOME ??
     (app.isPackaged
-      ? join(process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'), 'StackPilot')
+      ? join(process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'), 'DuraStack')
       : join(app.getAppPath(), '.dev-home'))
   const p: Paths = {
     home,

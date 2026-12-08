@@ -23,7 +23,7 @@ export interface BackupProgress {
   n: number
 }
 
-export interface StackPilotApi {
+export interface DuraStackApi {
   getState(): Promise<AppState>
   install(component: ComponentId): Promise<void>
   cancelInstall(component: ComponentId): Promise<void>

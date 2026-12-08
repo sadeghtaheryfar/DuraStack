@@ -14,7 +14,7 @@ import {
 } from './core/sources'
 import { downloadVerified, fetchJson, fetchText, sha256File } from './download'
 
-const MARKER = '.stackpilot.json'
+const MARKER = '.durastack.json'
 
 const ROOT_PROBE: Record<ComponentId, string[]> = {
   mariadb: ['bin/mariadbd.exe', 'bin/mysqld.exe'],

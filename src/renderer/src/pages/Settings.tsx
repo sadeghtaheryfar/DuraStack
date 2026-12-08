@@ -31,10 +31,10 @@ export function SettingsPage(): React.JSX.Element {
         subtitle={`Data lives in ${state.home}`}
         actions={
           <>
-            <Button onClick={() => void window.stackpilot.openPath('config')} icon={<FolderOpen className="size-4" />}>
+            <Button onClick={() => void window.durastack.openPath('config')} icon={<FolderOpen className="size-4" />}>
               Config folder
             </Button>
-            <Button variant="primary" onClick={() => void act(() => window.stackpilot.saveSettings(s), 'Settings saved')} icon={<Save className="size-4" />}>
+            <Button variant="primary" onClick={() => void act(() => window.durastack.saveSettings(s), 'Settings saved')} icon={<Save className="size-4" />}>
               Save
             </Button>
           </>
@@ -68,7 +68,7 @@ export function SettingsPage(): React.JSX.Element {
           <Field label="Graceful stop timeout (seconds)" hint="How long to wait for MariaDB to flush and exit before forcing it.">
             <input className={inputClass} value={s.stopTimeoutSec} onChange={(e) => set({ stopTimeoutSec: num(e.target.value) })} />
           </Field>
-          <Toggle checked={s.startOnLaunch} onChange={(v) => set({ startOnLaunch: v })} label="Start all services when StackPilot opens" />
+          <Toggle checked={s.startOnLaunch} onChange={(v) => set({ startOnLaunch: v })} label="Start all services when DuraStack opens" />
         </Card>
         <Card className="space-y-4 p-6">
           <h2 className="font-semibold text-slate-900 dark:text-white">Backups</h2>

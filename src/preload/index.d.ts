@@ -1,8 +1,8 @@
-import type { StackPilotApi } from '../shared/api'
+import type { DuraStackApi } from '../shared/api'
 
 declare global {
   interface Window {
-    stackpilot: StackPilotApi
+    durastack: DuraStackApi
   }
 }
 

@@ -21,7 +21,7 @@ function createWindow(): void {
     fullscreenable: false,
     show: false,
     backgroundColor: '#0a0e1a',
-    title: 'StackPilot',
+    title: 'DuraStack',
     icon: ICON,
     autoHideMenuBar: true,
     webPreferences: {
@@ -66,9 +66,9 @@ function showWindow(): void {
 
 function createTray(): void {
   tray = new Tray(nativeImage.createFromPath(ICON).resize({ width: 16, height: 16 }))
-  tray.setToolTip('StackPilot')
+  tray.setToolTip('DuraStack')
   const menu = Menu.buildFromTemplate([
-    { label: 'Open StackPilot', click: showWindow },
+    { label: 'Open DuraStack', click: showWindow },
     { type: 'separator' },
     { label: 'Start all services', click: () => void stack.startAll().catch(() => undefined) },
     { label: 'Stop all services', click: () => void stack.stopAll() },
@@ -85,14 +85,14 @@ if (!app.requestSingleInstanceLock()) {
   app.on('second-instance', showWindow)
 
   app.whenReady().then(() => {
-    app.setAppUserModelId('io.github.sadeghtaheryfar.stackpilot')
+    app.setAppUserModelId('io.github.sadeghtaheryfar.durastack')
     stack = new Stack(resolvePaths())
     registerIpc(stack, () => win)
     createWindow()
     createTray()
     stack.startScheduler()
     if (stack.store.settings.startOnLaunch) void stack.startAll().catch(() => undefined)
-    const captureDir = process.env.STACKPILOT_CAPTURE
+    const captureDir = process.env.DURASTACK_CAPTURE
     if (captureDir && win) {
       const target = win
       target.webContents.once('did-finish-load', () => {

@@ -19,11 +19,11 @@ const T = {
     faq: 'Frequently asked questions',
     cta: 'Tired of fixing this by hand?',
     ctaText:
-      'StackPilot is a free, open-source local stack for Windows. It stops MariaDB gracefully, detects reserved ports before starting, explains log errors in plain language and backs up your databases automatically.',
-    ctaBtn: 'Get StackPilot',
+      'DuraStack is a free, open-source local stack for Windows. It stops MariaDB gracefully, detects reserved ports before starting, explains log errors in plain language and backs up your databases automatically.',
+    ctaBtn: 'Get DuraStack',
     related: 'Related guides',
     other: 'فارسی',
-    footer: 'StackPilot is an independent open-source project and is not affiliated with Apache Friends, XAMPP, Oracle or the MariaDB Foundation.',
+    footer: 'DuraStack is an independent open-source project and is not affiliated with Apache Friends, XAMPP, Oracle or the MariaDB Foundation.',
     by: 'Built by'
   },
   fa: {
@@ -34,11 +34,11 @@ const T = {
     faq: 'سوال‌های متداول',
     cta: 'از رفع دستی این مشکل خسته شده‌اید؟',
     ctaText:
-      'StackPilot یک استک محلی رایگان و متن‌باز برای ویندوز است. MariaDB را تمیز خاموش می‌کند، قبل از استارت پورت‌های رزرو‌شده را تشخیص می‌دهد، خطاهای لاگ را به زبان ساده توضیح می‌دهد و از دیتابیس‌ها بکاپ خودکار می‌گیرد.',
-    ctaBtn: 'دریافت StackPilot',
+      'DuraStack یک استک محلی رایگان و متن‌باز برای ویندوز است. MariaDB را تمیز خاموش می‌کند، قبل از استارت پورت‌های رزرو‌شده را تشخیص می‌دهد، خطاهای لاگ را به زبان ساده توضیح می‌دهد و از دیتابیس‌ها بکاپ خودکار می‌گیرد.',
+    ctaBtn: 'دریافت DuraStack',
     related: 'راهنماهای مرتبط',
     other: 'English',
-    footer: 'StackPilot یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.',
+    footer: 'DuraStack یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.',
     by: 'ساخته شده توسط'
   }
 }
@@ -80,9 +80,9 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
 </head>
 <body class="${lang}">
 <header class="nav"><div class="wrap">
-<a class="brand" href="${base}${lang === 'fa' ? 'fa/' : ''}"><img src="${base}icon.png" alt="" width="32" height="32"> StackPilot</a>
+<a class="brand" href="${base}${lang === 'fa' ? 'fa/' : ''}index.html"><img src="${base}icon.png" alt="" width="32" height="32"> DuraStack</a>
 <nav>
-<a href="${base}${lang === 'fa' ? 'fa/' : ''}#guides">${t.guides}</a>
+<a href="${base}${lang === 'fa' ? 'fa/' : ''}index.html#guides">${t.guides}</a>
 <a href="${SITE.releases}">${t.download}</a>
 <a class="gh" href="${SITE.repo}">${GH_ICON}<span>${t.star}</span></a>
 </nav>
@@ -103,7 +103,7 @@ function guidePage(g) {
   const related = GUIDES.filter((x) => x.lang === g.lang && x.slug !== g.slug)
   const base = g.lang === 'fa' ? '../' : './'
   const body = `<main class="wrap article">
-<p class="crumb"><a href="${base}${g.lang === 'fa' ? 'fa/' : ''}#guides">${t.guides}</a></p>
+<p class="crumb"><a href="${base}${g.lang === 'fa' ? 'fa/' : ''}index.html#guides">${t.guides}</a></p>
 <h1>${g.h1}</h1>
 <p class="lead">${g.lead}</p>
 <p class="meta"><time datetime="${today}">${today}</time> · <a href="${base}${g.pair}.html" hreflang="${g.lang === 'en' ? 'fa' : 'en'}">${t.other}</a></p>
@@ -115,7 +115,7 @@ ${g.steps
 <aside class="cta">
 <h2>${t.cta}</h2>
 <p>${t.ctaText}</p>
-<img src="${base}screenshots/dashboard.png" alt="StackPilot dashboard" loading="lazy" width="1344" height="821">
+<img src="${base}screenshots/dashboard.png" alt="DuraStack dashboard" loading="lazy" width="1344" height="821">
 <p><a class="btn" href="${SITE.releases}">${t.ctaBtn}</a> <a class="btn ghost" href="${SITE.repo}">${GH_ICON} ${t.star}</a></p>
 </aside>
 <section class="faq"><h2>${t.faq}</h2>
@@ -177,8 +177,8 @@ function landing(lang) {
   const base = fa ? '../' : './'
   const guides = GUIDES.filter((g) => g.lang === lang)
   const title = fa
-    ? 'StackPilot | جایگزین امن زمپ برای ویندوز با بکاپ خودکار و رفع مشکلات MySQL'
-    : 'StackPilot: a crash-safe XAMPP alternative for Windows (Apache, PHP, MariaDB)'
+    ? 'DuraStack | جایگزین امن زمپ برای ویندوز با بکاپ خودکار و رفع مشکلات MySQL'
+    : 'DuraStack: a crash-safe XAMPP alternative for Windows (Apache, PHP, MariaDB)'
   const description = fa
     ? 'استک محلی رایگان و متن‌باز برای ویندوز با Apache، PHP و MariaDB. خاموشی امن، تشخیص پورت‌های رزرو‌شده، بکاپ خودکار و راهنمای رفع ارورهای رایج زمپ.'
     : 'Free, open-source local development stack for Windows with Apache, PHP and MariaDB: graceful shutdown, reserved-port detection, health checks and automatic database backups.'
@@ -188,11 +188,11 @@ function landing(lang) {
 <h1>${fa ? 'استک محلی‌ای که دیتابیس‌تان را<br><span>از دست نمی‌دهد</span>' : 'The local PHP stack that<br><span>doesn’t lose your data</span>'}</h1>
 <p class="lead">${
     fa
-      ? 'StackPilot برای Apache، PHP و MariaDB روی ویندوز ساخته شده و دقیقا دلایلی را هدف گرفته که باعث خرابی دیتابیس‌ها در زمپ می‌شوند: kill شدن سرور، پورت‌های رزرو‌شده ویندوز و نبودن بکاپ.'
-      : 'StackPilot runs Apache, PHP and MariaDB on Windows, and it is built against the exact failures that corrupt local databases: killed servers, Windows-reserved ports and missing backups.'
+      ? 'DuraStack برای Apache، PHP و MariaDB روی ویندوز ساخته شده و دقیقا دلایلی را هدف گرفته که باعث خرابی دیتابیس‌ها در زمپ می‌شوند: kill شدن سرور، پورت‌های رزرو‌شده ویندوز و نبودن بکاپ.'
+      : 'DuraStack runs Apache, PHP and MariaDB on Windows, and it is built against the exact failures that corrupt local databases: killed servers, Windows-reserved ports and missing backups.'
   }</p>
 <p class="actions"><a class="btn" href="${SITE.releases}">${t.download}</a> <a class="btn ghost" href="${SITE.repo}">${GH_ICON} ${t.star}</a></p>
-<img class="shot" src="${base}screenshots/dashboard.png" alt="StackPilot dashboard" width="1344" height="821">
+<img class="shot" src="${base}screenshots/dashboard.png" alt="DuraStack dashboard" width="1344" height="821">
 </div></section>
 <section class="wrap features">
 ${FEATURES[lang].map(([h, p]) => `<div class="feature"><h3>${h}</h3><p>${p}</p></div>`).join('\n')}
@@ -205,14 +205,14 @@ ${FEATURES[lang].map(([h, p]) => `<div class="feature"><h3>${h}</h3><p>${p}</p><
 <div class="cards">
 ${guides.map((g) => `<a class="card" href="${base}${g.slug}.html"><h3>${g.h1}</h3><p>${strip(g.lead).slice(0, 150)}…</p></a>`).join('\n')}
 </div>
-<p class="muted"><a href="${base}${fa ? '' : 'fa/'}">${t.other}</a></p>
+<p class="muted"><a href="${base}${fa ? 'index.html' : 'fa/index.html'}">${t.other}</a></p>
 </section>
 </main>`
   const jsonld = [
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: 'StackPilot',
+      name: 'DuraStack',
       operatingSystem: 'Windows 10, Windows 11',
       applicationCategory: 'DeveloperApplication',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -223,7 +223,7 @@ ${guides.map((g) => `<a class="card" href="${base}${g.slug}.html"><h3>${g.h1}</h
       license: 'https://opensource.org/licenses/MIT'
     }
   ]
-  return { path, html: layout({ lang, path, title, description, alternate: fa ? 'index.html' : 'fa/index.html', jsonld, body }) }
+  return { path, html: layout({ lang, path, title, description, alternate: fa ? '' : 'fa/', jsonld, body }) }
 }
 
 const pages = [landing('en'), landing('fa'), ...GUIDES.map(guidePage)]

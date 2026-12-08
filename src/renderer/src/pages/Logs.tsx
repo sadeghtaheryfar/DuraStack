@@ -9,11 +9,11 @@ export function Logs(): React.JSX.Element {
   const [filter, setFilter] = useState('')
   const box = useRef<HTMLPreElement>(null)
 
-  const load = (s: ServiceId): void => void window.stackpilot.logTail(s).then(setText)
+  const load = (s: ServiceId): void => void window.durastack.logTail(s).then(setText)
 
   useEffect(() => {
     load(svc)
-    return window.stackpilot.on('log', (l) => {
+    return window.durastack.on('log', (l) => {
       if (l.service === svc) setText((t) => `${t}${t.endsWith('\n') ? '' : '\n'}${l.line}\n`.slice(-200000))
     })
   }, [svc])
@@ -37,7 +37,7 @@ export function Logs(): React.JSX.Element {
             <Button onClick={() => load(svc)} icon={<RefreshCw className="size-4" />}>
               Reload
             </Button>
-            <Button onClick={() => void window.stackpilot.openPath('logs')} icon={<FolderOpen className="size-4" />}>
+            <Button onClick={() => void window.durastack.openPath('logs')} icon={<FolderOpen className="size-4" />}>
               Open folder
             </Button>
           </>
