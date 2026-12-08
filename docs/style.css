@@ -1738,3 +1738,26 @@ pre code {
     grid-column: span 3;
   }
 }
+
+pre {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+}
+
+pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+pre::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.16);
+  border-radius: 8px;
+}
+
+.article-hero .hero-bg,
+.hero .hero-bg {
+  mask-image: linear-gradient(#000 70%, transparent);
+}
