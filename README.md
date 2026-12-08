@@ -28,7 +28,7 @@ killed servers, power cuts, Windows-reserved ports and missing backups.
 If you have ever seen **"Error: MySQL shutdown unexpectedly"** in XAMPP, you know the drill: copy folders around,
 delete `ibdata1` on a forum's advice, and hope. Most of those failures come from a few root causes:
 
-| Root cause                                      | What usually happens                                     | What DuraStack does                                                                               |
+| Root cause                                      | What usually happens                                     | What DuraStack does                                                                                |
 | ----------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | The server is killed instead of stopped         | InnoDB and Aria logs are left half-written, tables crash | Graceful `mariadb-admin shutdown`, waits for "Shutdown complete", force-kills only after a timeout |
 | Windows shuts down with the server running      | Same corruption, every time the PC is turned off         | Delays Windows shutdown via `query-session-end` until databases are flushed                        |
@@ -50,12 +50,12 @@ delete `ibdata1` on a forum's advice, and hope. Most of those failures come from
 
 ## Screenshots
 
-| Databases                                                                                              | Backups                                                                                                       |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Databases                                                                                             | Backups                                                                                                      |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | <img src="docs/screenshots/databases.png" alt="DuraStack databases page with sizes and table counts"> | <img src="docs/screenshots/backups.png" alt="DuraStack backups page with restore points">                    |
-| **Health check**                                                                                       | **Port preflight**                                                                                            |
+| **Health check**                                                                                      | **Port preflight**                                                                                           |
 | <img src="docs/screenshots/health.png" alt="DuraStack health check report">                           | <img src="docs/screenshots/dashboard-preflight.png" alt="DuraStack port preflight detecting reserved ports"> |
-| **Settings**                                                                                           | **Light mode**                                                                                                |
+| **Settings**                                                                                          | **Light mode**                                                                                               |
 | <img src="docs/screenshots/settings.png" alt="DuraStack settings page">                               | <img src="docs/screenshots/dashboard-light.png" alt="DuraStack dashboard in light mode">                     |
 
 ## Install
@@ -84,6 +84,9 @@ Step-by-step guides, also available in Persian:
 - [MySQL port 3306 error 10013 (blocked by Hyper-V / WinNAT)](https://sadeghtaheryfar.github.io/DuraStack/mysql-port-3306-error-10013.html)
 - [InnoDB: log sequence number is in the future](https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html)
 - [Fatal error: Can't open and lock privilege tables](https://sadeghtaheryfar.github.io/DuraStack/cant-open-and-lock-privilege-tables.html)
+- [XAMPP: Apache shutdown unexpectedly, port 80 / 443 in use](https://sadeghtaheryfar.github.io/DuraStack/xampp-apache-port-80-in-use.html)
+- [phpMyAdmin #1045: Access denied for user root@localhost](https://sadeghtaheryfar.github.io/DuraStack/phpmyadmin-1045-access-denied-root.html)
+- [Table is marked as crashed and should be repaired](https://sadeghtaheryfar.github.io/DuraStack/table-is-marked-as-crashed-and-should-be-repaired.html)
 
 ## Development
 

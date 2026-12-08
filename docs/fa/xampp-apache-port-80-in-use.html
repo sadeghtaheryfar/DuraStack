@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفع ارور Apache shutdown unexpectedly و اشغال بودن پورت 80 در زمپ</title>
+<meta name="description" content="چرا آپاچی زمپ به خاطر اشغال بودن پورت 80 یا 443 اجرا نمی‌شود (PID 4، IIS، اسکایپ، VMware) و چطور پورت را آزاد کنیم یا آپاچی را به 8080 ببریم.">
+<meta name="keywords" content="رفع ارور آپاچی زمپ, پورت 80 زمپ, apache shutdown unexpectedly زمپ, اجرا نشدن apache در xampp, تغییر پورت آپاچی زمپ">
+<meta name="author" content="Sadegh Taherifar">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html">
+<link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html">
+<link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-apache-port-80-in-use.html">
+<link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-apache-port-80-in-use.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DuraStack">
+<meta property="og:title" content="رفع ارور Apache shutdown unexpectedly و اشغال بودن پورت 80 در زمپ">
+<meta property="og:description" content="چرا آپاچی زمپ به خاطر اشغال بودن پورت 80 یا 443 اجرا نمی‌شود (PID 4، IIS، اسکایپ، VMware) و چطور پورت را آزاد کنیم یا آپاچی را به 8080 ببریم.">
+<meta property="og:url" content="https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html">
+<meta property="og:image" content="https://sadeghtaheryfar.github.io/DuraStack/og/fa-xampp-apache-port-80-in-use.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="رفع «Apache shutdown unexpectedly» و اشغال بودن پورت 80">
+<meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="رفع ارور Apache shutdown unexpectedly و اشغال بودن پورت 80 در زمپ">
+<meta name="twitter:description" content="چرا آپاچی زمپ به خاطر اشغال بودن پورت 80 یا 443 اجرا نمی‌شود (PID 4، IIS، اسکایپ، VMware) و چطور پورت را آزاد کنیم یا آپاچی را به 8080 ببریم.">
+<meta name="twitter:image" content="https://sadeghtaheryfar.github.io/DuraStack/og/fa-xampp-apache-port-80-in-use.png">
+<meta name="theme-color" content="#070a14">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"رفع «Apache shutdown unexpectedly» و اشغال بودن پورت 80","description":"چرا آپاچی زمپ به خاطر اشغال بودن پورت 80 یا 443 اجرا نمی‌شود (PID 4، IIS، اسکایپ، VMware) و چطور پورت را آزاد کنیم یا آپاچی را به 8080 ببریم.","inLanguage":"fa","step":[{"@type":"HowToStep","position":1,"name":"پیدا کردن برنامه‌ای که پورت را گرفته","text":"CMD را باز کنید و برنامه‌های روی پورت 80 و 443 را ببینید. ستون آخر شناسه پروسه است. آن را در Task Manager در تب Details پیدا کنید.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html#step-1"},{"@type":"HowToStep","position":2,"name":"PID 4 یعنی یک سرویس ویندوز","text":"PID 4 خود ویندوز است (http.sys). معمولا IIS (سرویس World Wide Web Publishing)، Web Deployment Agent یا SQL Server Reporting Services است. در ترمینال Administrator این دستورها IIS را متوقف و غیرفعال می‌کنند:","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html#step-2"},{"@type":"HowToStep","position":3,"name":"مقصرهای رایج دیگر","text":"اسکایپ (نسخه‌های قدیمی) و سرویس اشتراک ماشین مجازی VMware Workstation هم پورت 80 یا 443 را می‌گیرند. در تنظیمات پیشرفته اسکایپ گزینه استفاده از پورت 80 و 443 را خاموش کنید یا سرویس VMware Workstation Server را متوقف کنید.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html#step-3"},{"@type":"HowToStep","position":4,"name":"یا آپاچی را به پورت 8080 ببرید","text":"در فایل C:\\xampp\\apache\\conf\\httpd.conf خط Listen 80 را به Listen 8080 و ServerName localhost:80 را به ServerName localhost:8080 تغییر دهید. برای HTTPS در conf\\extra\\httpd-ssl.conf عدد 443 را به 4433 تغییر دهید. سایت‌ها را با http://localhost:8080 باز کنید.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html#step-4"},{"@type":"HowToStep","position":5,"name":"با پورت آزاد هم اجرا نمی‌شود؟","text":"از Logs ← Apache (error.log) لاگ را ببینید. نبودن VCRUNTIME140.dll یعنی Visual C++ Redistributable نصب نیست. خطای نوشتاری در httpd.conf با شماره خط نمایش داده می‌شود؛ با اجرای httpd -t در پوشه C:\\xampp\\apache\\bin کانفیگ را تست کنید.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html#step-5"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"غیرفعال کردن سرویس World Wide Web Publishing مشکلی ندارد؟","acceptedAnswer":{"@type":"Answer","text":"اگر با IIS سایت میزبانی نمی‌کنید نه. با دستور sc config W3SVC start= auto دوباره فعال می‌شود."}},{"@type":"Question","name":"چرا پورت 80 رزرو شده نشان داده می‌شود؟","acceptedAnswer":{"@type":"Answer","text":"اگر دستور netsh interface ipv4 show excludedportrange protocol=tcp بازه‌ای شامل 80 نشان دهد، Hyper-V یا WSL آن را رزرو کرده‌اند. مثل پورت 3306 مای‌اس‌کیوال، با netsh و دسترسی ادمین پورت را برای خودتان رزرو کنید."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"رفع «Apache shutdown unexpectedly» و اشغال بودن پورت 80","description":"چرا آپاچی زمپ به خاطر اشغال بودن پورت 80 یا 443 اجرا نمی‌شود (PID 4، IIS، اسکایپ، VMware) و چطور پورت را آزاد کنیم یا آپاچی را به 8080 ببریم.","inLanguage":"fa","image":"https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"},"mainEntityOfPage":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DuraStack","item":"https://sadeghtaheryfar.github.io/DuraStack/fa/"},{"@type":"ListItem","position":2,"name":"رفع «Apache shutdown unexpectedly» و اشغال بودن پورت 80","item":"https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html"}]}</script>
+</head>
+<body class="fa" data-copy="کپی" data-copied="کپی شد">
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="nav"><div class="wrap nav-inner">
+<a class="brand" href="../fa/index.html"><img src="../icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<nav class="links" aria-label="Main">
+<a href="../fa/index.html#features">امکانات</a>
+<a href="../fa/index.html#screens">تصاویر</a>
+<a href="../fa/index.html#guides">راهنماها</a>
+<a href="../fa/index.html#faq">سوالات</a>
+<a class="lang" href="../xampp-apache-port-80-in-use.html" hreflang="en"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>English</span></a>
+<a class="btn sm ghost gh" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>ستاره در گیت‌هاب</span></a>
+<a class="btn sm" href="https://github.com/sadeghtaheryfar/DuraStack/releases">دانلود</a>
+</nav>
+<button class="menu" type="button" aria-label="منو" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+</div></header>
+<main id="main">
+<section class="article-hero">
+<div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div></div>
+<div class="wrap narrow">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../fa/index.html">DuraStack</a><span>/</span><a href="../fa/index.html#guides">راهنماها</a></nav>
+<h1>رفع «Apache shutdown unexpectedly» و اشغال بودن پورت 80</h1>
+<p class="lead">کنترل پنل زمپ پیام <code>Port 80 in use by "Unable to open process" with PID 4</code> را نشان می‌دهد و آپاچی یک ثانیه بعد از استارت می‌ایستد. برنامه دیگری روی پورت 80 یا 443 نشسته است. پیدایش کنید و یا متوقفش کنید یا پورت آپاچی را عوض کنید.</p>
+<p class="meta"><time datetime="2026-12-08">2026-12-08</time><span>·</span><span>5 مرحله</span><span>·</span><a href="../xampp-apache-port-80-in-use.html" hreflang="en">English</a></p>
+</div></section>
+<div class="wrap article-layout">
+<aside class="toc" aria-label="در این صفحه"><div class="toc-inner">
+<p class="toc-title">در این صفحه</p>
+<a href="#step-1"><b>1</b><span>پیدا کردن برنامه‌ای که پورت را گرفته</span></a>
+<a href="#step-2"><b>2</b><span>PID 4 یعنی یک سرویس ویندوز</span></a>
+<a href="#step-3"><b>3</b><span>مقصرهای رایج دیگر</span></a>
+<a href="#step-4"><b>4</b><span>یا آپاچی را به پورت 8080 ببرید</span></a>
+<a href="#step-5"><b>5</b><span>با پورت آزاد هم اجرا نمی‌شود؟</span></a>
+<a href="#faq"><b>?</b><span>سوال‌های متداول</span></a>
+</div></aside>
+<article class="article">
+<section class="step reveal" id="step-1"><div class="step-num">1</div><div class="step-body"><h2>پیدا کردن برنامه‌ای که پورت را گرفته</h2><p>CMD را باز کنید و برنامه‌های روی پورت 80 و 443 را ببینید. ستون آخر شناسه پروسه است. آن را در Task Manager در تب <b>Details</b> پیدا کنید.</p><div class="code"><pre dir="ltr"><code>netstat -ano | findstr &quot;:80 :443&quot;</code></pre></div></div></section>
+<section class="step reveal" id="step-2"><div class="step-num">2</div><div class="step-body"><h2>PID 4 یعنی یک سرویس ویندوز</h2><p>PID 4 خود ویندوز است (<code>http.sys</code>). معمولا IIS (سرویس World Wide Web Publishing)، Web Deployment Agent یا SQL Server Reporting Services است. در ترمینال <b>Administrator</b> این دستورها IIS را متوقف و غیرفعال می‌کنند:</p><div class="code"><pre dir="ltr"><code>net stop W3SVC
+sc config W3SVC start= disabled</code></pre></div></div></section>
+<section class="step reveal" id="step-3"><div class="step-num">3</div><div class="step-body"><h2>مقصرهای رایج دیگر</h2><p>اسکایپ (نسخه‌های قدیمی) و سرویس اشتراک ماشین مجازی VMware Workstation هم پورت 80 یا 443 را می‌گیرند. در تنظیمات پیشرفته اسکایپ گزینه استفاده از پورت 80 و 443 را خاموش کنید یا سرویس <b>VMware Workstation Server</b> را متوقف کنید.</p></div></section>
+<section class="step reveal" id="step-4"><div class="step-num">4</div><div class="step-body"><h2>یا آپاچی را به پورت 8080 ببرید</h2><p>در فایل <code>C:\xampp\apache\conf\httpd.conf</code> خط <code>Listen 80</code> را به <code>Listen 8080</code> و <code>ServerName localhost:80</code> را به <code>ServerName localhost:8080</code> تغییر دهید. برای HTTPS در <code>conf\extra\httpd-ssl.conf</code> عدد <code>443</code> را به <code>4433</code> تغییر دهید. سایت‌ها را با <code>http://localhost:8080</code> باز کنید.</p></div></section>
+<section class="step reveal" id="step-5"><div class="step-num">5</div><div class="step-body"><h2>با پورت آزاد هم اجرا نمی‌شود؟</h2><p>از <b>Logs ← Apache (error.log)</b> لاگ را ببینید. نبودن <code>VCRUNTIME140.dll</code> یعنی Visual C++ Redistributable نصب نیست. خطای نوشتاری در <code>httpd.conf</code> با شماره خط نمایش داده می‌شود؛ با اجرای <code>httpd -t</code> در پوشه <code>C:\xampp\apache\bin</code> کانفیگ را تست کنید.</p></div></section>
+<aside class="cta-card reveal">
+<div class="cta-text"><h2>از رفع دستی این مشکل خسته شده‌اید؟</h2><p>DuraStack یک استک محلی رایگان و متن‌باز برای ویندوز است. MariaDB را تمیز خاموش می‌کند، قبل از استارت پورت‌های رزرو‌شده را تشخیص می‌دهد، خطاهای لاگ را به زبان ساده توضیح می‌دهد و از دیتابیس‌ها بکاپ خودکار می‌گیرد.</p>
+<div class="actions"><a class="btn" href="https://github.com/sadeghtaheryfar/DuraStack/releases"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>دریافت DuraStack</a><a class="btn ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>ستاره در گیت‌هاب</a></div></div>
+<img src="../screenshots/dashboard.png" alt="DuraStack dashboard" loading="lazy" width="1224" height="761">
+</aside>
+<section class="faq" id="faq"><h2>سوال‌های متداول</h2>
+<details class="reveal"><summary>غیرفعال کردن سرویس World Wide Web Publishing مشکلی ندارد؟</summary><div class="ans"><p>اگر با IIS سایت میزبانی نمی‌کنید نه. با دستور sc config W3SVC start= auto دوباره فعال می‌شود.</p></div></details>
+<details class="reveal"><summary>چرا پورت 80 رزرو شده نشان داده می‌شود؟</summary><div class="ans"><p>اگر دستور netsh interface ipv4 show excludedportrange protocol=tcp بازه‌ای شامل 80 نشان دهد، Hyper-V یا WSL آن را رزرو کرده‌اند. مثل پورت 3306 مای‌اس‌کیوال، با netsh و دسترسی ادمین پورت را برای خودتان رزرو کنید.</p></div></details>
+</section>
+<section class="related"><h2>راهنماهای مرتبط</h2><div class="cards">
+<a class="card reveal" href="../fa/xampp-mysql-shutdown-unexpectedly.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2"/><path d="M6 6h.01"/><path d="M6 18h.01"/><path d="m13 6-4 6h6l-4 6"/></svg></span><h3>رفع ارور «MySQL shutdown unexpectedly» در زمپ</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="card reveal" href="../fa/mysql-port-3306-error-10013.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="m2 22 3-3"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m18 3-4 4h6l-4 4"/></svg></span><h3>خطای 10013 و بسته بودن پورت 3306 در ویندوز</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="card reveal" href="../fa/innodb-log-sequence-number-in-the-future.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><h3>خطای «log sequence number is in the future»: بازیابی امن</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="card reveal" href="../fa/cant-open-and-lock-privilege-tables.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg></span><h3>خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="card reveal" href="../fa/phpmyadmin-1045-access-denied-root.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><h3>ارور ۱۰۴۵ در phpMyAdmin: Access denied for user root</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="card reveal" href="../fa/table-is-marked-as-crashed-and-should-be-repaired.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span><h3>رفع ارور «Table is marked as crashed and should be repaired»</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+</div></section>
+</article>
+</div>
+</main>
+<footer class="footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="brand" href="../fa/index.html"><img src="../icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<p>استک محلی امن برای PHP روی ویندوز. رایگان و متن‌باز.</p>
+</div>
+<div><h4>محصول</h4>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/releases">نسخه‌ها</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack">کد منبع</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/issues">گزارش مشکل</a>
+</div>
+<div><h4>راهنماها</h4>
+<a href="../fa/xampp-mysql-shutdown-unexpectedly.html">رفع ارور «MySQL shutdown unexpectedly» در زمپ</a>
+<a href="../fa/mysql-port-3306-error-10013.html">خطای 10013 و بسته بودن پورت 3306 در ویندوز</a>
+<a href="../fa/innodb-log-sequence-number-in-the-future.html">خطای «log sequence number is in the future»: بازیابی امن</a>
+<a href="../fa/cant-open-and-lock-privilege-tables.html">خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</a>
+<a href="../fa/xampp-apache-port-80-in-use.html">رفع «Apache shutdown unexpectedly» و اشغال بودن پورت 80</a>
+<a href="../fa/phpmyadmin-1045-access-denied-root.html">ارور ۱۰۴۵ در phpMyAdmin: Access denied for user root</a>
+<a href="../fa/table-is-marked-as-crashed-and-should-be-repaired.html">رفع ارور «Table is marked as crashed and should be repaired»</a>
+</div>
+<div><h4>سازنده</h4>
+<a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/blob/main/LICENSE">مجوز MIT</a>
+</div>
+</div>
+<p class="foot-note">DuraStack یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.</p>
+<p class="foot-note">© 2026 Sadegh Taherifar</p>
+</div></footer>
+</body>
+</html>

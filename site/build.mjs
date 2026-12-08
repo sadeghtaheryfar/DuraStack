@@ -1,7 +1,11 @@
-import { copyFileSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { GUIDES, SITE } from './content.mjs'
+import { siGithub } from 'simple-icons'
+import { GUIDES as BASE_GUIDES, SITE } from './content.mjs'
+import { MORE_GUIDES } from './guides-more.mjs'
+
+const GUIDES = [...BASE_GUIDES, ...MORE_GUIDES]
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const out = join(root, 'docs')
@@ -13,27 +17,55 @@ const SHOT_H = 761
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const strip = (s) => s.replace(/<[^>]+>/g, '')
 
-const svg = (d, size = 22) =>
-  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
+const LUCIDE = join(root, 'node_modules', 'lucide-react', 'dist', 'esm', 'icons')
 
-const ICONS = {
-  power: svg('<path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>'),
-  radar: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/>'),
-  archive: svg('<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/>'),
-  pulse: svg('<path d="M3 12h4l3-8 4 16 3-8h4"/>'),
-  shield: svg('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
-  sliders: svg('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),
-  download: svg('<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>', 18),
-  arrow: svg('<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>', 18),
-  check: svg('<path d="M5 12.5l4.5 4.5L19 7"/>', 18),
-  x: svg('<path d="M6 6l12 12M18 6L6 18"/>', 18),
-  menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
-  globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>', 18),
-  windows: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>'
+function lucide(name, size = 22) {
+  const src = readFileSync(join(LUCIDE, `${name}.mjs`), 'utf8')
+  const alias = src.match(/from '\.\/([\w-]+)\.mjs'/)
+  if (alias) return lucide(alias[1], size)
+  const { node } = new Function(`return ${src.match(/const __iconData = (\{[\s\S]*?\n\});/)[1]}`)()
+  const inner = node
+    .map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).filter(([k]) => k !== 'key').map(([k, v]) => `${k}="${v}"`).join(' ')}/>`)
+    .join('')
+  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`
 }
 
-const GH_ICON =
-  '<svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
+const brand = (icon, size = 18) =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" aria-hidden="true"><path d="${icon.path}"/></svg>`
+
+const ICONS = {
+  power: lucide('power'),
+  radar: lucide('radar'),
+  archive: lucide('database-backup'),
+  pulse: lucide('activity'),
+  shield: lucide('shield-check'),
+  sliders: lucide('sliders-horizontal'),
+  download: lucide('download', 18),
+  arrow: lucide('arrow-right', 18),
+  check: lucide('check', 18),
+  x: lucide('x', 18),
+  menu: lucide('menu'),
+  globe: lucide('globe', 18),
+  rocket: lucide('rocket'),
+  cpu: lucide('cpu'),
+  history: lucide('history'),
+  windows:
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>'
+}
+
+const GUIDE_ICONS = {
+  'xampp-mysql-shutdown-unexpectedly': 'server-crash',
+  'mysql-port-3306-error-10013': 'plug-zap',
+  'innodb-log-sequence-number-in-the-future': 'history',
+  'cant-open-and-lock-privilege-tables': 'lock-keyhole',
+  'xampp-apache-port-80-in-use': 'power-off',
+  'phpmyadmin-1045-access-denied-root': 'key-round',
+  'table-is-marked-as-crashed-and-should-be-repaired': 'wrench'
+}
+
+const guideIcon = (g) => lucide(GUIDE_ICONS[g.slug.replace(/^fa\//, '')] ?? 'file-warning')
+
+const GH_ICON = brand(siGithub)
 
 const T = {
   en: {
@@ -104,8 +136,13 @@ const T = {
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;700;800;900&display=swap'
 
-function layout({ lang, path, title, description, keywords, alternate, jsonld, body, type = 'article' }) {
+const OG_JOBS = []
+const ogName = (path) => path.replace(/\.html$/, '').replace(/\//g, '-')
+
+function layout({ lang, path, title, description, keywords, alternate, jsonld, body, ogTitle, ogKind, type = 'article' }) {
   const t = T[lang]
+  const og = ogName(path)
+  OG_JOBS.push({ name: og, lang, title: ogTitle, kind: ogKind })
   const depth = path.split('/').length - 1
   const base = depth ? '../'.repeat(depth) : './'
   const home = `${base}${lang === 'fa' ? 'fa/' : ''}index.html`
@@ -131,17 +168,20 @@ ${keywords ? `<meta name="keywords" content="${esc(keywords)}">\n` : ''}<meta na
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE.url}/screenshots/dashboard.png">
-<meta property="og:image:width" content="${SHOT_W}">
-<meta property="og:image:height" content="${SHOT_H}">
+<meta property="og:image" content="${SITE.url}/og/${og}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(strip(ogTitle))}">
 <meta property="og:locale" content="${lang === 'fa' ? 'fa_IR' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE.url}/screenshots/dashboard.png">
+<meta name="twitter:image" content="${SITE.url}/og/${og}.png">
 <meta name="theme-color" content="#070a14">
-<link rel="icon" href="${base}icon.png">
-<link rel="apple-touch-icon" href="${base}icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="${base}icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="${base}icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="${base}icons/icon-180.png">
+<link rel="manifest" href="${base}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
@@ -234,7 +274,7 @@ ${steps
 ${g.faq.map((f) => `<details class="reveal"><summary>${f.q}</summary><div class="ans"><p>${f.a}</p></div></details>`).join('\n')}
 </section>
 <section class="related"><h2>${t.related}</h2><div class="cards">
-${related.map((r) => `<a class="card reveal" href="${base}${r.slug}.html"><h3>${r.h1}</h3><span class="more">${t.readGuide}${ICONS.arrow}</span></a>`).join('\n')}
+${related.map((r) => `<a class="card reveal" href="${base}${r.slug}.html"><span class="card-ico">${guideIcon(r)}</span><h3>${r.h1}</h3><span class="more">${t.readGuide}${ICONS.arrow}</span></a>`).join('\n')}
 </div></section>
 </article>
 </div>`
@@ -275,7 +315,7 @@ ${related.map((r) => `<a class="card reveal" href="${base}${r.slug}.html"><h3>${
   ]
   return {
     path,
-    html: layout({ lang: g.lang, path, title: g.title, description: g.description, keywords: g.keywords, alternate: `${g.pair}.html`, jsonld, body })
+    html: layout({ lang: g.lang, path, title: g.title, description: g.description, keywords: g.keywords, alternate: `${g.pair}.html`, jsonld, body, ogTitle: g.h1, ogKind: g.lang === 'fa' ? 'راهنما' : 'Guide' })
   }
 }
 
@@ -442,7 +482,7 @@ function landing(lang) {
 <div class="showcase reveal">
 <div class="window tilt">
 <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>DuraStack</span></div>
-<img src="${shot('dashboard')}" alt="${c.shotAlt}" width="${SHOT_W}" height="${SHOT_H}" fetchpriority="high">
+<img src="${shot('dashboard')}" alt="${c.shotAlt}" width="${SHOT_W}" height="${SHOT_H}" fetchpriority="high" decoding="async">
 </div>
 <div class="chip c1"><span>${ICONS.check}</span>${c.chips[0]}</div>
 <div class="chip c2"><span>${ICONS.archive}</span>${c.chips[1]}</div>
@@ -501,7 +541,7 @@ ${c.steps.map(([h, p], i) => `<li class="reveal" style="--d:${i * 90}ms"><span c
 ${guides
   .map(
     (g, i) =>
-      `<a class="card reveal" style="--d:${i * 60}ms" href="${base}${g.slug}.html"><h3>${g.h1}</h3><p>${strip(g.lead).slice(0, 140)}…</p><span class="more">${t.readGuide}${ICONS.arrow}</span></a>`
+      `<a class="card reveal" style="--d:${i * 60}ms" href="${base}${g.slug}.html"><span class="card-ico">${guideIcon(g)}</span><h3>${g.h1}</h3><p>${strip(g.lead).slice(0, 140)}…</p><span class="more">${t.readGuide}${ICONS.arrow}</span></a>`
   )
   .join('\n')}
 </div>
@@ -545,7 +585,7 @@ ${c.faq.map(([q, a]) => `<details class="reveal"><summary>${q}</summary><div cla
     },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'DuraStack', url: `${SITE.url}/`, inLanguage: lang }
   ]
-  return { path, html: layout({ lang, path, title: c.title, description: c.description, alternate: fa ? '' : 'fa/', jsonld, body, type: 'website' }) }
+  return { path, html: layout({ lang, path, title: c.title, description: c.description, alternate: fa ? '' : 'fa/', jsonld, body, type: 'website', ogTitle: c.h1, ogKind: 'home' }) }
 }
 
 const pages = [landing('en'), landing('fa'), ...GUIDES.map(guidePage)]
@@ -558,11 +598,83 @@ copyFileSync(join(root, 'resources', 'icon.png'), join(out, 'icon.png'))
 copyFileSync(join(root, 'site', 'style.css'), join(out, 'style.css'))
 copyFileSync(join(root, 'site', 'site.js'), join(out, 'site.js'))
 writeFileSync(join(out, '.nojekyll'), '')
-writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`)
+writeFileSync(join(out, 'robots.txt'), `User-agent: *
+Allow: /
+
+Sitemap: ${SITE.url}/sitemap.xml
+`)
+
+const loc = (path) => `${SITE.url}/${path.replace(/index\.html$/, '')}`
+const pairOf = (path) => (path.startsWith('fa/') ? path.slice(3) : `fa/${path}`)
+const sitemapEntry = (p) => {
+  const en = p.path.startsWith('fa/') ? pairOf(p.path) : p.path
+  const fa = p.path.startsWith('fa/') ? p.path : pairOf(p.path)
+  const priority = p.path.endsWith('index.html') ? '1.0' : '0.8'
+  return `  <url>
+    <loc>${loc(p.path)}</loc>
+    <lastmod>${today}</lastmod>
+    <priority>${priority}</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${loc(en)}"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="${loc(fa)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${loc(en)}"/>
+    <image:image><image:loc>${SITE.url}/og/${ogName(p.path)}.png</image:loc></image:image>
+  </url>`
+}
 writeFileSync(
   join(out, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((p) => `  <url><loc>${SITE.url}/${p.path.replace(/index\.html$/, '')}</loc><lastmod>${today}</lastmod></url>`)
-    .join('\n')}\n</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${pages.map(sitemapEntry).join('\n')}
+</urlset>
+`
 )
-console.log(`Built ${pages.length} pages, ${readdirSync(join(out, 'screenshots')).length} screenshots`)
+
+writeFileSync(
+  join(out, 'site.webmanifest'),
+  JSON.stringify(
+    {
+      name: 'DuraStack',
+      short_name: 'DuraStack',
+      description: COPY.en.description,
+      start_url: './',
+      display: 'standalone',
+      background_color: '#070a14',
+      theme_color: '#070a14',
+      icons: [
+        { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }
+      ]
+    },
+    null,
+    2
+  )
+)
+
+writeFileSync(
+  join(out, '404.html'),
+  `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | DuraStack</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/DuraStack/icons/icon-32.png">
+<link rel="stylesheet" href="/DuraStack/style.css">
+</head>
+<body class="en">
+<main class="notfound">
+<div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div></div>
+<p class="eyebrow">404</p>
+<h1>This page does not exist</h1>
+<p class="lead">The link may be old, or the page has moved.</p>
+<div class="actions"><a class="btn lg" href="/DuraStack/">${ICONS.arrow}Go to the home page</a><a class="btn lg ghost" href="/DuraStack/#guides">Browse the guides</a></div>
+</main>
+</body>
+</html>
+`
+)
+
+mkdirSync(join(root, 'node_modules', '.cache'), { recursive: true })
+writeFileSync(join(root, 'node_modules', '.cache', 'og-jobs.json'), JSON.stringify(OG_JOBS, null, 2))
+console.log(`Built ${pages.length} pages, ${OG_JOBS.length} OG jobs`)

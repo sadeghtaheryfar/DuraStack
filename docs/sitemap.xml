@@ -1,13 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sadeghtaheryfar.github.io/DuraStack/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://sadeghtaheryfar.github.io/DuraStack/fa/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://sadeghtaheryfar.github.io/DuraStack/xampp-mysql-shutdown-unexpectedly.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://sadeghtaheryfar.github.io/DuraStack/mysql-port-3306-error-10013.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://sadeghtaheryfar.github.io/DuraStack/cant-open-and-lock-privilege-tables.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://sadeghtaheryfar.github.io/DuraStack/fa/mysql-port-3306-error-10013.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://sadeghtaheryfar.github.io/DuraStack/fa/innodb-log-sequence-number-in-the-future.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://sadeghtaheryfar.github.io/DuraStack/fa/cant-open-and-lock-privilege-tables.html</loc><lastmod>2026-12-08</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/index.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/fa/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/fa-index.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/xampp-mysql-shutdown-unexpectedly.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-mysql-shutdown-unexpectedly.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-mysql-shutdown-unexpectedly.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/xampp-mysql-shutdown-unexpectedly.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/mysql-port-3306-error-10013.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/mysql-port-3306-error-10013.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/mysql-port-3306-error-10013.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/mysql-port-3306-error-10013.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/mysql-port-3306-error-10013.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/innodb-log-sequence-number-in-the-future.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/innodb-log-sequence-number-in-the-future.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/cant-open-and-lock-privilege-tables.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/cant-open-and-lock-privilege-tables.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/cant-open-and-lock-privilege-tables.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/cant-open-and-lock-privilege-tables.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/cant-open-and-lock-privilege-tables.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-mysql-shutdown-unexpectedly.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-mysql-shutdown-unexpectedly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-mysql-shutdown-unexpectedly.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/fa-xampp-mysql-shutdown-unexpectedly.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/fa/mysql-port-3306-error-10013.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/mysql-port-3306-error-10013.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/mysql-port-3306-error-10013.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/mysql-port-3306-error-10013.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/fa-mysql-port-3306-error-10013.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/fa/innodb-log-sequence-number-in-the-future.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/innodb-log-sequence-number-in-the-future.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/innodb-log-sequence-number-in-the-future.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/fa-innodb-log-sequence-number-in-the-future.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/fa/cant-open-and-lock-privilege-tables.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/cant-open-and-lock-privilege-tables.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/cant-open-and-lock-privilege-tables.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/cant-open-and-lock-privilege-tables.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/fa-cant-open-and-lock-privilege-tables.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/xampp-apache-port-80-in-use.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-apache-port-80-in-use.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-apache-port-80-in-use.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/xampp-apache-port-80-in-use.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/phpmyadmin-1045-access-denied-root.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/phpmyadmin-1045-access-denied-root.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/phpmyadmin-1045-access-denied-root.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/phpmyadmin-1045-access-denied-root.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/phpmyadmin-1045-access-denied-root.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/table-is-marked-as-crashed-and-should-be-repaired.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/table-is-marked-as-crashed-and-should-be-repaired.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/table-is-marked-as-crashed-and-should-be-repaired.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/table-is-marked-as-crashed-and-should-be-repaired.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-apache-port-80-in-use.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/xampp-apache-port-80-in-use.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/xampp-apache-port-80-in-use.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/fa-xampp-apache-port-80-in-use.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/fa/phpmyadmin-1045-access-denied-root.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/phpmyadmin-1045-access-denied-root.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/phpmyadmin-1045-access-denied-root.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/phpmyadmin-1045-access-denied-root.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/fa-phpmyadmin-1045-access-denied-root.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/table-is-marked-as-crashed-and-should-be-repaired.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/table-is-marked-as-crashed-and-should-be-repaired.html"/>
+    <image:image><image:loc>https://sadeghtaheryfar.github.io/DuraStack/og/fa-table-is-marked-as-crashed-and-should-be-repaired.png</image:loc></image:image>
+  </url>
 </urlset>

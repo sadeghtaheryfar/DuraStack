@@ -41,6 +41,7 @@
     "test:integration": "vitest run --config vitest.int.config.mts",
     "dist": "electron-vite build && electron-builder --win --x64",
     "site": "node site/build.mjs",
+    "site:og": "node site/build.mjs && electron site/og.cjs",
     "dist:dir": "electron-vite build && electron-builder --win --x64 --dir"
   },
   "devDependencies": {

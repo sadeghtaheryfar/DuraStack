@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفع ارور Table is marked as crashed and should be repaired در MySQL</title>
+<meta name="description" content="تعمیر جدول MyISAM یا Aria که MySQL یا MariaDB آن را «marked as crashed» اعلام کرده: REPAIR TABLE، mysqlcheck با auto-repair، تعمیر آفلاین با myisamchk و aria_chk و راه جلوگیری.">
+<meta name="keywords" content="table is marked as crashed and should be repaired, تعمیر جدول mysql, رفع خرابی جدول زمپ, repair table phpmyadmin, mysqlcheck auto-repair">
+<meta name="author" content="Sadegh Taherifar">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html">
+<link rel="alternate" hreflang="fa" href="https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html">
+<link rel="alternate" hreflang="en" href="https://sadeghtaheryfar.github.io/DuraStack/table-is-marked-as-crashed-and-should-be-repaired.html">
+<link rel="alternate" hreflang="x-default" href="https://sadeghtaheryfar.github.io/DuraStack/table-is-marked-as-crashed-and-should-be-repaired.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DuraStack">
+<meta property="og:title" content="رفع ارور Table is marked as crashed and should be repaired در MySQL">
+<meta property="og:description" content="تعمیر جدول MyISAM یا Aria که MySQL یا MariaDB آن را «marked as crashed» اعلام کرده: REPAIR TABLE، mysqlcheck با auto-repair، تعمیر آفلاین با myisamchk و aria_chk و راه جلوگیری.">
+<meta property="og:url" content="https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html">
+<meta property="og:image" content="https://sadeghtaheryfar.github.io/DuraStack/og/fa-table-is-marked-as-crashed-and-should-be-repaired.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="رفع ارور «Table is marked as crashed and should be repaired»">
+<meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="رفع ارور Table is marked as crashed and should be repaired در MySQL">
+<meta name="twitter:description" content="تعمیر جدول MyISAM یا Aria که MySQL یا MariaDB آن را «marked as crashed» اعلام کرده: REPAIR TABLE، mysqlcheck با auto-repair، تعمیر آفلاین با myisamchk و aria_chk و راه جلوگیری.">
+<meta name="twitter:image" content="https://sadeghtaheryfar.github.io/DuraStack/og/fa-table-is-marked-as-crashed-and-should-be-repaired.png">
+<meta name="theme-color" content="#070a14">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"رفع ارور «Table is marked as crashed and should be repaired»","description":"تعمیر جدول MyISAM یا Aria که MySQL یا MariaDB آن را «marked as crashed» اعلام کرده: REPAIR TABLE، mysqlcheck با auto-repair، تعمیر آفلاین با myisamchk و aria_chk و راه جلوگیری.","inLanguage":"fa","step":[{"@type":"HowToStep","position":1,"name":"اول بکاپ بگیرید","text":"MySQL را متوقف کنید و پوشه دیتابیس را از C:\\xampp\\mysql\\data کپی کنید. تعمیر ممکن است ردیف‌های غیرقابل‌خواندن را حذف کند و این کپی اجازه تلاش دوباره می‌دهد.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html#step-1"},{"@type":"HowToStep","position":2,"name":"تعمیر یک جدول","text":"MySQL را استارت کنید، در phpMyAdmin یا شل MySQL دستور CHECK TABLE your_table; و بعد REPAIR TABLE your_table; را اجرا کنید. در phpMyAdmin هم می‌توانید جدول را تیک بزنید و Repair table را انتخاب کنید.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html#step-2"},{"@type":"HowToStep","position":3,"name":"تعمیر همه جدول‌ها با هم","text":"در ترمینال بگذارید mysqlcheck همه دیتابیس‌ها را بررسی و موارد خراب را تعمیر کند:","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html#step-3"},{"@type":"HowToStep","position":4,"name":"اگر MySQL اصلا بالا نمی‌آید","text":"با سرور خاموش، فایل‌ها را آفلاین تعمیر کنید. برای فایل‌های .MYI از myisamchk -r و برای .MAI از aria_chk -r استفاده کنید، مثلا aria_chk -r C:\\xampp\\mysql\\data\\mysql\\db.MAI.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html#step-4"},{"@type":"HowToStep","position":5,"name":"جلوگیری","text":"جدول‌های برنامه را به InnoDB تبدیل کنید که خودش بعد از خرابی بازیابی می‌شود: ALTER TABLE your_table ENGINE=InnoDB;. برای جدول‌های سیستمی، aria_recover_options=BACKUP,FORCE را زیر [mysqld] اضافه کنید تا Aria موقع استارت تعمیرشان کند.","url":"https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html#step-5"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"این مشکل برای جدول‌های InnoDB هم پیش می‌آید؟","acceptedAnswer":{"@type":"Answer","text":"نه. InnoDB با redo log موقع استارت بازیابی می‌شود. این پیام مخصوص جدول‌های MyISAM و Aria است."}},{"@type":"Question","name":"REPAIR TABLE می‌گوید storage engine از repair پشتیبانی نمی‌کند","acceptedAnswer":{"@type":"Answer","text":"جدول InnoDB است. با mysqldump خروجی بگیرید و دوباره ایمپورت کنید، یا innodb_force_recovery را فقط برای گرفتن خروجی استفاده کنید."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"رفع ارور «Table is marked as crashed and should be repaired»","description":"تعمیر جدول MyISAM یا Aria که MySQL یا MariaDB آن را «marked as crashed» اعلام کرده: REPAIR TABLE، mysqlcheck با auto-repair، تعمیر آفلاین با myisamchk و aria_chk و راه جلوگیری.","inLanguage":"fa","image":"https://sadeghtaheryfar.github.io/DuraStack/screenshots/dashboard.png","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Sadegh Taherifar","url":"https://github.com/sadeghtaheryfar"},"mainEntityOfPage":"https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DuraStack","item":"https://sadeghtaheryfar.github.io/DuraStack/fa/"},{"@type":"ListItem","position":2,"name":"رفع ارور «Table is marked as crashed and should be repaired»","item":"https://sadeghtaheryfar.github.io/DuraStack/fa/table-is-marked-as-crashed-and-should-be-repaired.html"}]}</script>
+</head>
+<body class="fa" data-copy="کپی" data-copied="کپی شد">
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="nav"><div class="wrap nav-inner">
+<a class="brand" href="../fa/index.html"><img src="../icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<nav class="links" aria-label="Main">
+<a href="../fa/index.html#features">امکانات</a>
+<a href="../fa/index.html#screens">تصاویر</a>
+<a href="../fa/index.html#guides">راهنماها</a>
+<a href="../fa/index.html#faq">سوالات</a>
+<a class="lang" href="../table-is-marked-as-crashed-and-should-be-repaired.html" hreflang="en"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>English</span></a>
+<a class="btn sm ghost gh" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>ستاره در گیت‌هاب</span></a>
+<a class="btn sm" href="https://github.com/sadeghtaheryfar/DuraStack/releases">دانلود</a>
+</nav>
+<button class="menu" type="button" aria-label="منو" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+</div></header>
+<main id="main">
+<section class="article-hero">
+<div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div></div>
+<div class="wrap narrow">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../fa/index.html">DuraStack</a><span>/</span><a href="../fa/index.html#guides">راهنماها</a></nav>
+<h1>رفع ارور «Table is marked as crashed and should be repaired»</h1>
+<p class="lead">وقتی MySQL وسط نوشتن روی یک جدول MyISAM یا Aria بسته شده یا برق رفته، سرور آن جدول را خراب علامت زده است. معمولا داده‌ها هنوز سالم‌اند. به جای پاک کردن، جدول را تعمیر کنید.</p>
+<p class="meta"><time datetime="2026-12-08">2026-12-08</time><span>·</span><span>5 مرحله</span><span>·</span><a href="../table-is-marked-as-crashed-and-should-be-repaired.html" hreflang="en">English</a></p>
+</div></section>
+<div class="wrap article-layout">
+<aside class="toc" aria-label="در این صفحه"><div class="toc-inner">
+<p class="toc-title">در این صفحه</p>
+<a href="#step-1"><b>1</b><span>اول بکاپ بگیرید</span></a>
+<a href="#step-2"><b>2</b><span>تعمیر یک جدول</span></a>
+<a href="#step-3"><b>3</b><span>تعمیر همه جدول‌ها با هم</span></a>
+<a href="#step-4"><b>4</b><span>اگر MySQL اصلا بالا نمی‌آید</span></a>
+<a href="#step-5"><b>5</b><span>جلوگیری</span></a>
+<a href="#faq"><b>?</b><span>سوال‌های متداول</span></a>
+</div></aside>
+<article class="article">
+<section class="step reveal" id="step-1"><div class="step-num">1</div><div class="step-body"><h2>اول بکاپ بگیرید</h2><p>MySQL را متوقف کنید و پوشه دیتابیس را از <code>C:\xampp\mysql\data</code> کپی کنید. تعمیر ممکن است ردیف‌های غیرقابل‌خواندن را حذف کند و این کپی اجازه تلاش دوباره می‌دهد.</p></div></section>
+<section class="step reveal" id="step-2"><div class="step-num">2</div><div class="step-body"><h2>تعمیر یک جدول</h2><p>MySQL را استارت کنید، در phpMyAdmin یا شل MySQL دستور <code>CHECK TABLE your_table;</code> و بعد <code>REPAIR TABLE your_table;</code> را اجرا کنید. در phpMyAdmin هم می‌توانید جدول را تیک بزنید و <b>Repair table</b> را انتخاب کنید.</p></div></section>
+<section class="step reveal" id="step-3"><div class="step-num">3</div><div class="step-body"><h2>تعمیر همه جدول‌ها با هم</h2><p>در ترمینال بگذارید <code>mysqlcheck</code> همه دیتابیس‌ها را بررسی و موارد خراب را تعمیر کند:</p><div class="code"><pre dir="ltr"><code>cd C:\xampp\mysql\bin
+mysqlcheck -u root -p --all-databases --check --auto-repair</code></pre></div></div></section>
+<section class="step reveal" id="step-4"><div class="step-num">4</div><div class="step-body"><h2>اگر MySQL اصلا بالا نمی‌آید</h2><p>با سرور خاموش، فایل‌ها را آفلاین تعمیر کنید. برای فایل‌های <code>.MYI</code> از <code>myisamchk -r</code> و برای <code>.MAI</code> از <code>aria_chk -r</code> استفاده کنید، مثلا <code>aria_chk -r C:\xampp\mysql\data\mysql\db.MAI</code>.</p></div></section>
+<section class="step reveal" id="step-5"><div class="step-num">5</div><div class="step-body"><h2>جلوگیری</h2><p>جدول‌های برنامه را به InnoDB تبدیل کنید که خودش بعد از خرابی بازیابی می‌شود: <code>ALTER TABLE your_table ENGINE=InnoDB;</code>. برای جدول‌های سیستمی، <code>aria_recover_options=BACKUP,FORCE</code> را زیر <code>[mysqld]</code> اضافه کنید تا Aria موقع استارت تعمیرشان کند.</p></div></section>
+<aside class="cta-card reveal">
+<div class="cta-text"><h2>از رفع دستی این مشکل خسته شده‌اید؟</h2><p>DuraStack یک استک محلی رایگان و متن‌باز برای ویندوز است. MariaDB را تمیز خاموش می‌کند، قبل از استارت پورت‌های رزرو‌شده را تشخیص می‌دهد، خطاهای لاگ را به زبان ساده توضیح می‌دهد و از دیتابیس‌ها بکاپ خودکار می‌گیرد.</p>
+<div class="actions"><a class="btn" href="https://github.com/sadeghtaheryfar/DuraStack/releases"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>دریافت DuraStack</a><a class="btn ghost" href="https://github.com/sadeghtaheryfar/DuraStack"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>ستاره در گیت‌هاب</a></div></div>
+<img src="../screenshots/dashboard.png" alt="DuraStack dashboard" loading="lazy" width="1224" height="761">
+</aside>
+<section class="faq" id="faq"><h2>سوال‌های متداول</h2>
+<details class="reveal"><summary>این مشکل برای جدول‌های InnoDB هم پیش می‌آید؟</summary><div class="ans"><p>نه. InnoDB با redo log موقع استارت بازیابی می‌شود. این پیام مخصوص جدول‌های MyISAM و Aria است.</p></div></details>
+<details class="reveal"><summary>REPAIR TABLE می‌گوید storage engine از repair پشتیبانی نمی‌کند</summary><div class="ans"><p>جدول InnoDB است. با mysqldump خروجی بگیرید و دوباره ایمپورت کنید، یا innodb_force_recovery را فقط برای گرفتن خروجی استفاده کنید.</p></div></details>
+</section>
+<section class="related"><h2>راهنماهای مرتبط</h2><div class="cards">
+<a class="card reveal" href="../fa/xampp-mysql-shutdown-unexpectedly.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2"/><path d="M6 6h.01"/><path d="M6 18h.01"/><path d="m13 6-4 6h6l-4 6"/></svg></span><h3>رفع ارور «MySQL shutdown unexpectedly» در زمپ</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="card reveal" href="../fa/mysql-port-3306-error-10013.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="m2 22 3-3"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m18 3-4 4h6l-4 4"/></svg></span><h3>خطای 10013 و بسته بودن پورت 3306 در ویندوز</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="card reveal" href="../fa/innodb-log-sequence-number-in-the-future.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><h3>خطای «log sequence number is in the future»: بازیابی امن</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="card reveal" href="../fa/cant-open-and-lock-privilege-tables.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg></span><h3>خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="card reveal" href="../fa/xampp-apache-port-80-in-use.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.36 6.64A9 9 0 0 1 20.77 15"/><path d="M6.16 6.16a9 9 0 1 0 12.68 12.68"/><path d="M12 2v4"/><path d="m2 2 20 20"/></svg></span><h3>رفع «Apache shutdown unexpectedly» و اشغال بودن پورت 80</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="card reveal" href="../fa/phpmyadmin-1045-access-denied-root.html"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><h3>ارور ۱۰۴۵ در phpMyAdmin: Access denied for user root</h3><span class="more">خواندن راهنما<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+</div></section>
+</article>
+</div>
+</main>
+<footer class="footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="brand" href="../fa/index.html"><img src="../icon.png" alt="" width="30" height="30"><span>DuraStack</span></a>
+<p>استک محلی امن برای PHP روی ویندوز. رایگان و متن‌باز.</p>
+</div>
+<div><h4>محصول</h4>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/releases">نسخه‌ها</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack">کد منبع</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/issues">گزارش مشکل</a>
+</div>
+<div><h4>راهنماها</h4>
+<a href="../fa/xampp-mysql-shutdown-unexpectedly.html">رفع ارور «MySQL shutdown unexpectedly» در زمپ</a>
+<a href="../fa/mysql-port-3306-error-10013.html">خطای 10013 و بسته بودن پورت 3306 در ویندوز</a>
+<a href="../fa/innodb-log-sequence-number-in-the-future.html">خطای «log sequence number is in the future»: بازیابی امن</a>
+<a href="../fa/cant-open-and-lock-privilege-tables.html">خطای «Can’t open and lock privilege tables»: تعمیر mysql.db</a>
+<a href="../fa/xampp-apache-port-80-in-use.html">رفع «Apache shutdown unexpectedly» و اشغال بودن پورت 80</a>
+<a href="../fa/phpmyadmin-1045-access-denied-root.html">ارور ۱۰۴۵ در phpMyAdmin: Access denied for user root</a>
+<a href="../fa/table-is-marked-as-crashed-and-should-be-repaired.html">رفع ارور «Table is marked as crashed and should be repaired»</a>
+</div>
+<div><h4>سازنده</h4>
+<a href="https://github.com/sadeghtaheryfar">Sadegh Taherifar</a>
+<a href="https://github.com/sadeghtaheryfar/DuraStack/blob/main/LICENSE">مجوز MIT</a>
+</div>
+</div>
+<p class="foot-note">DuraStack یک پروژه مستقل و متن‌باز است و هیچ ارتباطی با Apache Friends، XAMPP، Oracle یا بنیاد MariaDB ندارد.</p>
+<p class="foot-note">© 2026 Sadegh Taherifar</p>
+</div></footer>
+</body>
+</html>
