@@ -28,13 +28,13 @@ killed servers, power cuts, Windows-reserved ports and missing backups.
 If you have ever seen **"Error: MySQL shutdown unexpectedly"** in XAMPP, you know the drill: copy folders around,
 delete `ibdata1` on a forum's advice, and hope. Most of those failures come from a few root causes:
 
-| Root cause | What usually happens | What StackPilot does |
-| --- | --- | --- |
-| The server is killed instead of stopped | InnoDB and Aria logs are left half-written, tables crash | Graceful `mariadb-admin shutdown`, waits for "Shutdown complete", force-kills only after a timeout |
-| Windows shuts down with the server running | Same corruption, every time the PC is turned off | Delays Windows shutdown via `query-session-end` until databases are flushed |
-| Port 3306 is reserved by Hyper-V / WSL / Docker | `Bind on TCP/IP port. Got error: 10013` | Port preflight reads `excludedportrange`, names the owner and gives the exact fix |
-| No backups | One bad crash and the data is gone | Automatic daily and before-stop backups with retention, one-click restore |
-| Crash-prone defaults | Small redo logs, weak recovery options | Generated `my.ini` with doublewrite, full flush on commit and `aria_recover_options=BACKUP,FORCE` |
+| Root cause                                      | What usually happens                                     | What StackPilot does                                                                               |
+| ----------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| The server is killed instead of stopped         | InnoDB and Aria logs are left half-written, tables crash | Graceful `mariadb-admin shutdown`, waits for "Shutdown complete", force-kills only after a timeout |
+| Windows shuts down with the server running      | Same corruption, every time the PC is turned off         | Delays Windows shutdown via `query-session-end` until databases are flushed                        |
+| Port 3306 is reserved by Hyper-V / WSL / Docker | `Bind on TCP/IP port. Got error: 10013`                  | Port preflight reads `excludedportrange`, names the owner and gives the exact fix                  |
+| No backups                                      | One bad crash and the data is gone                       | Automatic daily and before-stop backups with retention, one-click restore                          |
+| Crash-prone defaults                            | Small redo logs, weak recovery options                   | Generated `my.ini` with doublewrite, full flush on commit and `aria_recover_options=BACKUP,FORCE`  |
 
 ## Features
 
@@ -50,13 +50,13 @@ delete `ibdata1` on a forum's advice, and hope. Most of those failures come from
 
 ## Screenshots
 
-| Databases | Backups |
-| --- | --- |
-| <img src="docs/screenshots/databases.png" alt="StackPilot databases page with sizes and table counts"> | <img src="docs/screenshots/backups.png" alt="StackPilot backups page with restore points"> |
-| **Health check** | **Port preflight** |
-| <img src="docs/screenshots/health.png" alt="StackPilot health check report"> | <img src="docs/screenshots/dashboard-preflight.png" alt="StackPilot port preflight detecting reserved ports"> |
-| **Settings** | **Light mode** |
-| <img src="docs/screenshots/settings.png" alt="StackPilot settings page"> | <img src="docs/screenshots/dashboard-light.png" alt="StackPilot dashboard in light mode"> |
+| Databases                                                                                              | Backups                                                                                                       |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/databases.png" alt="StackPilot databases page with sizes and table counts"> | <img src="docs/screenshots/backups.png" alt="StackPilot backups page with restore points">                    |
+| **Health check**                                                                                       | **Port preflight**                                                                                            |
+| <img src="docs/screenshots/health.png" alt="StackPilot health check report">                           | <img src="docs/screenshots/dashboard-preflight.png" alt="StackPilot port preflight detecting reserved ports"> |
+| **Settings**                                                                                           | **Light mode**                                                                                                |
+| <img src="docs/screenshots/settings.png" alt="StackPilot settings page">                               | <img src="docs/screenshots/dashboard-light.png" alt="StackPilot dashboard in light mode">                     |
 
 ## Install
 
@@ -96,14 +96,14 @@ npm install
 npm run dev
 ```
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the app with hot reload (data in `.dev-home`) |
-| `npm test` | Unit tests |
-| `npm run test:integration` | Real MariaDB lifecycle test: install, start, write, backup, restore, graceful stop, clean restart |
-| `npm run lint` / `npm run typecheck` | ESLint and TypeScript checks |
-| `npm run dist` | Build the NSIS installer and portable executable |
-| `npm run site` | Build the guide website into `docs/` |
+| Command                              | Description                                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `npm run dev`                        | Start the app with hot reload (data in `.dev-home`)                                               |
+| `npm test`                           | Unit tests                                                                                        |
+| `npm run test:integration`           | Real MariaDB lifecycle test: install, start, write, backup, restore, graceful stop, clean restart |
+| `npm run lint` / `npm run typecheck` | ESLint and TypeScript checks                                                                      |
+| `npm run dist`                       | Build the NSIS installer and portable executable                                                  |
+| `npm run site`                       | Build the guide website into `docs/`                                                              |
 
 ### Project structure
 
