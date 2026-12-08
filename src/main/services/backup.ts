@@ -81,7 +81,7 @@ export class BackupService {
   }
 
   prune(settings: BackupSettings): string[] {
-    const ok = this.list().filter((e) => e.ok)
+    const ok = this.list().filter((e) => e.ok && e.reason !== 'manual')
     const expired = selectExpired(ok, settings.keepDaily, settings.keepWeekly)
     for (const id of expired) rmSync(join(this.dir, id), { recursive: true, force: true })
     return expired

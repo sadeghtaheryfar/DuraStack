@@ -16,8 +16,9 @@ function createWindow(): void {
   win = new BrowserWindow({
     width: 1240,
     height: 800,
-    minWidth: 980,
-    minHeight: 640,
+    resizable: false,
+    maximizable: false,
+    fullscreenable: false,
     show: false,
     backgroundColor: '#0a0e1a',
     title: 'StackPilot',
