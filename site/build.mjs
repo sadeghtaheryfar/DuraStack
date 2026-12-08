@@ -597,6 +597,7 @@ for (const p of pages) {
 copyFileSync(join(root, 'resources', 'icon.png'), join(out, 'icon.png'))
 copyFileSync(join(root, 'site', 'style.css'), join(out, 'style.css'))
 copyFileSync(join(root, 'site', 'site.js'), join(out, 'site.js'))
+copyFileSync(join(root, 'site', 'google2230c93ef11bc657.html'), join(out, 'google2230c93ef11bc657.html'))
 writeFileSync(join(out, '.nojekyll'), '')
 writeFileSync(join(out, 'robots.txt'), `User-agent: *
 Allow: /
