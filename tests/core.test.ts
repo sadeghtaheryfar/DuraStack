@@ -130,7 +130,7 @@ describe('configs', () => {
       logsDir: 'C:\\logs',
       pidFile: 'C:\\logs\\httpd.pid',
       phpDir: 'C:\\rt\\php',
-      phpIniDir: 'C:\cfg',
+      phpIniDir: 'C:\\cfg',
       phpModule: 'php8apache2_4.dll'
     })
     expect(conf).toContain('Listen 127.0.0.1:8080')
