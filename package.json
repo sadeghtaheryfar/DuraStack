@@ -1,0 +1,71 @@
+{
+  "name": "stackpilot",
+  "productName": "StackPilot",
+  "version": "0.1.0",
+  "description": "Crash-safe local web development stack for Windows: Apache, PHP and MariaDB with graceful shutdown, port-conflict detection, health checks and automatic backups.",
+  "main": "./out/main/index.js",
+  "author": "Sadegh Taherifar",
+  "license": "MIT",
+  "homepage": "https://github.com/sadeghtaheryfar/stackpilot",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sadeghtaheryfar/stackpilot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sadeghtaheryfar/stackpilot/issues"
+  },
+  "keywords": [
+    "xampp-alternative",
+    "wamp-alternative",
+    "local-development",
+    "php",
+    "mariadb",
+    "mysql",
+    "apache",
+    "windows",
+    "electron",
+    "dev-environment",
+    "localhost",
+    "web-server",
+    "database-backup",
+    "control-panel"
+  ],
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "dist": "electron-vite build && electron-builder --win --x64",
+    "dist:dir": "electron-vite build && electron-builder --win --x64 --dir"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "lucide-react": "^1.89.0",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "extract-zip": "^2.0.1",
+    "zod": "^4.6.7"
+  }
+}
